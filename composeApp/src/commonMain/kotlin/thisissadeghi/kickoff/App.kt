@@ -18,6 +18,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,16 +26,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import kickoff26.composeapp.generated.resources.Res
-import kickoff26.composeapp.generated.resources.home_fill
-import kickoff26.composeapp.generated.resources.person
-import kickoff26.composeapp.generated.resources.sports_soccer
-import kickoff26.composeapp.generated.resources.tab_home
+import kickoff26.composeapp.generated.resources.calendar_today_fill
+import kickoff26.composeapp.generated.resources.grid_view
+import kickoff26.composeapp.generated.resources.groups
+import kickoff26.composeapp.generated.resources.groups_fill
+import kickoff26.composeapp.generated.resources.sports_score
+import kickoff26.composeapp.generated.resources.sports_score_fill
+import kickoff26.composeapp.generated.resources.tab_groups
 import kickoff26.composeapp.generated.resources.tab_matches
-import kickoff26.composeapp.generated.resources.tab_profile
+import kickoff26.composeapp.generated.resources.tab_teams
+import kickoff26.composeapp.generated.resources.tab_today
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import thisissadeghi.kickoff.common.locale.ProvideAppLocale
+import thisissadeghi.kickoff.common.theme.ThemeController
+import thisissadeghi.kickoff.designsystem.DesignSystemResources
 import thisissadeghi.kickoff.designsystem.SnackbarController
 import thisissadeghi.kickoff.designsystem.Toast
 import thisissadeghi.kickoff.designsystem.XNavigationBar
@@ -52,10 +64,22 @@ fun App() {
 
 @Composable
 private fun AppContent() {
-    XTheme {
+    val themeController = koinInject<ThemeController>()
+    val themeMode by themeController.themeMode.collectAsStateWithLifecycle()
+
+    XTheme(themeMode = themeMode) {
         val toastState = rememberToastState()
         val snackbarHostState = remember { SnackbarHostState() }
-        var selectedDestination by remember { mutableStateOf(TopLevelDestination.HOME) }
+        val navController = rememberNavController()
+        var selectedDestination by remember { mutableStateOf(TopLevelDestination.TODAY) }
+        val currentBackStackEntry by navController.currentBackStackEntryAsState()
+
+        LaunchedEffect(currentBackStackEntry) {
+            val routeName = currentBackStackEntry?.destination?.route
+            TopLevelDestination.entries
+                .firstOrNull { it.route::class.qualifiedName == routeName }
+                ?.let { selectedDestination = it }
+        }
 
         XScaffold(
             snackbarHost = {
@@ -66,7 +90,7 @@ private fun AppContent() {
             },
             bottomBar = {
                 XNavigationBar(
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)),
                     containerColor = MaterialTheme.colorScheme.surface,
                     windowInsets = NavigationBarDefaults.windowInsets,
                 ) {
@@ -74,7 +98,16 @@ private fun AppContent() {
                         val selected = selectedDestination == destination
                         XNavigationBarItem(
                             selected = selected,
-                            onClick = { selectedDestination = destination },
+                            onClick = {
+                                selectedDestination = destination
+                                navController.navigate(destination.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
                             colors =
                                 NavigationBarItemDefaults.colors(
                                     selectedIconColor = MaterialTheme.colorScheme.primary,
@@ -85,20 +118,40 @@ private fun AppContent() {
                                 ),
                             icon = {
                                 when (destination) {
-                                    TopLevelDestination.HOME ->
+                                    TopLevelDestination.TODAY ->
                                         Icon(
-                                            painter = painterResource(Res.drawable.home_fill),
-                                            contentDescription = stringResource(Res.string.tab_home),
+                                            painter =
+                                                if (selected) {
+                                                    painterResource(Res.drawable.calendar_today_fill)
+                                                } else {
+                                                    painterResource(DesignSystemResources.drawable.calendar_today)
+                                                },
+                                            contentDescription = stringResource(Res.string.tab_today),
                                         )
                                     TopLevelDestination.MATCHES ->
                                         Icon(
-                                            painter = painterResource(Res.drawable.sports_soccer),
+                                            painter =
+                                                if (selected) {
+                                                    painterResource(Res.drawable.sports_score_fill)
+                                                } else {
+                                                    painterResource(Res.drawable.sports_score)
+                                                },
                                             contentDescription = stringResource(Res.string.tab_matches),
                                         )
-                                    TopLevelDestination.PROFILE ->
+                                    TopLevelDestination.GROUPS ->
                                         Icon(
-                                            painter = painterResource(Res.drawable.person),
-                                            contentDescription = stringResource(Res.string.tab_profile),
+                                            painter = painterResource(Res.drawable.grid_view),
+                                            contentDescription = stringResource(Res.string.tab_groups),
+                                        )
+                                    TopLevelDestination.TEAMS ->
+                                        Icon(
+                                            painter =
+                                                if (selected) {
+                                                    painterResource(Res.drawable.groups_fill)
+                                                } else {
+                                                    painterResource(Res.drawable.groups)
+                                                },
+                                            contentDescription = stringResource(Res.string.tab_teams),
                                         )
                                 }
                             },
@@ -106,9 +159,10 @@ private fun AppContent() {
                                 Text(
                                     text =
                                         when (destination) {
-                                            TopLevelDestination.HOME -> stringResource(Res.string.tab_home)
+                                            TopLevelDestination.TODAY -> stringResource(Res.string.tab_today)
                                             TopLevelDestination.MATCHES -> stringResource(Res.string.tab_matches)
-                                            TopLevelDestination.PROFILE -> stringResource(Res.string.tab_profile)
+                                            TopLevelDestination.GROUPS -> stringResource(Res.string.tab_groups)
+                                            TopLevelDestination.TEAMS -> stringResource(Res.string.tab_teams)
                                         },
                                 )
                             },
@@ -126,6 +180,7 @@ private fun AppContent() {
                             WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                         ).imePadding()
                         .padding(bottom = innerPadding.calculateBottomPadding()),
+                navController = navController,
             )
 
             Toast(state = toastState)

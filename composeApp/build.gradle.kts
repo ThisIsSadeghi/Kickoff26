@@ -45,7 +45,11 @@ kotlin {
             implementation(project(":core:data"))
             implementation(project(":core:common"))
             implementation(project(":core:designsystem"))
-            implementation(project(":feature:home"))
+            implementation(project(":feature:today"))
+            implementation(project(":feature:matches"))
+            implementation(project(":feature:groups"))
+            implementation(project(":feature:teams"))
+            implementation(project(":feature:settings"))
         }
     }
 }

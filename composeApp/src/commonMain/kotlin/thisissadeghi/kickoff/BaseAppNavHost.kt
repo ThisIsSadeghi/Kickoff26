@@ -2,23 +2,33 @@ package thisissadeghi.kickoff
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavHostController
 import thisissadeghi.kickoff.designsystem.XNavHost
-import thisissadeghi.kickoff.home.presentation.navigation.HomeRoute
-import thisissadeghi.kickoff.home.presentation.navigation.home
+import thisissadeghi.kickoff.groups.presentation.navigation.groups
+import thisissadeghi.kickoff.matches.presentation.navigation.matches
+import thisissadeghi.kickoff.settings.presentation.navigation.SettingsRoute
+import thisissadeghi.kickoff.settings.presentation.navigation.settings
+import thisissadeghi.kickoff.teams.presentation.navigation.teams
+import thisissadeghi.kickoff.today.presentation.navigation.TodayRoute
+import thisissadeghi.kickoff.today.presentation.navigation.today
 
 /**
  * Main app navigation host.
  */
 @Composable
-fun BaseAppNavHost(modifier: Modifier) {
-    val navController = rememberNavController()
-
+fun BaseAppNavHost(
+    modifier: Modifier,
+    navController: NavHostController,
+) {
     XNavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = HomeRoute,
+        startDestination = TodayRoute,
     ) {
-        home()
+        today(onSettingsClick = { navController.navigate(SettingsRoute) })
+        matches()
+        groups()
+        teams()
+        settings(onBackClick = { navController.popBackStack() })
     }
 }

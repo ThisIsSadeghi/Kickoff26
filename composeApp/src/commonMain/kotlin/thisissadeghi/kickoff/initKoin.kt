@@ -9,7 +9,11 @@ import org.koin.dsl.module
 import thisissadeghi.kickoff.common.di.commonModule
 import thisissadeghi.kickoff.data.config.BuildOptionProvider
 import thisissadeghi.kickoff.data.di.dataModule
-import thisissadeghi.kickoff.home.di.homeModule
+import thisissadeghi.kickoff.groups.di.groupsModule
+import thisissadeghi.kickoff.matches.di.matchesModule
+import thisissadeghi.kickoff.settings.di.settingsModule
+import thisissadeghi.kickoff.teams.di.teamsModule
+import thisissadeghi.kickoff.today.di.todayModule
 
 private val appModule =
     module {
@@ -23,6 +27,10 @@ fun initKoin(appDeclaration: KoinAppDeclaration = {}): KoinApplication =
             appModule,
             commonModule,
             dataModule,
-            homeModule,
+            todayModule,
+            matchesModule,
+            groupsModule,
+            teamsModule,
+            settingsModule,
         )
     }

@@ -1,11 +1,15 @@
 package thisissadeghi.kickoff
 
-import thisissadeghi.kickoff.home.presentation.navigation.HomeRoute
+import thisissadeghi.kickoff.groups.presentation.navigation.GroupsRoute
+import thisissadeghi.kickoff.matches.presentation.navigation.MatchesRoute
+import thisissadeghi.kickoff.teams.presentation.navigation.TeamsRoute
+import thisissadeghi.kickoff.today.presentation.navigation.TodayRoute
 
 enum class TopLevelDestination(
     val route: Any,
 ) {
-    HOME(HomeRoute),
-    MATCHES(HomeRoute),
-    PROFILE(HomeRoute),
+    TODAY(TodayRoute),
+    MATCHES(MatchesRoute),
+    GROUPS(GroupsRoute),
+    TEAMS(TeamsRoute),
 }
