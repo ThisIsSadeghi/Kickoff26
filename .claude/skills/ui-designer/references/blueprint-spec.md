@@ -4,6 +4,12 @@ The Stitch HTML export is parsed into a structured blueprint that provides exact
 
 **Condition**: Always generated after design approval. Used as the handoff artifact for implementation skills (paired with the persisted HTML + token inventories in `extracted/`).
 
+## Contents
+- **Blueprint Format** — the full blueprint markdown template (Design Tokens, Typography Scale, Spacing Grid, Component Tree, String Inventory, Motion, Pre-Implementation Contract, Post-Implementation Checklist)
+- **Decomposition Rules** — flat vs decomposed; component → target-file annotation
+- **Extraction Prompt Template** — the design-to-Compose conversion prompt and its numbered rules (incl. image-delivery rules 13 / 21b — canonical here)
+- **Edge Case Handling** — per-HTML-element blueprint-representation table
+
 ---
 
 ## Blueprint Format
@@ -201,6 +207,8 @@ Example annotation in the blueprint component tree:
 
 ## Extraction Prompt Template
 
+> **Execution discipline (token efficiency — does not change the output):** read **all** input files listed below in **one batched response** (parallel `Read` calls); produce the blueprint with **exactly one `Write`**; apply every later correction (verification failure, manifest gap, user tweak) with `Edit` on the affected section — never rewrite the whole file.
+
 Feed this prompt with:
 1. Raw HTML content for **selected states only** (labeled by state) — read `features[featurename].states` to know which states are selected:
    - success: `.claude/docs/{featurename}/designs/extracted/stitch_success.html` (always)
@@ -255,12 +263,15 @@ RULES:
      different heights (no uniform aspect-* or h-*), use LazyVerticalStaggeredGrid instead.
    - grid gap-{N} → horizontalArrangement + verticalArrangement spacedBy(...)
    - fixed/sticky bottom → `XScreen` bottomBar slot (Rule 13 — never a Scaffold bottomBar in a feature)
+   - **fixed/sticky TOP header → `XScreen` topBar slot; DROP the body's compensating `pt-{header-height}`** (the Stitch HTML adds top-padding to the body to clear the fixed header — in Compose this is handled by `XScreen` stacking `topBar + content`, so the padding is zero-counted in `contentPadding.top`). Tighter: if a real `XScreen` topBar exists, body `contentPadding.top` for header clearance = 0 (add only the design's own first-element padding, typically 8–16 dp). Do NOT carry the header height value into `contentPadding`.
+   - **CSS `position:fixed`/`position:sticky` status-bar inset vs. fixed-header offset**: a body `pt-{N}` can mean (a) status-bar safe-area — already handled by the app-shell Scaffold (Rule 12 below); or (b) fixed-header clearance — eliminated by `XScreen` topBar. Both → body `contentPadding.top = 8dp` (design's own first-element offset, not the header height).
    - shadow-sm/shadow/shadow-md/shadow-lg/shadow-xl/shadow-2xl → Modifier.shadow(elevation, shape).
      Map: sm=1dp, default=2dp, md=4dp, lg=8dp, xl=12dp, 2xl=16dp.
      Custom `shadow-[...]` glow effects → note as `[decorative shadow — omit or use drawBehind]`
    - shrink-0 → no effect if using fixed-size Modifier.size(); for flex children use weight()
    - divide-y divide-{color} → XHorizontalDivider between items with explicit color param
    - mb-{N} on LazyColumn items → absorbed by spacedBy. Standalone: Spacer or padding
+   - **CSS `<div>` container wrapper → `Column` (or `Box` with a SINGLE child). `Box` z-stacks ALL children on top of each other — a background-bearing wrapper `<div>` that contains vertically stacked content MUST become a `Column`, not a `Box`.** A composable that emits ≥2 top-level siblings (a fragment composable) must own its wrapping `Column`/`Row`; it must NEVER rely on the caller's layout context. Reviewer grep: `Box {` containing multi-sibling composable calls where the content is not explicitly overlaid (z-stacking is the intent for overlays only — hero image + overlay gradient + text column). If unsure: any content that should scroll or stack vertically → `Column`.
    **Compound padding override** (judgment, not in inventory): when shorthand + directional
    coexist (e.g., `p-4 pt-8`), the directional class overrides ONLY that side — other sides
    keep the shorthand value. The inventory lists each class separately; the LLM must compose
@@ -431,7 +442,9 @@ HTML CONTENT:
 | `<svg><circle>` with `stroke-dasharray`/`stroke-dashoffset` | `XCircularProgressIndicator(progress = { 1 - (dashoffset / dasharray) })` in a `Box` with text overlay |
 | `<img>` tags (Stitch CDN `lh3.googleusercontent.com/aida-public/*`) | Branch on the `extracted/images.json` `delivery` field. **`bundled`** → `Image(painter = painterResource({res_reference}), contentDescription = "{alt}", contentScale = ContentScale.Crop, modifier = ...)` (static design asset to bundle). **`remote`** → `AsyncImage(url = {data_binding}, loadingResId = DesignSystemResources.drawable.ds_image_placeholder, contentDescription = "{alt}", contentScale = ContentScale.Crop, modifier = ...)` (dynamic content; `url` bound to a data-layer field, **never** the Stitch URL; design-system `AsyncImage`, `url=` param). The Stitch CDN URL is never emitted in code either way. |
 | Material Symbols `<span class="material-symbols-*" data-icon="{name}">` | `XIcon(painter = painterResource({res_reference}))` — look up `{res_reference}` in `extracted/icons.json` (chrome icons → `DesignSystemResources.drawable.{name}`; domain icons → `Res.drawable.{name}`). The manifest is authoritative. Chrome vs domain is decided declaratively by cross-feature usage count; the XML files themselves are materialized by `/creating-kmp-feature` or `/modifying-kmp-feature` in design-aware mode (not by `/ui-designer`). Filled variants (HTML has `data-weight="fill"`) get a `_fill` suffix in the resource name. **Never fall back to `Icons.Default.*` from the deprecated `material-icons-extended` library.** |
-| `position: fixed` bottom | `XScreen` `bottomBar` slot (Rule 13 — never a Scaffold bottomBar in a feature) |
+| `position: fixed` / `sticky` bottom | `XScreen` `bottomBar` slot (Rule 13 — never a Scaffold bottomBar in a feature) |
+| `position: fixed` / `sticky` top header | `XScreen` `topBar` slot; **DROP** the body's compensating `pt-{header-height}` — the Stitch body offset double-counts against Compose's layout stacking. Body `contentPadding.top` = design's own first-element offset only (usually 8–16 dp, not the header height). |
+| Background-bearing `<div>` wrapping vertically stacked content | `Column` (NOT `Box` — `Box` z-stacks all children). A composable that emits ≥2 siblings must own its `Column`/`Row` — never fragment and rely on the caller's container. |
 | CSS `box-shadow` | `Modifier.shadow(elevation, shape)` |
 | `opacity: {N}` | `Modifier.alpha({N}f)` |
 | `bg-clip-text text-transparent bg-gradient-to-*` | `XText(style = TextStyle(brush = Brush.linearGradient(...)))` — NOT a `Box` with gradient background behind transparent text |
