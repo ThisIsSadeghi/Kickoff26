@@ -1,0 +1,30 @@
+{
+  "family": "Public Sans",
+  "slug": "public_sans",
+  "route": "css2-static",
+  "weights": [
+    400,
+    500,
+    700
+  ],
+  "css_url": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap",
+  "font_dir": "core/designsystem/src/commonMain/composeResources/font",
+  "files": [
+    "public_sans_regular.ttf",
+    "public_sans_medium.ttf",
+    "public_sans_bold.ttf"
+  ],
+  "res_accessors": [
+    "public_sans_regular",
+    "public_sans_medium",
+    "public_sans_bold"
+  ],
+  "font_family_lines": [
+    "Font(Res.font.public_sans_regular, FontWeight.Normal),",
+    "Font(Res.font.public_sans_medium, FontWeight.Medium),",
+    "Font(Res.font.public_sans_bold, FontWeight.Bold),"
+  ],
+  "download_status": "downloaded",
+  "generator": "download_font.py",
+  "version": 1
+}

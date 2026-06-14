@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: '#0A1209',
+            surface: '#141E12',
+            'surface-variant': '#1E3020',
+            'on-surface': '#E2EEDF',
+            'on-surface-variant': '#A5C0A0',
+            outline: '#5C7A5A',
+            'outline-variant': '#2E4A2C',
+            primary: '#86E8AB',
+            'on-primary': '#003919',
+            'primary-container': '#005227',
+            'on-primary-container': '#C8FFD7',
+            secondary: '#FFD700', // Trophy Gold
+            tertiary: '#4FC3F7', // Sky Blue
+            error: '#FFB4AB',
+          },
+          borderRadius: {
+            'DEFAULT': '0.5rem',
+            'lg': '1rem',
+            'xl': '1.5rem',
+            'large': '20px',
+            'full': '9999px'
+          },
+          fontFamily: {
+            headline: ['Public Sans', 'sans-serif'],
+            display: ['Public Sans', 'sans-serif'],
+            body: ['Public Sans', 'sans-serif'],
+            label: ['Public Sans', 'sans-serif']
+          },
+          fontSize: {
+            'headlineMedium': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.02em' }],
+            'labelSmall': ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.05em' }],
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0A1209;
+      font-family: 'Public Sans', sans-serif;
+      color: #E2EEDF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .pulse-live {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="max-w-[390px] mx-auto min-h-screen relative pb-24 overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 w-full h-[64px] bg-background/40 glass-nav border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">sports_soccer</span>
+<h1 class="text-headlineMedium font-black text-primary tracking-tighter">KICKOFF 26</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex bg-surface-variant/50 rounded-full p-1 border border-outline-variant/30">
+<span class="bg-primary-container text-primary px-3 py-0.5 rounded-full text-[10px] font-bold">EN</span>
+<span class="text-on-surface-variant px-3 py-0.5 text-[10px] font-bold">FA</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-4 space-y-6"><section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-on-surface font-bold text-lg">Today's Matches</h2>
+<button class="text-primary text-sm font-bold tracking-tight">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto custom-scrollbar -mx-4 px-4 pb-2">
+<!-- Live Card -->
+<div class="min-w-[300px] bg-surface border border-outline-variant/50 rounded-xl p-4 flex flex-col gap-4 shadow-xl">
+<div class="flex justify-between items-center">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-2 py-1 rounded font-black tracking-widest">GROUP E</span>
+<div class="flex items-center gap-1.5 bg-red-900/30 text-red-400 px-2 py-1 rounded-full text-[10px] font-black">
+<div class="w-1.5 h-1.5 rounded-full bg-red-500 pulse-live"></div>
+              LIVE 67'
+            </div>
+</div>
+<div class="flex justify-around items-center py-2">
+<div class="flex flex-col items-center gap-2">
+<img alt="Argentina" class="w-10 h-10 rounded-full shadow-lg border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb1HLDCSlVgRod6Td5TH7FgYqKXFOSuyDSUSbHoj2DP70okCEZA1_uXaLmWszKyVdvqxtfk3NvQ4-a8DkS539K4RSVy3JJbYaULD0GwSUgahpcF8_K8hu84AVgyXfOhMAdPrNLsxHtzJDt_n7hhIVUFpGkiw01F1XIkRwghHYPZqXDzs0FP0rvhub572IETIGp0TxRkKOkrcI4dzqyrF45Iqi94Ny_uO-IHk602RMzuO8xUl4x5bKf97XxNvlD1uOAV9z1MkTsVQUw"/>
+<span class="text-sm font-black">ARG</span>
+</div>
+<div class="text-4xl font-black flex gap-3 text-on-surface">
+<span>2</span>
+<span class="text-outline-variant font-light text-2xl">—</span>
+<span>1</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<img alt="France" class="w-10 h-10 rounded-full shadow-lg border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5LPwRwyGQR9ZoRMZVSOcFHZR0B_FAR3RowVGHa_JjnbJi7n6RTxaAMJLnLTK_NE8j0L2F6krdWFc1Vu1xlQWlXR988mmorrnSwCci340rE13EsTxrHppFIjh1nirBI_BGTPbpvf33V3ygB36RGEX_qCh6G7_ZmOtfJTpAnFlR9em4BhJugwN7DeaYp6aKxzGMr6wgI-TItWlLicgXwMSkcmvC48JA7z1R4QoM5wqnP0M-uOO0Z1Kk02Lcny7zIFtjJmRNbi8S0WYh"/>
+<span class="text-sm font-black">FRA</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-[10px] font-medium justify-center border-t border-outline-variant/20 pt-3">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>MetLife Stadium, East Rutherford</span>
+</div>
+</div>
+<!-- Upcoming Card -->
+<div class="min-w-[300px] bg-surface/60 border border-outline-variant/30 rounded-xl p-4 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="bg-surface-variant/50 text-on-surface-variant text-[10px] px-2 py-1 rounded font-black tracking-widest">GROUP F</span>
+<span class="bg-surface-variant/80 text-on-surface text-xs px-3 py-1 rounded-full font-black">18:00</span>
+</div>
+<div class="flex justify-around items-center py-2">
+<div class="flex flex-col items-center gap-2">
+<img alt="Brazil" class="w-10 h-10 rounded-full opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy8Yh9TlPPvpQTp7s3bmRc1zEswBMREVOVVvB_i38UArzsz4tebf8g2mMvl2Joo5G3X8Hy-0iTxp9p00wIlk2iMkLrpomYgEHdadPsl4UbZ9w4DUsqnrWmJCE2rhhZu6y8IGwaQxlFWBf6gnHWKXLL5gDBgI0sku0qzt4P6cHBQbt9ynIXGysQCTyEfPSJXdUIJozCUpedIv7J-jcsMnMP4ZczZA4OITLwwxtejHDLX4ljoMoewe3zvgEFnNFkve_Bm4MjEyhOLVU6"/>
+<span class="text-sm font-black text-on-surface-variant">BRA</span>
+</div>
+<div class="text-2xl font-black text-on-surface-variant/40">VS</div>
+<div class="flex flex-col items-center gap-2">
+<img alt="Japan" class="w-10 h-10 rounded-full opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5QSYSgLF-hPiCyE7B1Ky03VJAYCtGJ5cFH-LBk-N-v6XAZ3TSqFvyd-pDggDMFaQuvmsaRX-HgHxwCt_DbkjYAeI5uFzx1DhuSWs7uyK5XdxVyJqyy3u4TB1bCzx2sXScOOVffx2FJjs9c6bvKX-bC6GPTqDE3w-69Cb8a1xtKOenNQiOESB9N--nOKFOndKYZ5-L2zHuiGQDfTsVwIonW7cJ5GjMHUfJr2v1_WGvHB8c_SXCKDGSWDhqNCAPn0CakyXOIJbDtzWv"/>
+<span class="text-sm font-black text-on-surface-variant">JPN</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-[10px] font-medium justify-center border-t border-outline-variant/20 pt-3">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>BMO Field, Toronto</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Hero Countdown Card -->
+<!-- Today's Matches -->
+<!-- Following -->
+<section>
+<h2 class="text-on-surface font-bold text-lg mb-4">Following</h2>
+<div class="flex gap-3 overflow-x-auto custom-scrollbar -mx-4 px-4">
+<!-- Team Chip 1 -->
+<div class="flex items-center gap-3 bg-surface border border-outline-variant/50 px-3 py-2 rounded-xl min-w-[160px] shadow-sm">
+<img alt="Germany" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBej0iiseNeWNoQYGKm-HqU-T8E_pDMpJ-89duAAqb-5XqYkMt8PdSR2c71rnrSNwlqyIcxKw0nuvdjldyZnmjM-pTKv227-Y1_djBN18fLbo0LESqSZPTj0a8UwkYAv3VSGWax6gtI-WN_OGHdN6dRz7bs9w1o3FBTqbFxLPSWGwkGV2INsBIIyOh5TxsEcnEbzE9LuKRasukCj0tTXDtg-Fj0wo_bjncEsi6S1uzm1pzic-5_47n-aPLGfv_ELW1-F-Cg9P9OBi87"/>
+<div>
+<div class="text-xs font-black">GER</div>
+<div class="text-[10px] text-on-surface-variant">vs ARG · Jun 18</div>
+</div>
+</div>
+<!-- Team Chip 2 -->
+<div class="flex items-center gap-3 bg-surface border border-outline-variant/50 px-3 py-2 rounded-xl min-w-[160px]">
+<img alt="USA" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN-vcAHMqBMJeL6e8iHblu_l2yUtCO3qTiwCoTG5LYBDHEs5KXO0AxevWCI1QHpOt03l0QFm1igI_y0K6rwoNyewuzSmbyfapjW1pVvHwDIU3VKjZ9OxoMdQ-k9hkmDUt0F9TBnTvuoYQWBLl-3FUttC5TBfgsLWj7-tF1ORaVS2cCSdsy4dNXW3TTySW02PvRXQ0UAielw3I1ZtA58E4JYxfhZlE__rOQt3yv9748-RWgnX0DX7upVqEn4iN_-aIWeG08F2Qz6Atb"/>
+<div>
+<div class="text-xs font-black">USA</div>
+<div class="text-[10px] text-on-surface-variant">vs ENG · Jun 21</div>
+</div>
+</div>
+<!-- Team Chip 3 -->
+<div class="flex items-center gap-3 bg-surface border border-outline-variant/50 px-3 py-2 rounded-xl min-w-[160px]">
+<img alt="South Korea" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZE_qklzRfNQaxtI_P1ir6qh0jY3LldR9jKwC2iCz2n3vcGdGbIM8ELZa0YzIowwYZsMVQkuPmS0rzIj-aBolYp74LIcWMLfe64rIL1X5cC0cHu4tmLqZS1Q7Mgz1Y3Yv8zsXOjpY2tc7cQ9feBwoD7c_pTL1P1M3VqytEbCq3CATtT9yIL0GFwDiHqkmZ0qbVWCI0JitYdxdkhnHfJhITDnG1QWIZRWGed3f6T3ygUYClV1XiJ2Q49kLHQxQP9ORDTK4zeyQJB7B8"/>
+<div>
+<div class="text-xs font-black">KOR</div>
+<div class="text-[10px] text-on-surface-variant">vs MAR · Jun 19</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming List -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-on-surface font-bold text-lg">Upcoming</h2>
+<button class="text-primary text-sm font-bold tracking-tight">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Vertical Cards -->
+<div class="bg-surface rounded-xl p-4 flex items-center justify-between border border-outline-variant/20">
+<div class="flex flex-col">
+<span class="text-on-surface font-black text-sm">Tomorrow</span>
+<span class="text-on-surface-variant text-[11px] font-bold">14:00</span>
+</div>
+<div class="flex items-center gap-4 flex-1 justify-center">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black">CAN</span>
+<img alt="Canada" class="w-6 h-4 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBogztmeqlX9gPEOsWbdBMEzeAvS_SbU8ltZO5sDj3Cfyjs4PwnzmxWn3ry84F1dmOUNpskyOOYXxJZWvaq_7X_SwS1_qh1p56H8ueLjkajBGtT5oGYutK9P1T_drHbt5ZmhuJxnQtK-KBTPQUdUQR8FoMKodE_MxCS7gHgsIrViJKg4RbLAWGFhCm5KnOrTC-zwdlD2cs9RMg_PferZMeIidlo5qQ5kVEze5V4wYqNGcRccxbjwCTFNGDnPTgGHc6DR5vl-7y_dxUV"/>
+</div>
+<span class="text-outline-variant text-[10px] font-bold">VS</span>
+<div class="flex items-center gap-2">
+<img alt="Spain" class="w-6 h-4 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcJDWROHQPjkp63QCCzFmIzAO3YyaiN3tF9Uh5vI2-6FaPNt8UBdQAUfkQsUqnnXSucwaiSxQxf4iQDlkkJTeAH6vH66JkcZWsUFXPvAQRQvmsEOFTLYdRsnvt4a_cQIlw2LIzUunKADg0Yi4K4IbCx0huoMmDSv3bhAbn3aOeY79buxq70ihYEn8gNqVaHYiInwPt2OUIXreSHvhRPmZZUgbQ5XbUajji_ikJi8mgp8sn0hQSmhVhZgpjA1CKq6BEtm694sBzMLMb"/>
+<span class="text-xs font-black">ESP</span>
+</div>
+</div>
+<span class="bg-surface-variant/50 text-on-surface-variant text-[9px] px-2 py-0.5 rounded font-bold tracking-tighter">GROUP B</span>
+</div>
+<div class="bg-surface rounded-xl p-4 flex items-center justify-between border border-outline-variant/20">
+<div class="flex flex-col">
+<span class="text-on-surface font-black text-sm">Tomorrow</span>
+<span class="text-on-surface-variant text-[11px] font-bold">20:00</span>
+</div>
+<div class="flex items-center gap-4 flex-1 justify-center">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black">NED</span>
+<img alt="Netherlands" class="w-6 h-4 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn1IrYlzJxGbvm5YmqHzOhPbZhriA1EHT4vq7ZMVeU8CRxiU-7h3xcPMyewye_QvIMyfPT1mxphQA1THTvc3JGGbb1D7bfANb0dFYP3-mDSC-MWoEhBYyIOvuuy1XQBilXQ6x5BYRJNBQX4x9Wr6DRSJZf1k49b0HwYKZ437d-Q35imj3wHfe5AIxzZHiaDS1kjdLFechErArZBIoeF5xRdkSP-IyK6y6GXGnaeUHFuPQNotlMNhI9fqNGdOukhy4xGl8R32UPcoPY"/>
+</div>
+<span class="text-outline-variant text-[10px] font-bold">VS</span>
+<div class="flex items-center gap-2">
+<img alt="China" class="w-6 h-4 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxRFD45pwsyrgSyp5txKTgdjsbohLq4e3TYoilPMgkdSbYcB2fpV1SLr7zJyMVeh8ngazHDWkGiXr_OvZKwkGJOyoZZI37yT5aUPjMQoHLloNo54nnC_wtajwF5yJRLM91bvafBehZd0sNaWbYHP1kuoNqIR45xeULC_xNSTskOY6kKp36Tsvi6Thq5me1hR6MrdPCx0fm0kVyYvKNYihiKww3xeS2MhOXv_stYKNOgRL43kLgUEYPj7XNoPxHP6P8BQvELTJpTuh6"/>
+<span class="text-xs font-black">CHN</span>
+</div>
+</div>
+<span class="bg-surface-variant/50 text-on-surface-variant text-[9px] px-2 py-0.5 rounded font-bold tracking-tighter">GROUP A</span>
+</div>
+<div class="bg-surface rounded-xl p-4 flex items-center justify-between border border-outline-variant/20">
+<div class="flex flex-col">
+<span class="text-on-surface font-black text-sm">Jun 14</span>
+<span class="text-on-surface-variant text-[11px] font-bold">11:00</span>
+</div>
+<div class="flex items-center gap-4 flex-1 justify-center">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black">POR</span>
+<img alt="Portugal" class="w-6 h-4 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0gcMzVZHifXTdyPurgyIkqLeFz3t4FWmPhWiWjGv2arS1NvSwmKIEtFDp3Seg0u2NiGsJe-UqsT6QKxhG1j-RQ1qviqUKT7x2BenS348UVqWcDq8Z4d4I3xVcE_CFHlAkaySiG-sGxvfCGUDzG23Ktt5C_d5qj-i6P6DiiDe6CwSIlRocig19ZNGZHj8xSUSk4LyE0d3WUxKXZxozX6hbVpkkIwne6mKRzizR0eFEogGYLnCcUfPd3LoyV-ONfJa8luTjD5hjV8Y"/>
+</div>
+<span class="text-outline-variant text-[10px] font-bold">VS</span>
+<div class="flex items-center gap-2">
+<img alt="Australia" class="w-6 h-4 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUcWtLFU1NJU8jk7zLbPlHcYByH9yqBTy01Kj3ds2htcCGFXj_l29INpQ9xs7VuNEgZxrvN5QQIqoAuz4-VJrXuZMXU4uKuCNct096VW-MAOfRhtGX4vXX1YyHAhnvV5ENpJa0tq0VN_HiBBCIuNQu48pq_Vk9Ljt8ca3deydv_uxWPAAwgsJ8cwFKrT9rfhi_55U_lCSU89Ysv6ltQLdAEjmfgbEF0kFGAUJmqlWukTtb4cnbzS_LTMrBAYB3R9ZR60EOexE0cCqT"/>
+<span class="text-xs font-black">AUS</span>
+</div>
+</div>
+<span class="bg-surface-variant/50 text-on-surface-variant text-[9px] px-2 py-0.5 rounded font-bold tracking-tighter">GROUP C</span>
+</div>
+</div>
+</section>
+<!-- Quick Links / Explore -->
+<section class="pb-8">
+<h2 class="text-on-surface font-bold text-lg mb-4">Explore</h2>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-variant flex items-center gap-3 p-4 rounded-xl active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">sports_soccer</span>
+<span class="text-sm font-black">Matches</span>
+</div>
+<div class="bg-surface-variant flex items-center gap-3 p-4 rounded-xl active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">grid_view</span>
+<span class="text-sm font-black">Groups</span>
+</div>
+<div class="bg-surface-variant flex items-center gap-3 p-4 rounded-xl active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">groups</span>
+<span class="text-sm font-black">Teams</span>
+</div>
+<div class="bg-surface-variant flex items-center gap-3 p-4 rounded-xl active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+<span class="text-sm font-black">Bracket</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] bg-surface flex justify-around items-center px-2 py-3 rounded-t-large shadow-[0_-4px_12px_rgba(0,0,0,0.5)]">
+<!-- Today Active -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Today</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">sports_score</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Matches</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Groups</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Teams</span>
+</a>
+</nav>
+<script>
+    // Minimal Countdown Timer Interaction
+    function updateCountdown() {
+      const days = document.getElementById('days');
+      const hours = document.getElementById('hours');
+      const mins = document.getElementById('mins');
+      const secs = document.getElementById('secs');
+      
+      let s = parseInt(secs.innerText);
+      let m = parseInt(mins.innerText);
+      
+      if(s > 0) {
+        secs.innerText = (s - 1).toString().padStart(2, '0');
+      } else {
+        secs.innerText = "59";
+        mins.innerText = (m - 1).toString().padStart(2, '0');
+      }
+    }
+    
+    setInterval(updateCountdown, 1000);
+  </script>
+</body></html>

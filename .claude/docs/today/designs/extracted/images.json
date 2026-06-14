@@ -1,0 +1,372 @@
+{
+  "feature": "today",
+  "type": "images",
+  "images": [
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "USA",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAN-vcAHMqBMJeL6e8iHblu_l2yUtCO3qTiwCoTG5LYBDHEs5KXO0AxevWCI1QHpOt03l0QFm1igI_y0K6rwoNyewuzSmbyfapjW1pVvHwDIU3VKjZ9OxoMdQ-k9hkmDUt0F9TBnTvuoYQWBLl-3FUttC5TBfgsLWj7-tF1ORaVS2cCSdsy4dNXW3TTySW02PvRXQ0UAielw3I1ZtA58E4JYxfhZlE__rOQt3yv9748-RWgnX0DX7upVqEn4iN_-aIWeG08F2Qz6Atb",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "Portugal",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "imageUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAU0gcMzVZHifXTdyPurgyIkqLeFz3t4FWmPhWiWjGv2arS1NvSwmKIEtFDp3Seg0u2NiGsJe-UqsT6QKxhG1j-RQ1qviqUKT7x2BenS348UVqWcDq8Z4d4I3xVcE_CFHlAkaySiG-sGxvfCGUDzG23Ktt5C_d5qj-i6P6DiiDe6CwSIlRocig19ZNGZHj8xSUSk4LyE0d3WUxKXZxozX6hbVpkkIwne6mKRzizR0eFEogGYLnCcUfPd3LoyV-ONfJa8luTjD5hjV8Y",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "South Korea",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_1",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAZE_qklzRfNQaxtI_P1ir6qh0jY3LldR9jKwC2iCz2n3vcGdGbIM8ELZa0YzIowwYZsMVQkuPmS0rzIj-aBolYp74LIcWMLfe64rIL1X5cC0cHu4tmLqZS1Q7Mgz1Y3Yv8zsXOjpY2tc7cQ9feBwoD7c_pTL1P1M3VqytEbCq3CATtT9yIL0GFwDiHqkmZ0qbVWCI0JitYdxdkhnHfJhITDnG1QWIZRWGed3f6T3ygUYClV1XiJ2Q49kLHQxQP9ORDTK4zeyQJB7B8",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "Netherlands",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "imageUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_1",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAn1IrYlzJxGbvm5YmqHzOhPbZhriA1EHT4vq7ZMVeU8CRxiU-7h3xcPMyewye_QvIMyfPT1mxphQA1THTvc3JGGbb1D7bfANb0dFYP3-mDSC-MWoEhBYyIOvuuy1XQBilXQ6x5BYRJNBQX4x9Wr6DRSJZf1k49b0HwYKZ437d-Q35imj3wHfe5AIxzZHiaDS1kjdLFechErArZBIoeF5xRdkSP-IyK6y6GXGnaeUHFuPQNotlMNhI9fqNGdOukhy4xGl8R32UPcoPY",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "Japan",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_2",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuB5QSYSgLF-hPiCyE7B1Ky03VJAYCtGJ5cFH-LBk-N-v6XAZ3TSqFvyd-pDggDMFaQuvmsaRX-HgHxwCt_DbkjYAeI5uFzx1DhuSWs7uyK5XdxVyJqyy3u4TB1bCzx2sXScOOVffx2FJjs9c6bvKX-bC6GPTqDE3w-69Cb8a1xtKOenNQiOESB9N--nOKFOndKYZ5-L2zHuiGQDfTsVwIonW7cJ5GjMHUfJr2v1_WGvHB8c_SXCKDGSWDhqNCAPn0CakyXOIJbDtzWv",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "Germany",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_3",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBej0iiseNeWNoQYGKm-HqU-T8E_pDMpJ-89duAAqb-5XqYkMt8PdSR2c71rnrSNwlqyIcxKw0nuvdjldyZnmjM-pTKv227-Y1_djBN18fLbo0LESqSZPTj0a8UwkYAv3VSGWax6gtI-WN_OGHdN6dRz7bs9w1o3FBTqbFxLPSWGwkGV2INsBIIyOh5TxsEcnEbzE9LuKRasukCj0tTXDtg-Fj0wo_bjncEsi6S1uzm1pzic-5_47n-aPLGfv_ELW1-F-Cg9P9OBi87",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "Canada",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "imageUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_2",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBogztmeqlX9gPEOsWbdBMEzeAvS_SbU8ltZO5sDj3Cfyjs4PwnzmxWn3ry84F1dmOUNpskyOOYXxJZWvaq_7X_SwS1_qh1p56H8ueLjkajBGtT5oGYutK9P1T_drHbt5ZmhuJxnQtK-KBTPQUdUQR8FoMKodE_MxCS7gHgsIrViJKg4RbLAWGFhCm5KnOrTC-zwdlD2cs9RMg_PferZMeIidlo5qQ5kVEze5V4wYqNGcRccxbjwCTFNGDnPTgGHc6DR5vl-7y_dxUV",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "Argentina",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_4",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCb1HLDCSlVgRod6Td5TH7FgYqKXFOSuyDSUSbHoj2DP70okCEZA1_uXaLmWszKyVdvqxtfk3NvQ4-a8DkS539K4RSVy3JJbYaULD0GwSUgahpcF8_K8hu84AVgyXfOhMAdPrNLsxHtzJDt_n7hhIVUFpGkiw01F1XIkRwghHYPZqXDzs0FP0rvhub572IETIGp0TxRkKOkrcI4dzqyrF45Iqi94Ny_uO-IHk602RMzuO8xUl4x5bKf97XxNvlD1uOAV9z1MkTsVQUw",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "Brazil",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_5",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCy8Yh9TlPPvpQTp7s3bmRc1zEswBMREVOVVvB_i38UArzsz4tebf8g2mMvl2Joo5G3X8Hy-0iTxp9p00wIlk2iMkLrpomYgEHdadPsl4UbZ9w4DUsqnrWmJCE2rhhZu6y8IGwaQxlFWBf6gnHWKXLL5gDBgI0sku0qzt4P6cHBQbt9ynIXGysQCTyEfPSJXdUIJozCUpedIv7J-jcsMnMP4ZczZA4OITLwwxtejHDLX4ljoMoewe3zvgEFnNFkve_Bm4MjEyhOLVU6",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "France",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "role=avatar (runtime content)",
+      "delivery_locked": true,
+      "data_binding": "avatarUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_6",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuD5LPwRwyGQR9ZoRMZVSOcFHZR0B_FAR3RowVGHa_JjnbJi7n6RTxaAMJLnLTK_NE8j0L2F6krdWFc1Vu1xlQWlXR988mmorrnSwCci340rE13EsTxrHppFIjh1nirBI_BGTPbpvf33V3ygB36RGEX_qCh6G7_ZmOtfJTpAnFlR9em4BhJugwN7DeaYp6aKxzGMr6wgI-TItWlLicgXwMSkcmvC48JA7z1R4QoM5wqnP0M-uOO0Z1Kk02Lcny7zIFtjJmRNbi8S0WYh",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "Australia",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "imageUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_3",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDUcWtLFU1NJU8jk7zLbPlHcYByH9yqBTy01Kj3ds2htcCGFXj_l29INpQ9xs7VuNEgZxrvN5QQIqoAuz4-VJrXuZMXU4uKuCNct096VW-MAOfRhtGX4vXX1YyHAhnvV5ENpJa0tq0VN_HiBBCIuNQu48pq_Vk9Ljt8ca3deydv_uxWPAAwgsJ8cwFKrT9rfhi_55U_lCSU89Ysv6ltQLdAEjmfgbEF0kFGAUJmqlWukTtb4cnbzS_LTMrBAYB3R9ZR60EOexE0cCqT",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "Spain",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "imageUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_4",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDcJDWROHQPjkp63QCCzFmIzAO3YyaiN3tF9Uh5vI2-6FaPNt8UBdQAUfkQsUqnnXSucwaiSxQxf4iQDlkkJTeAH6vH66JkcZWsUFXPvAQRQvmsEOFTLYdRsnvt4a_cQIlw2LIzUunKADg0Yi4K4IbCx0huoMmDSv3bhAbn3aOeY79buxq70ihYEn8gNqVaHYiInwPt2OUIXreSHvhRPmZZUgbQ5XbUajji_ikJi8mgp8sn0hQSmhVhZgpjA1CKq6BEtm694sBzMLMb",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "China",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "imageUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_5",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDxRFD45pwsyrgSyp5txKTgdjsbohLq4e3TYoilPMgkdSbYcB2fpV1SLr7zJyMVeh8ngazHDWkGiXr_OvZKwkGJOyoZZI37yT5aUPjMQoHLloNo54nnC_wtajwF5yJRLM91bvafBehZd0sNaWbYHP1kuoNqIR45xeULC_xNSTskOY6kKp36Tsvi6Thq5me1hR6MrdPCx0fm0kVyYvKNYihiKww3xeS2MhOXv_stYKNOgRL43kLgUEYPj7XNoPxHP6P8BQvELTJpTuh6",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}
