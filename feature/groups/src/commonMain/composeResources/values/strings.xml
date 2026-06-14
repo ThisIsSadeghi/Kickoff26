@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="groups_title">GROUPS</string>
+    <string name="cd_search">Search</string>
+    <string name="group_tab_template">Group %1$s</string>
+    <string name="standings_header_template">Standings: Group %1$s</string>
+    <string name="standings_col_rank">#</string>
+    <string name="standings_col_team">Team</string>
+    <string name="standings_col_mp">MP</string>
+    <string name="standings_col_w">W</string>
+    <string name="standings_col_d">D</string>
+    <string name="standings_col_l">L</string>
+    <string name="standings_col_gf">GF</string>
+    <string name="standings_col_ga">GA</string>
+    <string name="standings_col_gd">GD</string>
+    <string name="standings_col_pts">PTS</string>
+    <string name="fixtures_header">Group fixtures</string>
+    <string name="live_minute_template">Live %1$s\'</string>
+    <string name="ft_label">FT</string>
+    <string name="cd_stadium">Stadium</string>
+    <string name="cd_view_fixture">View match details</string>
+    <string name="error_title">Couldn\'t load groups</string>
+    <string name="error_message">Check your connection and try again</string>
+</resources>

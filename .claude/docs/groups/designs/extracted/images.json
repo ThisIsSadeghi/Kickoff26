@@ -1,0 +1,120 @@
+{
+  "feature": "groups",
+  "type": "images",
+  "images": [
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "The flag of Ghana presented as a small, sharp team icon. The red, yellow, and green stripes with the central black star are distinctly visible. Designed with high fidelity for a modern dark-mode sports application interface, using saturated colors for readability.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x4 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAiwc2lj_kXM3oMbslCZwSpvDQcdeV6hWwkPP8U64Iy1jyw42t8EcRXWstcuKscZaWW1biowrIPw9lqcPhv2JV_XNjskt-g7D12HijRCEB_uESGBHgWaJ5i-Qtyq0Nt-lGzyB5tWcJafPvzRpYAdmPyLdmvn7MGbOmFZgpc829m3yWFbcxOIshAHh84q0PLH9qyiYWVBagp3A6gUrjO9uV2R9clJRhOwzA0mUmk2b9PXKexkk1BQUCOuAgJcrdLr14KsxfOTCPiAlqm",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "groups"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "The Croatian flag rendered as a miniature digital icon for a sports app. The red and white checkerboard pattern is prominent and clear. The lighting is bright and flat to ensure legibility on a dark user interface, focusing on clean lines and rich colors.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x4 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_1",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBolJMhpZtNIFZgNwPYjExLHQxsWY5EOs6eahCrFG0d9UvxvxmyXWSLLPaQLE1zWhcTb_pqVVe6dw9sWFzeYGy6eu6twFm3am1mz8qJvTBYYPn7NE75fBxSGTvPUPs1O9XdKpICD6Q1nRACsihoJOzITTzSyhdPHxyZMoOqQL96fEUxL5p0e40qNbFOzzvpr_dzepr56DCrkcP5Riq7v4d-mAX2tIGWX9XWdpkHq5Uo0ywjD1N4tuBy9V4uV5u3-8v1YwERgNFU3-Cm",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "groups"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "A sharp, high-contrast digital graphic of the Brazilian flag. The iconic yellow diamond and green background are vivid. Styled as a tiny sports icon for a mobile application leaderboard, maintaining a premium and crisp look consistent with high-end sports UI design.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x4 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_2",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCCK6bLZJE9lLoZ6N1fO90DXiIu8jr-8AQK2koMAc0c7WRhcT6a1EgGjgoyPZzvrRsARo6vaz7tR3nXzD96BMpkDlSZbWiF0hpSjnlWZcX0HK_yGNHlaQDcTiP8TatxBvRQMHIh_EKlwUYGz57zam0gRutOV_ASGM9DvpyGIc3Fs-YPlVN5tUtL_Mzl3wb0zQpzEwsdO4J_cBT6O_xcfV-3CudnYHKZp0R3Zw2yrkJFA3eOMVdRO0L0OrZUskkQvskw8-h3X7-oZz9k",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "groups"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "image",
+      "state": "success",
+      "alt": "A small, sharp icon-style representation of the Mexican flag. Vibrant green, white, and red stripes are clearly visible with high contrast. The image is clean and minimalist, suitable for a mobile app sports scoreboard, set against a dark stadium-themed background.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x4 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_image_3",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDrxDH_kYXy5nNCUjLzLD0Loitco3SzX1a_-XwqU3cvoBFduVTSGP2nxaqMEC3FiocJeujQDBMsCO_v2tIDmYvaYxAIV9IY_mKaqZAUxT4VkbHlQUBukdcMc372WCy6QLuWnkKob1d3BvRV5Khvrde0HQ5hMVTyN0SIaUDp_QIdNawVADSYI3ry2ZxC33aJyCc8ALKO-GISRcGGA7jV5OAqFSkdMZCkYue1OlbjNM4qhlwpm_J2CvxPp8GZdGkwEWjACm9JLnsR_esX",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "groups"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}

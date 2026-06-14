@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Groups - Kickoff 26</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0A1209',
+                        surface: '#141E12',
+                        'surface-variant': '#1E3020',
+                        'on-surface': '#E2EEDF',
+                        'on-surface-variant': '#A5C0A0',
+                        outline: '#5C7A5A',
+                        'outline-variant': '#2E4A2C',
+                        primary: '#86E8AB',
+                        'on-primary': '#003919',
+                        'primary-container': '#005227',
+                        'on-primary-container': '#C8FFD7',
+                        secondary: '#FFD700',
+                        tertiary: '#4FC3F7',
+                        error: '#FFB4AB',
+                        'on-error': '#690005',
+                        'error-container': '#93000A',
+                        'on-error-container': '#FFDAD6'
+                    },
+                    fontFamily: {
+                        headline: ['Public Sans', 'sans-serif'],
+                        display: ['Public Sans', 'sans-serif'],
+                        body: ['Public Sans', 'sans-serif'],
+                        label: ['Public Sans', 'sans-serif']
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.5rem',
+                        'lg': '1rem',
+                        'xl': '1.5rem',
+                        'full': '9999px'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A1209;
+            color: #E2EEDF;
+            font-family: 'Public Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-background flex items-center justify-between px-4 h-16 w-full sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity cursor-pointer">grid_view</span>
+<h1 class="font-headline text-headline-medium font-bold tracking-tight text-primary uppercase">GROUPS</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</div>
+</header>
+<!-- Group Selector (Sticky Row) -->
+<nav class="sticky top-16 bg-background/95 backdrop-blur-md z-30 py-3 overflow-x-auto no-scrollbar border-b border-outline-variant/30 px-4">
+<div class="flex gap-2 min-w-max">
+<button class="bg-primary text-on-primary font-bold px-5 py-2 rounded-xl transition-all active:scale-95">Group A</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group B</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group C</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group D</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group E</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group F</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group G</button>
+<button class="bg-surface-variant text-on-surface-variant font-semibold px-5 py-2 rounded-xl transition-all hover:bg-outline-variant">Group H</button>
+</div>
+</nav>
+<main class="px-4 py-6 space-y-8">
+<!-- Standings Table -->
+<section>
+<div class="bg-surface rounded-xl overflow-hidden shadow-2xl border border-outline-variant/20">
+<div class="px-4 py-3 border-b border-outline-variant/30 flex justify-between items-center bg-primary-container/10">
+<h2 class="font-bold text-on-surface tracking-wide">STANDINGS: GROUP A</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] text-on-surface-variant uppercase tracking-tighter font-bold border-b border-outline-variant/20 bg-surface-variant/30">
+<th class="px-3 py-3 w-8">#</th>
+<th class="px-2 py-3">Team</th>
+<th class="px-2 py-3 text-center">MP</th>
+<th class="px-2 py-3 text-center">W</th>
+<th class="px-1 py-3 text-center">D</th>
+<th class="px-1 py-3 text-center">L</th>
+<th class="px-2 py-3 text-center">GF</th>
+<th class="px-2 py-3 text-center">GA</th>
+<th class="px-2 py-3 text-center">GD</th>
+<th class="px-3 py-3 text-center text-primary">PTS</th>
+</tr>
+</thead>
+<tbody class="text-sm font-medium">
+<!-- Row 1: Mexico -->
+<tr class="border-b border-outline-variant/10 bg-primary-container/20 relative">
+<td class="px-3 py-4 flex items-center gap-2">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+                                    1
+                                </td>
+<td class="px-2 py-4">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-sm bg-green-900 border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="MEX" data-alt="A small, sharp icon-style representation of the Mexican flag. Vibrant green, white, and red stripes are clearly visible with high contrast. The image is clean and minimalist, suitable for a mobile app sports scoreboard, set against a dark stadium-themed background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrxDH_kYXy5nNCUjLzLD0Loitco3SzX1a_-XwqU3cvoBFduVTSGP2nxaqMEC3FiocJeujQDBMsCO_v2tIDmYvaYxAIV9IY_mKaqZAUxT4VkbHlQUBukdcMc372WCy6QLuWnkKob1d3BvRV5Khvrde0HQ5hMVTyN0SIaUDp_QIdNawVADSYI3ry2ZxC33aJyCc8ALKO-GISRcGGA7jV5OAqFSkdMZCkYue1OlbjNM4qhlwpm_J2CvxPp8GZdGkwEWjACm9JLnsR_esX"/>
+</div>
+<span class="font-bold">MEX</span>
+</div>
+</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">2</td>
+<td class="px-1 py-4 text-center">1</td>
+<td class="px-1 py-4 text-center">0</td>
+<td class="px-2 py-4 text-center">5</td>
+<td class="px-2 py-4 text-center">2</td>
+<td class="px-2 py-4 text-center">+3</td>
+<td class="px-3 py-4 text-center font-bold text-primary">7</td>
+</tr>
+<!-- Row 2: Brazil -->
+<tr class="border-b border-outline-variant/10 bg-primary-container/10 relative">
+<td class="px-3 py-4 flex items-center gap-2">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+                                    2
+                                </td>
+<td class="px-2 py-4">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-sm bg-yellow-600 border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="BRA" data-alt="A sharp, high-contrast digital graphic of the Brazilian flag. The iconic yellow diamond and green background are vivid. Styled as a tiny sports icon for a mobile application leaderboard, maintaining a premium and crisp look consistent with high-end sports UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCK6bLZJE9lLoZ6N1fO90DXiIu8jr-8AQK2koMAc0c7WRhcT6a1EgGjgoyPZzvrRsARo6vaz7tR3nXzD96BMpkDlSZbWiF0hpSjnlWZcX0HK_yGNHlaQDcTiP8TatxBvRQMHIh_EKlwUYGz57zam0gRutOV_ASGM9DvpyGIc3Fs-YPlVN5tUtL_Mzl3wb0zQpzEwsdO4J_cBT6O_xcfV-3CudnYHKZp0R3Zw2yrkJFA3eOMVdRO0L0OrZUskkQvskw8-h3X7-oZz9k"/>
+</div>
+<span class="font-bold">BRA</span>
+</div>
+</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">1</td>
+<td class="px-1 py-4 text-center">1</td>
+<td class="px-1 py-4 text-center">1</td>
+<td class="px-2 py-4 text-center">4</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">+1</td>
+<td class="px-3 py-4 text-center font-bold text-primary">4</td>
+</tr>
+<!-- Row 3: Croatia -->
+<tr class="border-b border-outline-variant/10">
+<td class="px-3 py-4">3</td>
+<td class="px-2 py-4">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-sm bg-red-800 border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="CRO" data-alt="The Croatian flag rendered as a miniature digital icon for a sports app. The red and white checkerboard pattern is prominent and clear. The lighting is bright and flat to ensure legibility on a dark user interface, focusing on clean lines and rich colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBolJMhpZtNIFZgNwPYjExLHQxsWY5EOs6eahCrFG0d9UvxvxmyXWSLLPaQLE1zWhcTb_pqVVe6dw9sWFzeYGy6eu6twFm3am1mz8qJvTBYYPn7NE75fBxSGTvPUPs1O9XdKpICD6Q1nRACsihoJOzITTzSyhdPHxyZMoOqQL96fEUxL5p0e40qNbFOzzvpr_dzepr56DCrkcP5Riq7v4d-mAX2tIGWX9XWdpkHq5Uo0ywjD1N4tuBy9V4uV5u3-8v1YwERgNFU3-Cm"/>
+</div>
+<span class="font-bold">CRO</span>
+</div>
+</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">1</td>
+<td class="px-1 py-4 text-center">1</td>
+<td class="px-1 py-4 text-center">1</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">0</td>
+<td class="px-3 py-4 text-center font-bold text-on-surface">4</td>
+</tr>
+<!-- Row 4: Ghana -->
+<tr class="">
+<td class="px-3 py-4">4</td>
+<td class="px-2 py-4">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-sm bg-yellow-900 border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="GHA" data-alt="The flag of Ghana presented as a small, sharp team icon. The red, yellow, and green stripes with the central black star are distinctly visible. Designed with high fidelity for a modern dark-mode sports application interface, using saturated colors for readability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiwc2lj_kXM3oMbslCZwSpvDQcdeV6hWwkPP8U64Iy1jyw42t8EcRXWstcuKscZaWW1biowrIPw9lqcPhv2JV_XNjskt-g7D12HijRCEB_uESGBHgWaJ5i-Qtyq0Nt-lGzyB5tWcJafPvzRpYAdmPyLdmvn7MGbOmFZgpc829m3yWFbcxOIshAHh84q0PLH9qyiYWVBagp3A6gUrjO9uV2R9clJRhOwzA0mUmk2b9PXKexkk1BQUCOuAgJcrdLr14KsxfOTCPiAlqm"/>
+</div>
+<span class="font-bold">GHA</span>
+</div>
+</td>
+<td class="px-2 py-4 text-center">3</td>
+<td class="px-2 py-4 text-center">0</td>
+<td class="px-1 py-4 text-center">1</td>
+<td class="px-1 py-4 text-center">2</td>
+<td class="px-2 py-4 text-center">1</td>
+<td class="px-2 py-4 text-center">7</td>
+<td class="px-2 py-4 text-center text-error">-6</td>
+<td class="px-3 py-4 text-center font-bold text-on-surface">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Group Fixtures Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-on-surface">Group fixtures</h3>
+</div>
+<div class="grid gap-3">
+<!-- Match 2: LIVE (Newest first) -->
+<div class="bg-surface border-2 border-primary/20 rounded-xl p-4 flex items-center justify-between relative overflow-hidden active:scale-95 transition-transform">
+<div class="absolute top-0 right-0 p-1.5">
+<span class="flex items-center gap-1.5 bg-error text-on-error text-[8px] font-black px-2 py-0.5 rounded-full uppercase animate-pulse-soft">
+<span class="w-1 h-1 bg-on-error rounded-full"></span>
+                            Live 54'
+                        </span>
+</div>
+<div class="flex items-center gap-4 flex-1">
+<div class="text-center w-12">
+<span class="block font-bold text-lg">CRO</span>
+</div>
+<div class="flex items-center justify-center gap-3 bg-primary-container/30 px-4 py-2 rounded-lg border border-primary/20">
+<span class="text-2xl font-extrabold text-on-surface">1</span>
+<span class="text-tertiary font-bold text-xs tracking-widest">-</span>
+<span class="text-2xl font-extrabold text-on-surface">1</span>
+</div>
+<div class="text-center w-12">
+<span class="block font-bold text-lg">GHA</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">stadium</span>
+</div>
+<!-- Match 1: Finished -->
+<div class="bg-surface border border-outline-variant/30 rounded-xl p-4 flex items-center justify-between group active:scale-95 transition-transform">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-center w-12">
+<span class="block font-bold text-lg">MEX</span>
+</div>
+<div class="flex items-center justify-center gap-3 bg-background/50 px-4 py-2 rounded-lg border border-outline-variant/20">
+<span class="text-2xl font-extrabold text-primary">2</span>
+<span class="text-on-surface-variant font-bold text-xs">FT</span>
+<span class="text-2xl font-extrabold text-on-surface">1</span>
+</div>
+<div class="text-center w-12">
+<span class="block font-bold text-lg">BRA</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-50 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Match 3: Upcoming -->
+<div class="bg-surface border border-outline-variant/30 rounded-xl p-4 flex items-center justify-between active:scale-95 transition-transform">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-center w-12">
+<span class="block font-bold text-lg">MEX</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<span class="text-on-surface-variant font-bold text-xs uppercase mb-1">June 24</span>
+<div class="bg-background/80 px-5 py-2 rounded-lg border border-outline-variant/20 font-black text-xl tracking-tighter text-on-surface">
+                                18:00
+                            </div>
+</div>
+<div class="text-center w-12">
+<span class="block font-bold text-lg">GHA</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">calendar_today</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-label text-label-small uppercase tracking-tighter text-[10px]">Today</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">sports_soccer</span>
+<span class="font-label text-label-small uppercase tracking-tighter text-[10px]">Matches</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-5 py-1 active:scale-90 duration-150"><span class="material-symbols-outlined mb-1">groups</span><span class="font-label text-label-small uppercase tracking-tighter text-[10px]">Groups</span></button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1">shield</span>
+<span class="font-label text-label-small uppercase tracking-tighter text-[10px]">Teams</span>
+</button>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/2 -left-32 w-96 h-96 bg-primary-container/5 rounded-full blur-[120px]"></div>
+</div>
+</body></html>
