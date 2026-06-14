@@ -31,19 +31,21 @@ fun AppLoadingState(modifier: Modifier = Modifier) {
     val glowScale by infiniteTransition.animateFloat(
         initialValue = 1f,
         targetValue = if (reduceMotion) 1f else 1.5f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = XMotion.PULSE, easing = XMotion.Standard),
-            repeatMode = RepeatMode.Reverse,
-        ),
+        animationSpec =
+            infiniteRepeatable(
+                animation = tween(durationMillis = XMotion.PULSE, easing = XMotion.Standard),
+                repeatMode = RepeatMode.Reverse,
+            ),
         label = "glow-scale",
     )
     val glowAlpha by infiniteTransition.animateFloat(
         initialValue = 0.5f,
         targetValue = if (reduceMotion) 0.5f else 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = XMotion.PULSE, easing = XMotion.Standard),
-            repeatMode = RepeatMode.Reverse,
-        ),
+        animationSpec =
+            infiniteRepeatable(
+                animation = tween(durationMillis = XMotion.PULSE, easing = XMotion.Standard),
+                repeatMode = RepeatMode.Reverse,
+            ),
         label = "glow-alpha",
     )
 
@@ -55,19 +57,22 @@ fun AppLoadingState(modifier: Modifier = Modifier) {
 
         // Atmospheric glow behind the spinner — pulses scale 1→1.5 and alpha 0.5→1
         Box(
-            modifier = Modifier
-                .size(64.dp)
-                .scale(glowScale)
-                .alpha(glowAlpha)
-                .background(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            primaryColor.copy(alpha = 0.15f),
-                            primaryColor.copy(alpha = 0f),
-                        ),
+            modifier =
+                Modifier
+                    .size(64.dp)
+                    .scale(glowScale)
+                    .alpha(glowAlpha)
+                    .background(
+                        brush =
+                            Brush.radialGradient(
+                                colors =
+                                    listOf(
+                                        primaryColor.copy(alpha = 0.15f),
+                                        primaryColor.copy(alpha = 0f),
+                                    ),
+                            ),
+                        shape = CircleShape,
                     ),
-                    shape = CircleShape,
-                ),
         )
 
         XCircularProgressIndicator(

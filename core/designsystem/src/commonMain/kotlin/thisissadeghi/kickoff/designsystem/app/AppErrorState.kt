@@ -51,19 +51,21 @@ fun AppErrorState(
     val iconScale by infiniteTransition.animateFloat(
         initialValue = 1f,
         targetValue = if (reduceMotion) 1f else 1.05f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = XMotion.FLOAT, easing = XMotion.Standard),
-            repeatMode = RepeatMode.Reverse,
-        ),
+        animationSpec =
+            infiniteRepeatable(
+                animation = tween(durationMillis = XMotion.FLOAT, easing = XMotion.Standard),
+                repeatMode = RepeatMode.Reverse,
+            ),
         label = "icon-scale",
     )
     val iconAlpha by infiniteTransition.animateFloat(
         initialValue = 0.8f,
         targetValue = if (reduceMotion) 0.8f else 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = XMotion.FLOAT, easing = XMotion.Standard),
-            repeatMode = RepeatMode.Reverse,
-        ),
+        animationSpec =
+            infiniteRepeatable(
+                animation = tween(durationMillis = XMotion.FLOAT, easing = XMotion.Standard),
+                repeatMode = RepeatMode.Reverse,
+            ),
         label = "icon-alpha",
     )
 
@@ -72,19 +74,21 @@ fun AppErrorState(
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            modifier = Modifier
-                .widthIn(max = 320.dp)
-                .padding(horizontal = 24.dp),
+            modifier =
+                Modifier
+                    .widthIn(max = 320.dp)
+                    .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             XIcon(
                 painter = painterResource(DesignSystemResources.drawable.sports_soccer),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
-                modifier = Modifier
-                    .size(96.dp)
-                    .scale(iconScale)
-                    .alpha(iconAlpha),
+                modifier =
+                    Modifier
+                        .size(96.dp)
+                        .scale(iconScale)
+                        .alpha(iconAlpha),
             )
 
             Spacer(Modifier.height(32.dp))
@@ -115,13 +119,15 @@ fun AppErrorState(
             ) {
                 XButton(
                     onClick = onRetry,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary,
-                    ),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(56.dp),
+                    colors =
+                        ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
                 ) {
                     XText(
                         text = retryLabel.uppercase(),
