@@ -1,0 +1,12 @@
+package thisissadeghi.kickoff.today.data.remote
+
+import io.ktor.resources.Resource
+
+@Resource("/get/games")
+class GamesResource
+
+@Resource("/get/teams")
+class TeamsResource
+
+@Resource("/get/stadiums")
+class StadiumsResource
