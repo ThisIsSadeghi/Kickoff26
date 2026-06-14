@@ -1,0 +1,244 @@
+{
+  "feature": "matches",
+  "type": "images",
+  "images": [
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of Mexico with the eagle emblem clearly visible, rendered in a sharp, modern digital style. The green, white, and red colors are saturated and punchy to fit a premium dark-themed sports application. Lighting is cinematic, highlighting the fabric texture against a dark stadium-like background.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAf5Z7oU6f5SYwW0M_Ix-nY1ktBZKc95aks7jFNE8EQW2NN-kcL5OM3h9Ia1LilzXSoFDaE05a1H2JbyYlO1XG1LzsecxMSzdOz4Xj0-LTRLYz7R-pHD0NzadfAcHBvO-Rn9_YBGERV_9Xm2euRW14imtT1rSlygT_WwAZkqReYDb9nGTZtqCLprRmLVGGqewcDP4AYfbaB1o6KIj5JWj-8r3QfzRDdqpqRv1goDLi27ahrBpi5uzBCENvggZHqntYEnKkAXexKhELs",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        },
+        {
+          "state": "knockout"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of England featuring the St George's Cross, rendered in a sharp, modern digital style. The white background is pristine, and the red cross is punchy. Cinematic lighting creates a sense of occasion against a dark, premium sports interface backdrop.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_1",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAhf2FBH-Yu5BxxyC3e06NV6gDN7iOWI1hTEjSTYmewyJ-1tsHEvh_nMGn5VgCVkfP5D5jZTje7fbhpN9I8SLL_TXnDh6E6VapYkiWpJclFkyZa_69tqvBwYl4tFqbAe0xqlAFXS-nyFjVr-JkdirSp1gfdBPeB9wGAAY4DUtH5JU0YMDvB-lmFqDCmMKZt84sMssZojnFDI3a2iAQQi0XQG0q6dsa2Vb1Ogkq5aahGt2XxG98b5_FSS-UBlOt_esixTwyfZdB1knK5",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        },
+        {
+          "state": "knockout"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of Argentina with its light blue and white stripes and central Sol de Mayo, rendered in a sharp, modern digital style. The sky blue is bright and electric. Lighting is cinematic, emphasizing the iconic design against a dark premium stadium backdrop.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_2",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAm8HlANq61r8vLINWijNuw0LXQpprx20J0zmeEMxeNSu__CBS3KBzSvnJEiglQVNci-7AFQSeXRAbdDNxSDG8sdOquQcO5FbTRREk0f1rtkxSsj2DCImcjy7LkTSg1-2Q9bSNfQVKr6uHqY-684OaCmfDlxziOA9xvVrlKuTzWHieY1Wp9p8YSGN8fNk07TXY9qIyf9L5Owq8oKib1vNDLJHkKkkrcYjV4dMTi51u-htljeipgEA91bPTrg8Aayhn1NH4Pea98segl",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of the United States with its stars and stripes rendered in a sharp, modern digital style. The red and blue are saturated and clean. Cinematic lighting emphasizes the textures, fitting a high-end sports application aesthetic with dark stadium-inspired depth.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_3",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBJwyRz8l-ysvQh_AmHUruPaIoAv70S1dccG8jMQGWyDFHA9RV-aF8XdJ9bp6R0t1LSLrvBfPMVmo7ldDAOhxI2XTYYGVRlT5w8JG2uahp7l_SncOOZhDACYZNa3Fg21PKB_hWMheeIgVu9e566B7z5rBCBY9m5nUuFzFY8tuJtO-8eZSw0c-D9VrbZIe2L6hYKEcps0PtZtkpKUhk3GMFEOLVXUqrAbKzj7I0IeJV-gJEgokArNYp3tJVbwBci1xMJRrhaJ2Hf0Sjv",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        },
+        {
+          "state": "knockout"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of the Netherlands with its horizontal orange, white, and blue stripes (or red, white, blue standard), rendered in a sharp, modern digital style. The orange is electric and vivid. Lighting is cinematic, highlighting the fabric texture against a deep green pitch-black stadium background.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_4",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBZ3aCKqfDhyySaZw1mwtMOUlI2JNhbFM49wZ9sVQvlGjjyaCdFJKIj2gZ8KRdNm24dG6WuzuczRoeLQW1yS0ocih6C1M0TSUJdtc6meO8KUuzRPuZmD6O2qlnpOrrJVU8uoNtiiW_Lc2FNaBTH0itgflMt2HZdeYaNQx3yMjF-CvJZm-vUUC5JFPZ4xOSryZ8tJFv8mCFlIvpji3uqyZNaF5RYEGWGzlcYQN4bRxeGzjRK4wYxtEFV2UORQKGXeyS49y4HhaHPFio1",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        },
+        {
+          "state": "knockout"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of Spain with its red and yellow stripes and coat of arms, rendered in a sharp, modern digital style. The colors are bold and royal. Cinematic lighting creates a high-end professional feel against a dark, pitch-inspired stadium backdrop.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_5",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCZ1Remm3pdT5uRo-ZMmpz6A2IFXeKko5DF2Bql8nVupzObtfbz6C0xHGT--DdJ_hy9lU9rpAU6N6UmFiZmzUvp2oW6R13y3LBi6cC7zxtmkTuf0j2qZp96qXDt2qQlocgClcfsLrkRo7Nc4-wx1VFTfQ6wTWwM6eYe40bWmSExCCr2QRMBxgTRDtGpUkHjirGeOrM5WWzTNv9mq7MZHC-K8NM807GPwUhkHSnJ3Of7veM7qtl_tlZNieSYYuaXJvXV8ppve5I-d3PW",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of Brazil with its green field, yellow rhombus, and blue globe, rendered in a sharp, modern digital style. The green is rich and saturated like a football pitch. Cinematic lighting highlights the texture against a dark, stadium-lit backdrop for a world-class sports app.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_6",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuD__F61D_LHTwMnir00ZipLGGHqBTJcckx9Skfu_hx_ydpNHucUedFSf9BSEFLGzWZ7gGUh7hx-xAlOde81DgKZmYpQGWfW_JDBzAUZQSw70Oi22be_rhbQIwh0Sn2N-LVfxzajGDhfd5_Qc3C7FMxvJ7-tOD6IP6PmtSZl9Y36nA92Z7hSOkZTglbo7fXGMyJVOqGvISkRl4ypsiEQxIMwkrzfq5Mx-VF-GIVkiJ_FtiKt7gYapgRv2MZeY5UEUxtfiisHYumW4-Uc",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "avatar",
+      "state": "success",
+      "alt": "A high-quality, vibrant flag of Germany with its black, red, and gold stripes, rendered in a sharp, modern digital style. The gold is punchy and the red is deep. Cinematic lighting emphasizes the fabric textures against a premium dark-themed stadium background.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_avatar_7",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDcGdBqhvJ5A_0YhnchIxoPWvAV1EfsblphXxONziDs0Uz_7t3-ysLECjjb_SICybyk6jAT8Z_mx2JUg-ii4OJSwrWpVrYIpFEmPrPHRks7wftVlIDUM27SVfpAizSXHZogUZSLZD0mcZ0j2JKSPFd7AijthYEeVhc4P6Jn3niwQsfoiiWaNY3LjcQlLkkx13bVU7H-4TPKMRz26CIScyob6gMf3ozOYdmy8li4TpQqWvUse8nR83-MXw5Iti6GFAyxnBa59sOa5SsA",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}

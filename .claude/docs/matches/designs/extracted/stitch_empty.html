@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kickoff26 | Matches</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&amp;family=Outfit:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0A1209',
+                        surface: '#141E12',
+                        'surface-variant': '#1E3020',
+                        'on-surface': '#E2EEDF',
+                        'on-surface-variant': '#A5C0A0',
+                        outline: '#5C7A5A',
+                        'outline-variant': '#2E4A2C',
+                        primary: '#86E8AB',
+                        'on-primary': '#003919',
+                        'primary-container': '#005227',
+                        'on-primary-container': '#C8FFD7',
+                        secondary: '#FFD700',
+                        tertiary: '#4FC3F7',
+                        error: '#FFB4AB',
+                        'on-error': '#690005',
+                        'error-container': '#93000A',
+                        'on-error-container': '#FFDAD6',
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.5rem',
+                        'small': '6px',
+                        'medium': '12px',
+                        'large': '20px',
+                        'xl': '1.5rem',
+                        'full': '9999px'
+                    },
+                    fontFamily: {
+                        headline: ['Outfit', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Public Sans', 'sans-serif'],
+                        label: ['Public Sans', 'sans-serif']
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-red {
+            animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TOP APP BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 h-[64px] bg-background border-b border-outline-variant flex justify-between items-center px-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">sports_soccer</span>
+<h1 class="font-headline text-[22px] font-extrabold tracking-tight text-primary uppercase">MATCHES</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</button>
+<button class="hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">star</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-24">
+<!-- SEGMENTED CONTROL -->
+<div class="px-4 py-4">
+<div class="bg-surface-variant p-1 rounded-xl flex">
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary font-bold text-sm transition-all shadow-lg">Group Stage</button>
+<button class="flex-1 py-2 rounded-lg text-on-surface-variant font-medium text-sm transition-all hover:text-on-surface">Knockout</button>
+</div>
+</div>
+<!-- STICKY FILTER ROW -->
+<div class="sticky top-[64px] z-40 bg-background/95 backdrop-blur-md pb-2">
+<!-- Matchday Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-2 px-4 py-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary-container text-on-primary-container border border-primary/20 text-xs font-bold uppercase tracking-wider">Matchday 1</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant text-xs font-bold uppercase tracking-wider">Matchday 2</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant text-xs font-bold uppercase tracking-wider">Matchday 3</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant text-xs font-bold uppercase tracking-wider">Matchday 4</button>
+</div>
+<!-- Group Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-2 px-4 py-1">
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-primary text-on-primary font-bold shadow-md shadow-primary/20">A</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">B</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">C</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">D</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">E</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">F</button>
+</div>
+</div>
+<!-- FIXTURES LIST -->
+<div class="flex flex-col items-center justify-center py-20 px-8 text-center gap-4">
+<span class="material-symbols-outlined text-6xl text-on-surface-variant">event_busy</span>
+<div class="space-y-2">
+<h3 class="font-headline text-xl font-bold text-on-surface">No matches found</h3>
+<p class="text-on-surface-variant text-sm">Try a different matchday or group filter</p>
+</div>
+</div>
+</main>
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] bg-surface flex justify-around items-center px-2 py-3 rounded-t-large shadow-[0_-4px_12px_rgba(0,0,0,0.5)]">
+<!-- Today Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Today</span>
+</a>
+<!-- Matches Tab (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_score</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Matches</span>
+</a>
+<!-- Groups Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Groups</span>
+</a>
+<!-- Teams Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Teams</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for chips
+        document.querySelectorAll('.overflow-x-auto button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Determine which row we are in
+                const parent = this.parentElement;
+                parent.querySelectorAll('button').forEach(btn => {
+                    // Reset styling (simplified logic for demo)
+                    btn.classList.remove('bg-primary', 'text-on-primary', 'bg-primary-container', 'text-on-primary-container', 'shadow-primary/20');
+                    btn.classList.add('bg-surface', 'bg-surface-variant', 'text-on-surface-variant');
+                });
+                
+                // Set active styling
+                this.classList.remove('bg-surface', 'bg-surface-variant', 'text-on-surface-variant');
+                if (this.innerText.length === 1) { // Group chips
+                    this.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'shadow-primary/20');
+                } else { // Matchday chips
+                    this.classList.add('bg-primary-container', 'text-on-primary-container');
+                }
+            });
+        });
+
+        // Toggle Favorites
+        document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+            if (icon.innerText === 'star') {
+                icon.parentElement.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                    icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                    icon.classList.toggle('text-secondary', !isFilled);
+                    icon.classList.toggle('text-on-surface-variant', isFilled);
+                });
+            }
+        });
+    </script>
+</body></html>

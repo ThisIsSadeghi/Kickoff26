@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="matches_title">MATCHES</string>
+    <string name="segment_group_stage">Group Stage</string>
+    <string name="segment_knockout">Knockout</string>
+    <string name="matchday_template">Matchday %1$d</string>
+    <string name="group_badge_template">Group %1$s</string>
+    <string name="live_minute_template">Live %1$s\'</string>
+    <string name="ft_label">FT</string>
+    <string name="vs_label">VS</string>
+    <string name="cd_location">Location</string>
+    <string name="stadium_template">%1$s, %2$s</string>
+    <string name="knockout_round_of_32">Round of 32</string>
+    <string name="knockout_round_of_16">Round of 16</string>
+    <string name="knockout_quarter_finals">Quarter-Finals</string>
+    <string name="knockout_semi_finals">Semi-Finals</string>
+    <string name="knockout_final">Final</string>
+    <string name="knockout_tbd">TBD</string>
+    <string name="knockout_locked_label">Decided after\ngroup stage</string>
+    <string name="cd_trophy">Trophy</string>
+    <string name="empty_title">No matches found</string>
+    <string name="empty_subtitle">Try a different matchday or group filter</string>
+    <string name="error_title">Couldn\'t load matches</string>
+    <string name="error_message">Check your connection and try again</string>
+</resources>

@@ -1,0 +1,338 @@
+{
+  "feature": "matches",
+  "type": "icons",
+  "icons": [
+    {
+      "name": "calendar_today",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "calendar_today",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/calendar_today.xml",
+      "res_reference": "DesignSystemResources.drawable.calendar_today",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/calendar_today/materialsymbolsoutlined/calendar_today_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 2,
+      "users": [
+        "home",
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "emoji_events",
+      "style": "outlined",
+      "filled": false,
+      "scope": "domain",
+      "drawable_name": "emoji_events",
+      "extension": "xml",
+      "drawable_path": "feature/matches/src/commonMain/composeResources/drawable/emoji_events.xml",
+      "res_reference": "Res.drawable.emoji_events",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/emoji_events/materialsymbolsoutlined/emoji_events_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "knockout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "event_busy",
+      "style": "outlined",
+      "filled": false,
+      "scope": "domain",
+      "drawable_name": "event_busy",
+      "extension": "xml",
+      "drawable_path": "feature/matches/src/commonMain/composeResources/drawable/event_busy.xml",
+      "res_reference": "Res.drawable.event_busy",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/event_busy/materialsymbolsoutlined/event_busy_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "grid_view",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "grid_view",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/grid_view.xml",
+      "res_reference": "DesignSystemResources.drawable.grid_view",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/grid_view/materialsymbolsoutlined/grid_view_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 2,
+      "users": [
+        "matches",
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "groups",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "groups",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/groups.xml",
+      "res_reference": "DesignSystemResources.drawable.groups",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/groups/materialsymbolsoutlined/groups_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 2,
+      "users": [
+        "matches",
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "location_on",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "location_on",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/location_on.xml",
+      "res_reference": "DesignSystemResources.drawable.location_on",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/location_on/materialsymbolsoutlined/location_on_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 2,
+      "users": [
+        "matches",
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "lock",
+      "style": "outlined",
+      "filled": false,
+      "scope": "domain",
+      "drawable_name": "lock",
+      "extension": "xml",
+      "drawable_path": "feature/matches/src/commonMain/composeResources/drawable/lock.xml",
+      "res_reference": "Res.drawable.lock",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/lock/materialsymbolsoutlined/lock_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "knockout",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "search",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/search.xml",
+      "res_reference": "DesignSystemResources.drawable.search",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/search/materialsymbolsoutlined/search_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "sports_score",
+      "style": "outlined",
+      "filled": true,
+      "scope": "domain",
+      "drawable_name": "sports_score_fill",
+      "extension": "xml",
+      "drawable_path": "feature/matches/src/commonMain/composeResources/drawable/sports_score_fill.xml",
+      "res_reference": "Res.drawable.sports_score_fill",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/sports_score/materialsymbolsoutlined/sports_score_fill1_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "sports_soccer",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "sports_soccer",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/sports_soccer.xml",
+      "res_reference": "DesignSystemResources.drawable.sports_soccer",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/sports_soccer/materialsymbolsoutlined/sports_soccer_24px.xml",
+      "download_status": "skip-exists",
+      "usage_count": 3,
+      "users": [
+        "home",
+        "matches",
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        },
+        {
+          "state": "failed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "star",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "star",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/star.xml",
+      "res_reference": "DesignSystemResources.drawable.star",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/star/materialsymbolsoutlined/star_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 4
+        },
+        {
+          "state": "knockout",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "star",
+      "style": "outlined",
+      "filled": true,
+      "scope": "chrome",
+      "drawable_name": "star_fill",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/star_fill.xml",
+      "res_reference": "DesignSystemResources.drawable.star_fill",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/star/materialsymbolsoutlined/star_fill1_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "matches"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}

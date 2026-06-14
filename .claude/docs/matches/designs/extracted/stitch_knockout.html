@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kickoff26 | Matches</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&amp;family=Outfit:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0A1209',
+                        surface: '#141E12',
+                        'surface-variant': '#1E3020',
+                        'on-surface': '#E2EEDF',
+                        'on-surface-variant': '#A5C0A0',
+                        outline: '#5C7A5A',
+                        'outline-variant': '#2E4A2C',
+                        primary: '#86E8AB',
+                        'on-primary': '#003919',
+                        'primary-container': '#005227',
+                        'on-primary-container': '#C8FFD7',
+                        secondary: '#FFD700',
+                        tertiary: '#4FC3F7',
+                        error: '#FFB4AB',
+                        'on-error': '#690005',
+                        'error-container': '#93000A',
+                        'on-error-container': '#FFDAD6',
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.5rem',
+                        'small': '6px',
+                        'medium': '12px',
+                        'large': '20px',
+                        'xl': '1.5rem',
+                        'full': '9999px'
+                    },
+                    fontFamily: {
+                        headline: ['Outfit', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Public Sans', 'sans-serif'],
+                        label: ['Public Sans', 'sans-serif']
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .bracket-connector {
+            position: absolute;
+            border-color: #2E4A2C; /* outline-variant */
+            border-style: solid;
+            pointer-events: none;
+        }
+        .connector-right {
+            border-width: 1px 1px 1px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .connector-left {
+            border-width: 0 0 1px 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TOP APP BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 h-[64px] bg-background border-b border-outline-variant flex justify-between items-center px-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">sports_soccer</span>
+<h1 class="font-headline text-[22px] font-extrabold tracking-tight text-primary uppercase">MATCHES</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</button>
+<button class="hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">star</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-24 min-h-screen">
+<!-- SEGMENTED CONTROL -->
+<div class="px-4 py-4">
+<div class="bg-surface-variant p-1 rounded-xl flex">
+<button class="flex-1 py-2 rounded-lg text-on-surface-variant font-medium text-sm transition-all hover:text-on-surface">Group Stage</button>
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary font-bold text-sm transition-all shadow-lg">Knockout</button>
+</div>
+</div>
+<!-- HORIZONTAL BRACKET CONTAINER -->
+<div class="overflow-x-auto hide-scrollbar">
+<div class="flex gap-12 px-6 py-4 min-w-max h-[720px]">
+<!-- COLUMN 1: ROUND OF 32 -->
+<div class="flex flex-col w-48 shrink-0">
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-center mb-6">Round of 32</h3>
+<div class="flex flex-col gap-4 flex-1 justify-between py-2">
+<!-- Real Match 1 -->
+<div class="bg-surface border border-outline-variant/30 rounded-medium p-2 h-16 flex flex-col justify-center relative">
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-2">
+<img alt="MEX" class="w-4 h-4 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf5Z7oU6f5SYwW0M_Ix-nY1ktBZKc95aks7jFNE8EQW2NN-kcL5OM3h9Ia1LilzXSoFDaE05a1H2JbyYlO1XG1LzsecxMSzdOz4Xj0-LTRLYz7R-pHD0NzadfAcHBvO-Rn9_YBGERV_9Xm2euRW14imtT1rSlygT_WwAZkqReYDb9nGTZtqCLprRmLVGGqewcDP4AYfbaB1o6KIj5JWj-8r3QfzRDdqpqRv1goDLi27ahrBpi5uzBCENvggZHqntYEnKkAXexKhELs"/>
+<span class="text-[11px] font-bold">MEX</span>
+</div>
+<span class="text-[11px] font-black text-primary">2</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<img alt="NED" class="w-4 h-4 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ3aCKqfDhyySaZw1mwtMOUlI2JNhbFM49wZ9sVQvlGjjyaCdFJKIj2gZ8KRdNm24dG6WuzuczRoeLQW1yS0ocih6C1M0TSUJdtc6meO8KUuzRPuZmD6O2qlnpOrrJVU8uoNtiiW_Lc2FNaBTH0itgflMt2HZdeYaNQx3yMjF-CvJZm-vUUC5JFPZ4xOSryZ8tJFv8mCFlIvpji3uqyZNaF5RYEGWGzlcYQN4bRxeGzjRK4wYxtEFV2UORQKGXeyS49y4HhaHPFio1"/>
+<span class="text-[11px] font-bold">NED</span>
+</div>
+<span class="text-[11px] font-black">1</span>
+</div>
+<div class="bracket-connector connector-right absolute -right-12 top-[32px] w-12 h-10"></div>
+</div>
+<!-- Real Match 2 -->
+<div class="bg-surface border border-outline-variant/30 rounded-medium p-2 h-16 flex flex-col justify-center relative">
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-2">
+<img alt="USA" class="w-4 h-4 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJwyRz8l-ysvQh_AmHUruPaIoAv70S1dccG8jMQGWyDFHA9RV-aF8XdJ9bp6R0t1LSLrvBfPMVmo7ldDAOhxI2XTYYGVRlT5w8JG2uahp7l_SncOOZhDACYZNa3Fg21PKB_hWMheeIgVu9e566B7z5rBCBY9m5nUuFzFY8tuJtO-8eZSw0c-D9VrbZIe2L6hYKEcps0PtZtkpKUhk3GMFEOLVXUqrAbKzj7I0IeJV-gJEgokArNYp3tJVbwBci1xMJRrhaJ2Hf0Sjv"/>
+<span class="text-[11px] font-bold">USA</span>
+</div>
+<span class="text-[11px] font-black text-primary">1 (4)</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<img alt="ENG" class="w-4 h-4 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhf2FBH-Yu5BxxyC3e06NV6gDN7iOWI1hTEjSTYmewyJ-1tsHEvh_nMGn5VgCVkfP5D5jZTje7fbhpN9I8SLL_TXnDh6E6VapYkiWpJclFkyZa_69tqvBwYl4tFqbAe0xqlAFXS-nyFjVr-JkdirSp1gfdBPeB9wGAAY4DUtH5JU0YMDvB-lmFqDCmMKZt84sMssZojnFDI3a2iAQQi0XQG0q6dsa2Vb1Ogkq5aahGt2XxG98b5_FSS-UBlOt_esixTwyfZdB1knK5"/>
+<span class="text-[11px] font-bold">ENG</span>
+</div>
+<span class="text-[11px] font-black">1 (2)</span>
+</div>
+<div class="bracket-connector connector-right absolute -right-12 bottom-[32px] w-12 h-10 border-t-0 rounded-t-none"></div>
+</div>
+<!-- Placeholder Match 3-8 -->
+<div class="bg-surface border border-outline-variant/10 rounded-medium p-2 h-16 flex flex-col justify-center opacity-40 relative"><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="bracket-connector connector-right absolute -right-12 top-[32px] w-12 h-10"></div></div>
+<div class="bg-surface border border-outline-variant/10 rounded-medium p-2 h-16 flex flex-col justify-center opacity-40 relative"><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="bracket-connector connector-right absolute -right-12 bottom-[32px] w-12 h-10 border-t-0 rounded-t-none"></div></div>
+<div class="bg-surface border border-outline-variant/10 rounded-medium p-2 h-16 flex flex-col justify-center opacity-40 relative"><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="bracket-connector connector-right absolute -right-12 top-[32px] w-12 h-10"></div></div>
+<div class="bg-surface border border-outline-variant/10 rounded-medium p-2 h-16 flex flex-col justify-center opacity-40 relative"><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="bracket-connector connector-right absolute -right-12 bottom-[32px] w-12 h-10 border-t-0 rounded-t-none"></div></div>
+<div class="bg-surface border border-outline-variant/10 rounded-medium p-2 h-16 flex flex-col justify-center opacity-40 relative"><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="bracket-connector connector-right absolute -right-12 top-[32px] w-12 h-10"></div></div>
+<div class="bg-surface border border-outline-variant/10 rounded-medium p-2 h-16 flex flex-col justify-center opacity-40 relative"><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-surface-variant"></div><span class="text-[10px] font-medium">TBD</span></div></div><div class="bracket-connector connector-right absolute -right-12 bottom-[32px] w-12 h-10 border-t-0 rounded-t-none"></div></div>
+</div>
+</div>
+<!-- COLUMN 2: ROUND OF 16 -->
+<div class="flex flex-col w-48 shrink-0">
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-center mb-6">Round of 16</h3>
+<div class="flex flex-col gap-8 flex-1 justify-around py-12">
+<div class="bg-surface-variant/30 border border-outline-variant/20 border-dashed rounded-medium p-4 h-24 flex flex-col items-center justify-center gap-1 opacity-60 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-right absolute -right-12 top-[48px] w-12 h-20"></div>
+</div>
+<div class="bg-surface-variant/30 border border-outline-variant/20 border-dashed rounded-medium p-4 h-24 flex flex-col items-center justify-center gap-1 opacity-60 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-right absolute -right-12 bottom-[48px] w-12 h-20 border-t-0 rounded-t-none"></div>
+</div>
+<div class="bg-surface-variant/30 border border-outline-variant/20 border-dashed rounded-medium p-4 h-24 flex flex-col items-center justify-center gap-1 opacity-60 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-right absolute -right-12 top-[48px] w-12 h-20"></div>
+</div>
+<div class="bg-surface-variant/30 border border-outline-variant/20 border-dashed rounded-medium p-4 h-24 flex flex-col items-center justify-center gap-1 opacity-60 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-right absolute -right-12 bottom-[48px] w-12 h-20 border-t-0 rounded-t-none"></div>
+</div>
+</div>
+</div>
+<!-- COLUMN 3: QUARTER-FINALS -->
+<div class="flex flex-col w-48 shrink-0">
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-center mb-6">Quarter-Finals</h3>
+<div class="flex flex-col gap-12 flex-1 justify-around py-24">
+<div class="bg-surface-variant/20 border border-outline-variant/20 border-dashed rounded-medium p-4 h-28 flex flex-col items-center justify-center gap-1 opacity-40 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-right absolute -right-12 top-[56px] w-12 h-40"></div>
+</div>
+<div class="bg-surface-variant/20 border border-outline-variant/20 border-dashed rounded-medium p-4 h-28 flex flex-col items-center justify-center gap-1 opacity-40 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-right absolute -right-12 bottom-[56px] w-12 h-40 border-t-0 rounded-t-none"></div>
+</div>
+</div>
+</div>
+<!-- COLUMN 4: SEMI-FINALS -->
+<div class="flex flex-col w-48 shrink-0">
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-center mb-6">Semi-Finals</h3>
+<div class="flex flex-col flex-1 justify-center py-32">
+<div class="bg-surface-variant/10 border border-outline-variant/20 border-dashed rounded-medium p-4 h-32 flex flex-col items-center justify-center gap-1 opacity-30 relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">lock</span>
+<span class="text-[8px] font-bold uppercase text-on-surface-variant text-center leading-tight">Decided after<br/>group stage</span>
+<div class="bracket-connector connector-left absolute -right-12 top-[64px] w-12"></div>
+</div>
+</div>
+</div>
+<!-- COLUMN 5: FINAL -->
+<div class="flex flex-col w-56 shrink-0">
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-primary text-center mb-6">Final</h3>
+<div class="flex flex-col flex-1 justify-center items-center">
+<div class="bg-primary-container/20 border-2 border-secondary/50 rounded-xl p-8 w-full flex flex-col items-center justify-center gap-4 shadow-xl shadow-primary/5 relative">
+<span class="material-symbols-outlined text-secondary text-5xl drop-shadow-md">emoji_events</span>
+<div class="text-center">
+<span class="text-[10px] font-black uppercase tracking-widest text-primary block mb-1">July 19, 2026</span>
+<span class="text-xs font-bold text-on-surface">MetLife Stadium</span>
+<span class="text-[8px] font-medium text-on-surface-variant block mt-2 opacity-60">NEW JERSEY, USA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] bg-surface flex justify-around items-center px-2 py-3 rounded-t-large shadow-[0_-4px_12px_rgba(0,0,0,0.5)]">
+<!-- Today Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Today</span>
+</a>
+<!-- Matches Tab (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-5 py-1 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_score</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Matches</span>
+</a>
+<!-- Groups Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Groups</span>
+</a>
+<!-- Teams Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Teams</span>
+</a>
+</nav>
+<script>
+    // Toggle Favorites
+    document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+        if (icon.innerText === 'star') {
+            icon.parentElement.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                icon.classList.toggle('text-secondary', !isFilled);
+                icon.classList.toggle('text-on-surface-variant', isFilled);
+            });
+        }
+    });
+</script>
+</body></html>

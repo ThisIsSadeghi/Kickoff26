@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kickoff26 | Matches</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&amp;family=Outfit:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0A1209',
+                        surface: '#141E12',
+                        'surface-variant': '#1E3020',
+                        'on-surface': '#E2EEDF',
+                        'on-surface-variant': '#A5C0A0',
+                        outline: '#5C7A5A',
+                        'outline-variant': '#2E4A2C',
+                        primary: '#86E8AB',
+                        'on-primary': '#003919',
+                        'primary-container': '#005227',
+                        'on-primary-container': '#C8FFD7',
+                        secondary: '#FFD700',
+                        tertiary: '#4FC3F7',
+                        error: '#FFB4AB',
+                        'on-error': '#690005',
+                        'error-container': '#93000A',
+                        'on-error-container': '#FFDAD6',
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.5rem',
+                        'small': '6px',
+                        'medium': '12px',
+                        'large': '20px',
+                        'xl': '1.5rem',
+                        'full': '9999px'
+                    },
+                    fontFamily: {
+                        headline: ['Outfit', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Public Sans', 'sans-serif'],
+                        label: ['Public Sans', 'sans-serif']
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-red {
+            animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TOP APP BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 h-[64px] bg-background border-b border-outline-variant flex justify-between items-center px-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">sports_soccer</span>
+<h1 class="font-headline text-[22px] font-extrabold tracking-tight text-primary uppercase">MATCHES</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</button>
+<button class="hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">star</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-24">
+<!-- SEGMENTED CONTROL -->
+<div class="px-4 py-4">
+<div class="bg-surface-variant p-1 rounded-xl flex">
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary font-bold text-sm transition-all shadow-lg">Group Stage</button>
+<button class="flex-1 py-2 rounded-lg text-on-surface-variant font-medium text-sm transition-all hover:text-on-surface">Knockout</button>
+</div>
+</div>
+<!-- STICKY FILTER ROW -->
+<div class="sticky top-[64px] z-40 bg-background/95 backdrop-blur-md pb-2">
+<!-- Matchday Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-2 px-4 py-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary-container text-on-primary-container border border-primary/20 text-xs font-bold uppercase tracking-wider">Matchday 1</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant text-xs font-bold uppercase tracking-wider">Matchday 2</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant text-xs font-bold uppercase tracking-wider">Matchday 3</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant border border-outline-variant text-xs font-bold uppercase tracking-wider">Matchday 4</button>
+</div>
+<!-- Group Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-2 px-4 py-1">
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-primary text-on-primary font-bold shadow-md shadow-primary/20">A</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">B</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">C</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">D</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">E</button>
+<button class="min-w-[40px] h-10 flex items-center justify-center rounded-xl bg-surface text-on-surface-variant border border-outline-variant font-bold">F</button>
+</div>
+</div>
+<!-- FIXTURES LIST -->
+<div class="px-4 space-y-8 mt-4">
+<!-- SECTION: FRIDAY JUNE 12 -->
+<section>
+<header class="flex items-center gap-3 mb-4">
+<div class="h-px flex-1 bg-outline-variant"></div>
+<h2 class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] uppercase">Friday, June 12</h2>
+<div class="h-px flex-1 bg-outline-variant"></div>
+</header>
+<div class="space-y-4">
+<!-- MATCH CARD: LIVE -->
+<div class="bg-surface rounded-large p-4 shadow-sm relative overflow-hidden group border border-outline-variant/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container/30 text-primary px-2 py-0.5 rounded-small text-[10px] font-bold tracking-wider uppercase border border-primary/20">Group A</span>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2">
+<!-- Team Home -->
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="Mexico Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of Mexico with the eagle emblem clearly visible, rendered in a sharp, modern digital style. The green, white, and red colors are saturated and punchy to fit a premium dark-themed sports application. Lighting is cinematic, highlighting the fabric texture against a dark stadium-like background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf5Z7oU6f5SYwW0M_Ix-nY1ktBZKc95aks7jFNE8EQW2NN-kcL5OM3h9Ia1LilzXSoFDaE05a1H2JbyYlO1XG1LzsecxMSzdOz4Xj0-LTRLYz7R-pHD0NzadfAcHBvO-Rn9_YBGERV_9Xm2euRW14imtT1rSlygT_WwAZkqReYDb9nGTZtqCLprRmLVGGqewcDP4AYfbaB1o6KIj5JWj-8r3QfzRDdqpqRv1goDLi27ahrBpi5uzBCENvggZHqntYEnKkAXexKhELs"/>
+</div>
+<span class="text-lg font-bold">MEX</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Mexico</span>
+</div>
+<!-- Score/Status Center -->
+<div class="flex flex-col items-center justify-center gap-1">
+<div class="text-3xl font-black font-headline flex items-center gap-3">
+<span>2</span>
+<span class="text-primary/30">-</span>
+<span>1</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-error-container/20 rounded-full border border-error/20 animate-pulse-red">
+<div class="w-1.5 h-1.5 bg-error rounded-full"></div>
+<span class="text-error text-[10px] font-black uppercase tracking-widest">Live 67'</span>
+</div>
+</div>
+<!-- Team Away -->
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="Netherlands Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of the Netherlands with its horizontal orange, white, and blue stripes (or red, white, blue standard), rendered in a sharp, modern digital style. The orange is electric and vivid. Lighting is cinematic, highlighting the fabric texture against a deep green pitch-black stadium background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ3aCKqfDhyySaZw1mwtMOUlI2JNhbFM49wZ9sVQvlGjjyaCdFJKIj2gZ8KRdNm24dG6WuzuczRoeLQW1yS0ocih6C1M0TSUJdtc6meO8KUuzRPuZmD6O2qlnpOrrJVU8uoNtiiW_Lc2FNaBTH0itgflMt2HZdeYaNQx3yMjF-CvJZm-vUUC5JFPZ4xOSryZ8tJFv8mCFlIvpji3uqyZNaF5RYEGWGzlcYQN4bRxeGzjRK4wYxtEFV2UORQKGXeyS49y4HhaHPFio1"/>
+</div>
+<span class="text-lg font-bold">NED</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Netherlands</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Estadio Azteca, Mexico City</span>
+</div>
+</div>
+<!-- MATCH CARD: FINAL -->
+<div class="bg-surface rounded-large p-4 shadow-sm relative overflow-hidden group border border-outline-variant/30 active:scale-[0.98] transition-transform opacity-90">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-small text-[10px] font-bold tracking-wider uppercase border border-outline-variant">Group B</span>
+<button class="text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="USA Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of the United States with its stars and stripes rendered in a sharp, modern digital style. The red and blue are saturated and clean. Cinematic lighting emphasizes the textures, fitting a high-end sports application aesthetic with dark stadium-inspired depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJwyRz8l-ysvQh_AmHUruPaIoAv70S1dccG8jMQGWyDFHA9RV-aF8XdJ9bp6R0t1LSLrvBfPMVmo7ldDAOhxI2XTYYGVRlT5w8JG2uahp7l_SncOOZhDACYZNa3Fg21PKB_hWMheeIgVu9e566B7z5rBCBY9m5nUuFzFY8tuJtO-8eZSw0c-D9VrbZIe2L6hYKEcps0PtZtkpKUhk3GMFEOLVXUqrAbKzj7I0IeJV-gJEgokArNYp3tJVbwBci1xMJRrhaJ2Hf0Sjv"/>
+</div>
+<span class="text-lg font-bold">USA</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">United States</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1">
+<div class="text-3xl font-black font-headline flex items-center gap-3 text-on-surface-variant">
+<span>1</span>
+<span>-</span>
+<span>1</span>
+</div>
+<div class="px-3 py-1 bg-surface-variant rounded-full border border-outline-variant">
+<span class="text-on-surface-variant text-[10px] font-black uppercase tracking-widest">FT</span>
+</div>
+</div>
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="England Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of England featuring the St George's Cross, rendered in a sharp, modern digital style. The white background is pristine, and the red cross is punchy. Cinematic lighting creates a sense of occasion against a dark, premium sports interface backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhf2FBH-Yu5BxxyC3e06NV6gDN7iOWI1hTEjSTYmewyJ-1tsHEvh_nMGn5VgCVkfP5D5jZTje7fbhpN9I8SLL_TXnDh6E6VapYkiWpJclFkyZa_69tqvBwYl4tFqbAe0xqlAFXS-nyFjVr-JkdirSp1gfdBPeB9wGAAY4DUtH5JU0YMDvB-lmFqDCmMKZt84sMssZojnFDI3a2iAQQi0XQG0q6dsa2Vb1Ogkq5aahGt2XxG98b5_FSS-UBlOt_esixTwyfZdB1knK5"/>
+</div>
+<span class="text-lg font-bold">ENG</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">England</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">SoFi Stadium, Inglewood</span>
+</div>
+</div>
+<!-- MATCH CARD: UPCOMING -->
+<div class="bg-surface rounded-large p-4 shadow-sm relative overflow-hidden group border border-outline-variant/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary/10 text-tertiary px-2 py-0.5 rounded-small text-[10px] font-bold tracking-wider uppercase border border-tertiary/20">Group C</span>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="Argentina Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of Argentina with its light blue and white stripes and central Sol de Mayo, rendered in a sharp, modern digital style. The sky blue is bright and electric. Lighting is cinematic, emphasizing the iconic design against a dark premium stadium backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm8HlANq61r8vLINWijNuw0LXQpprx20J0zmeEMxeNSu__CBS3KBzSvnJEiglQVNci-7AFQSeXRAbdDNxSDG8sdOquQcO5FbTRREk0f1rtkxSsj2DCImcjy7LkTSg1-2Q9bSNfQVKr6uHqY-684OaCmfDlxziOA9xvVrlKuTzWHieY1Wp9p8YSGN8fNk07TXY9qIyf9L5Owq8oKib1vNDLJHkKkkrcYjV4dMTi51u-htljeipgEA91bPTrg8Aayhn1NH4Pea98segl"/>
+</div>
+<span class="text-lg font-bold">ARG</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Argentina</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1">
+<div class="text-3xl font-black font-headline text-primary">
+<span>21:00</span>
+</div>
+<div class="px-2">
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">VS</span>
+</div>
+</div>
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="Brazil Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of Brazil with its green field, yellow rhombus, and blue globe, rendered in a sharp, modern digital style. The green is rich and saturated like a football pitch. Cinematic lighting highlights the texture against a dark, stadium-lit backdrop for a world-class sports app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD__F61D_LHTwMnir00ZipLGGHqBTJcckx9Skfu_hx_ydpNHucUedFSf9BSEFLGzWZ7gGUh7hx-xAlOde81DgKZmYpQGWfW_JDBzAUZQSw70Oi22be_rhbQIwh0Sn2N-LVfxzajGDhfd5_Qc3C7FMxvJ7-tOD6IP6PmtSZl9Y36nA92Z7hSOkZTglbo7fXGMyJVOqGvISkRl4ypsiEQxIMwkrzfq5Mx-VF-GIVkiJ_FtiKt7gYapgRv2MZeY5UEUxtfiisHYumW4-Uc"/>
+</div>
+<span class="text-lg font-bold">BRA</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Brazil</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">MetLife Stadium, New Jersey</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: SATURDAY JUNE 13 -->
+<section>
+<header class="flex items-center gap-3 mb-4">
+<div class="h-px flex-1 bg-outline-variant"></div>
+<h2 class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] uppercase">Saturday, June 13</h2>
+<div class="h-px flex-1 bg-outline-variant"></div>
+</header>
+<div class="space-y-4">
+<!-- MATCH CARD: UPCOMING -->
+<div class="bg-surface rounded-large p-4 shadow-sm relative overflow-hidden group border border-outline-variant/30 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-small text-[10px] font-bold tracking-wider uppercase border border-secondary/20">Group E</span>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="Spain Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of Spain with its red and yellow stripes and coat of arms, rendered in a sharp, modern digital style. The colors are bold and royal. Cinematic lighting creates a high-end professional feel against a dark, pitch-inspired stadium backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ1Remm3pdT5uRo-ZMmpz6A2IFXeKko5DF2Bql8nVupzObtfbz6C0xHGT--DdJ_hy9lU9rpAU6N6UmFiZmzUvp2oW6R13y3LBi6cC7zxtmkTuf0j2qZp96qXDt2qQlocgClcfsLrkRo7Nc4-wx1VFTfQ6wTWwM6eYe40bWmSExCCr2QRMBxgTRDtGpUkHjirGeOrM5WWzTNv9mq7MZHC-K8NM807GPwUhkHSnJ3Of7veM7qtl_tlZNieSYYuaXJvXV8ppve5I-d3PW"/>
+</div>
+<span class="text-lg font-bold">ESP</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Spain</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1">
+<div class="text-3xl font-black font-headline text-primary">
+<span>14:00</span>
+</div>
+<div class="px-2">
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">VS</span>
+</div>
+</div>
+<div class="flex flex-col items-center flex-1 text-center">
+<div class="w-14 h-14 rounded-full overflow-hidden mb-2 bg-surface-variant ring-2 ring-outline-variant p-0.5">
+<img alt="Germany Flag" class="w-full h-full object-cover rounded-full" data-alt="A high-quality, vibrant flag of Germany with its black, red, and gold stripes, rendered in a sharp, modern digital style. The gold is punchy and the red is deep. Cinematic lighting emphasizes the fabric textures against a premium dark-themed stadium background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcGdBqhvJ5A_0YhnchIxoPWvAV1EfsblphXxONziDs0Uz_7t3-ysLECjjb_SICybyk6jAT8Z_mx2JUg-ii4OJSwrWpVrYIpFEmPrPHRks7wftVlIDUM27SVfpAizSXHZogUZSLZD0mcZ0j2JKSPFd7AijthYEeVhc4P6Jn3niwQsfoiiWaNY3LjcQlLkkx13bVU7H-4TPKMRz26CIScyob6gMf3ozOYdmy8li4TpQqWvUse8nR83-MXw5Iti6GFAyxnBa59sOa5SsA"/>
+</div>
+<span class="text-lg font-bold">GER</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Germany</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">BC Place, Vancouver</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] bg-surface flex justify-around items-center px-2 py-3 rounded-t-large shadow-[0_-4px_12px_rgba(0,0,0,0.5)]">
+<!-- Today Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Today</span>
+</a>
+<!-- Matches Tab (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_score</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Matches</span>
+</a>
+<!-- Groups Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Groups</span>
+</a>
+<!-- Teams Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label text-[10px] uppercase tracking-widest mt-1">Teams</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for chips
+        document.querySelectorAll('.overflow-x-auto button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Determine which row we are in
+                const parent = this.parentElement;
+                parent.querySelectorAll('button').forEach(btn => {
+                    // Reset styling (simplified logic for demo)
+                    btn.classList.remove('bg-primary', 'text-on-primary', 'bg-primary-container', 'text-on-primary-container', 'shadow-primary/20');
+                    btn.classList.add('bg-surface', 'bg-surface-variant', 'text-on-surface-variant');
+                });
+                
+                // Set active styling
+                this.classList.remove('bg-surface', 'bg-surface-variant', 'text-on-surface-variant');
+                if (this.innerText.length === 1) { // Group chips
+                    this.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'shadow-primary/20');
+                } else { // Matchday chips
+                    this.classList.add('bg-primary-container', 'text-on-primary-container');
+                }
+            });
+        });
+
+        // Toggle Favorites
+        document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+            if (icon.innerText === 'star') {
+                icon.parentElement.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                    icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                    icon.classList.toggle('text-secondary', !isFilled);
+                    icon.classList.toggle('text-on-surface-variant', isFilled);
+                });
+            }
+        });
+    </script>
+</body></html>
