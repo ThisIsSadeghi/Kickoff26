@@ -38,10 +38,13 @@
       "screenshot": ".claude/docs/_shared/designs/loading.png",
       "htmlPath": ".claude/docs/_shared/designs/extracted/stitch_loading.html",
       "tokensPath": ".claude/docs/_shared/designs/extracted/tokens_loading.md",
-      "dimensions": { "width": 780, "height": 1768 },
+      "dimensions": {
+        "width": 780,
+        "height": 1768
+      },
       "generatedAt": "2026-06-07T00:00:00.000Z",
       "designSystemApplied": true,
-      "codeImplemented": false
+      "codeImplemented": true
     },
     "failed": {
       "screenId": "669ad91d91974dffb7e34fa332d1c2f5",
@@ -49,13 +52,41 @@
       "screenshot": ".claude/docs/_shared/designs/failed.png",
       "htmlPath": ".claude/docs/_shared/designs/extracted/stitch_failed.html",
       "tokensPath": ".claude/docs/_shared/designs/extracted/tokens_failed.md",
-      "dimensions": { "width": 780, "height": 1768 },
+      "dimensions": {
+        "width": 780,
+        "height": 1768
+      },
       "generatedAt": "2026-06-07T00:00:00.000Z",
       "designSystemApplied": true,
-      "codeImplemented": false
+      "codeImplemented": true
     }
   },
   "features": {
+    "today": {
+      "successScreenId": "43c3dd90cea44801b513ee92f7caeee7",
+      "successScreenName": "projects/18114147449396774731/screens/43c3dd90cea44801b513ee92f7caeee7",
+      "emptyScreenId": null,
+      "isListBased": false,
+      "states": {
+        "loading": true,
+        "failed": true,
+        "empty": false
+      },
+      "screenshot": "designs/today.png",
+      "htmlPath": "designs/extracted/stitch_success.html",
+      "tokensPath": "designs/extracted/tokens_success.md",
+      "dimensions": {
+        "width": 780,
+        "height": 2168
+      },
+      "designFile": "designs/today.md",
+      "blueprintFile": "designs/today_blueprint.md",
+      "blueprintConsumed": true,
+      "approved": true,
+      "approvedAt": "2026-06-10",
+      "createdAt": "2026-06-10T00:00:00.000Z",
+      "updatedAt": "2026-06-10T01:30:00.000Z"
+    },
     "home": {
       "successScreenId": "1c657134db2746fa95456c95fd220783",
       "successScreenName": "projects/18114147449396774731/screens/1c657134db2746fa95456c95fd220783",
@@ -68,7 +99,10 @@
       "screenshot": "designs/home.png",
       "htmlPath": "designs/extracted/stitch_success.html",
       "tokensPath": "designs/extracted/tokens_success.md",
-      "dimensions": { "width": 780, "height": 1768 },
+      "dimensions": {
+        "width": 780,
+        "height": 1768
+      },
       "designFile": "designs/home.md",
       "blueprintFile": "designs/home_blueprint.md",
       "blueprintConsumed": true,
@@ -85,6 +119,172 @@
         "criticalIssues": 3,
         "attempts": 2
       }
+    },
+    "groups": {
+      "successScreenId": "252856dad28043efb6f17c12f24303f4",
+      "successScreenName": "projects/18114147449396774731/screens/252856dad28043efb6f17c12f24303f4",
+      "emptyScreenId": null,
+      "isListBased": false,
+      "states": {
+        "loading": true,
+        "failed": true,
+        "empty": false
+      },
+      "screenshot": "designs/groups.png",
+      "htmlPath": "designs/extracted/stitch_success.html",
+      "tokensPath": "designs/extracted/tokens_success.md",
+      "dimensions": {
+        "width": 780,
+        "height": 1890
+      },
+      "designFile": "designs/groups.md",
+      "blueprintFile": "designs/groups_blueprint.md",
+      "blueprintConsumed": true,
+      "approved": true,
+      "approvedAt": "2026-06-14",
+      "createdAt": "2026-06-11T00:00:00.000Z",
+      "updatedAt": "2026-06-14T14:00:00.000Z"
+    },
+    "groupdetail": {
+      "successScreenId": null,
+      "successScreenName": null,
+      "emptyScreenId": null,
+      "isListBased": false,
+      "states": {
+        "loading": false,
+        "failed": false,
+        "empty": false
+      },
+      "screenshot": null,
+      "htmlPath": null,
+      "tokensPath": null,
+      "dimensions": null,
+      "designFile": null,
+      "blueprintFile": null,
+      "blueprintConsumed": false,
+      "approved": false,
+      "approvedAt": null,
+      "createdAt": "2026-06-11T00:00:00.000Z",
+      "updatedAt": "2026-06-11T00:00:00.000Z"
+    },
+    "teams": {
+      "successScreenId": "e192f425368242238cc1640550f5cb83",
+      "successScreenName": "projects/18114147449396774731/screens/e192f425368242238cc1640550f5cb83",
+      "emptyScreenId": "886e4d19a36f478eb1641df23d28c3e3",
+      "isListBased": true,
+      "states": {
+        "loading": true,
+        "failed": true,
+        "empty": true
+      },
+      "screenshot": "designs/teams.png",
+      "htmlPath": "designs/extracted/stitch_success.html",
+      "tokensPath": "designs/extracted/tokens_success.md",
+      "dimensions": {
+        "width": 780,
+        "height": 1804
+      },
+      "designFile": "designs/teams.md",
+      "blueprintFile": "designs/teams_blueprint.md",
+      "blueprintConsumed": true,
+      "approved": true,
+      "approvedAt": "2026-06-14",
+      "createdAt": "2026-06-11T00:00:00.000Z",
+      "updatedAt": "2026-06-14T13:00:00.000Z"
+    },
+    "teamdetail": {
+      "successScreenId": null,
+      "successScreenName": null,
+      "emptyScreenId": null,
+      "isListBased": false,
+      "states": {
+        "loading": false,
+        "failed": false,
+        "empty": false
+      },
+      "screenshot": null,
+      "htmlPath": null,
+      "tokensPath": null,
+      "dimensions": null,
+      "designFile": null,
+      "blueprintFile": null,
+      "blueprintConsumed": false,
+      "approved": false,
+      "approvedAt": null,
+      "createdAt": "2026-06-11T00:00:00.000Z",
+      "updatedAt": "2026-06-11T00:00:00.000Z"
+    },
+    "stadium": {
+      "successScreenId": null,
+      "successScreenName": null,
+      "emptyScreenId": null,
+      "isListBased": false,
+      "states": {
+        "loading": true,
+        "failed": true,
+        "empty": false
+      },
+      "screenshot": null,
+      "htmlPath": null,
+      "tokensPath": null,
+      "dimensions": null,
+      "designFile": null,
+      "blueprintFile": null,
+      "blueprintConsumed": false,
+      "approved": false,
+      "approvedAt": null,
+      "createdAt": "2026-06-11T00:00:00.000Z",
+      "updatedAt": "2026-06-11T00:01:00.000Z"
+    },
+    "settings": {
+      "successScreenId": "bf412e3bc27c4026990537ea66e7b065",
+      "successScreenName": "Settings",
+      "emptyScreenId": null,
+      "isListBased": false,
+      "states": {
+        "loading": false,
+        "failed": false,
+        "empty": false
+      },
+      "screenshot": "designs/settings.png",
+      "htmlPath": "designs/extracted/stitch_success.html",
+      "tokensPath": "designs/extracted/tokens_success.md",
+      "dimensions": {
+        "width": 780,
+        "height": 1768
+      },
+      "designFile": "designs/settings.md",
+      "blueprintFile": "designs/settings_blueprint.md",
+      "blueprintConsumed": true,
+      "approved": true,
+      "approvedAt": "2026-06-14",
+      "createdAt": "2026-06-11T00:02:00.000Z",
+      "updatedAt": "2026-06-14T12:00:00.000Z"
+    },
+    "matches": {
+      "successScreenId": "fc75ab4d813e455db92a9266beaeb20f",
+      "successScreenName": "projects/18114147449396774731/screens/fc75ab4d813e455db92a9266beaeb20f",
+      "emptyScreenId": null,
+      "isListBased": true,
+      "states": {
+        "loading": true,
+        "failed": true,
+        "empty": false
+      },
+      "screenshot": "designs/matches.png",
+      "htmlPath": "designs/extracted/stitch_success.html",
+      "tokensPath": "designs/extracted/tokens_success.md",
+      "dimensions": {
+        "width": 780,
+        "height": 2744
+      },
+      "designFile": "designs/matches.md",
+      "blueprintFile": "designs/matches_blueprint.md",
+      "blueprintConsumed": true,
+      "approved": true,
+      "approvedAt": "2026-06-11",
+      "createdAt": "2026-06-10T00:00:00.000Z",
+      "updatedAt": "2026-06-14T09:45:00.000Z"
     }
   },
   "initState": {
@@ -93,5 +293,5 @@
     "completedAt": "2026-06-07T00:00:00.000Z"
   },
   "createdAt": "2026-06-07T00:00:00.000Z",
-  "updatedAt": "2026-06-08T12:00:00.000Z"
+  "updatedAt": "2026-06-14T14:00:00.000Z"
 }
