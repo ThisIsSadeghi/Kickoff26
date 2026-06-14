@@ -1,0 +1,176 @@
+{
+  "feature": "teams",
+  "type": "images",
+  "images": [
+    {
+      "role": "hero",
+      "state": "success",
+      "alt": "The St George's Cross of England rendered in a high-contrast, modern aesthetic. The red cross on the white field is sharp and clean, illuminated as if by stadium floodlights. The mood is heroic and athletic, designed for a high-end sports application with a deep pitch-black background and glowing green accents.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_hero",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBAtoRpGyX7Ww8kED20BZO9dNLSluamJn4-OmJDC2TwZr933gbQdBbo3-pF4TwURufYZWfe8v5Bz6-YhY7lqukfdUk9wlXUbg25ql2PemedR3Tm7WUSwwr6kFhBSv5uKBWjsFkxWv7wImahhdUqXham-5mD1oMg3AZicftUuLZK0A9PRiWdLbDBCqR6ayV3FgPJhJ-arOJuyO0ZmmbTo_vqfAlODOyV7di4h9knpTILldoPZC3C6O1SFJa7vD1IPraoDgIcQn5TMWAV",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "state": "success",
+      "alt": "A high-quality studio close-up of a vibrant Canadian flag with a rich red maple leaf against a crisp white background. The lighting is cinematic with soft highlights, reflecting the electric stadium atmosphere of the World Cup. The overall aesthetic is professional and modern, using deep stadium blacks and vivid emerald greens for the surrounding app context.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_hero_1",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuBn75Khk6Tae6Ta7hQgDFGsrwdYSRyjG4Trqi6pC8Z0BjUg9WhTtkAvG8eRbgcX9FQgByrnz1vfM9Yt3OYnmFcaxQmBiPV-o5MDdIXWXR35L3RjvVOPti_fQNcqNoKCt03Jq1MJLorfs3hmZ9WcZXpeEH-1yb5D1GugZaxyi0gkOjLauQ6yEEFZeVFdSX8sPCzIuWOqCEY_pZcOd-Y2iW7xOcpxW6covih0i-grPMNv4c6yS1jwy9Evio7sBGI1a6V6CQ4XzEDlUhMb",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "state": "success",
+      "alt": "A clean, graphic representation of the United States flag, showing stars and stripes with high contrast and deep colors. The image feels celebratory and global, suitable for a premier international soccer tournament app. The lighting is sophisticated and directional, fitting into a dark-mode stadium aesthetic with green and gold accents.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_hero_2",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuC1D25XqL1TvHZmKPwxERKhUHVfVZ-j0WGoOvKxE4bwaMcT1PLl0u-6heKxPIXPeSWnqUKuKFlGLJtXLT2LE9tjGKJRubdKhbMm_cLtNRJRz9cmhqRxmcHuvWjbHmvEYI5Z3VNqtAqbg7rHd51M595wxHgEfzspULszMIHs3JaPbxwf7ObKGBmGXkrvm754TVWvhKZmqaUwljqGvJvsOxjPwB373ctlR_hMW5arPN8AF-R1qPGQa98JUz5TPtR2dFgjMd-6usVH8TuM",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "state": "success",
+      "alt": "The Argentine flag's iconic sky blue and white horizontal stripes with the golden Sun of May at the center. The image is crisp and professional, evoking champions' pride under soft, cinematic studio lighting. The aesthetic is tailored for a world-class sports app, featuring deep green and black tones with sky blue highlights.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_hero_3",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuD1Oaj-nAjnf7CSL9aQoIKUUOYpqo7zK7mUCpJKQsmZJewWG8zv3SAjxgUUsIeOHjExNeQ5yLc90w-p60Yy7wieQPd74U-MbpavYxdwRfrOlFmVxRuGJuvsFjabhuwPjfczObPJGSNK-85JHi2-Rvu7LsyJXiY_qVH49tXvlAkwskrV7Xey9zfiYuCRSXT6fcvCOn_5goO3mZn2ejzPdLAhjHgdqWeepAkrzsp3AaMKrixSgigieaZTU_BZiOC_ORI7bPI6pqbiqVQs",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "state": "success",
+      "alt": "A beautifully composed shot of the Mexican flag, emphasizing its green, white, and red vertical stripes and the central coat of arms. The visual style is premium and evocative of high-stakes international football. It is presented in a dark-mode UI with stadium-inspired lighting and a palette featuring deep blacks and rich grass greens.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_hero_4",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuD2lITPzaI23IVq6esd7iHHDZbfeq0zKy6iHIRBWmxcgw7JEdG0HVTurKnuJGweMCv9IijZ2TFUHg1JdyKD8whehCYBF16IGLQ7TfxjkkYOe2yGbrT97l-d6JIfuBIsaUXSTB6Gr9sfQ94w1A-LVb_xVf8Wap6AWoj7F8YR9SL6SAphcmk3KD3-oz1Z0CMZNI757XH570uJJ_YPi3mhS2FNeg1n7Xw2mEPaoyTeMcoaW7IBBCjvekQBxl0rkgbgeeUqHoK3--WAzG06",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "state": "success",
+      "alt": "The French Tricolour flag in blue, white, and red, captured with a modern, high-definition feel. The lighting suggests the electric atmosphere of a night match. The overall design language is sophisticated and global, aligning with a stadium-themed UI that emphasizes deep blacks and vibrant emerald green grass textures.",
+      "delivery": "remote",
+      "delivery_confidence": "high",
+      "delivery_reason": "repeated x6 (data-bound collection)",
+      "delivery_locked": true,
+      "data_binding": "flagUrl",
+      "compose_hint": "AsyncImage",
+      "placeholder_ref": "DesignSystemResources.drawable.ds_image_placeholder",
+      "scope": "remote",
+      "drawable_name": "success_hero_5",
+      "extension": "n/a",
+      "drawable_path": null,
+      "res_reference": null,
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDQoih83jONyYL-609NmE3teCxcNN4y6x8agRMZ4WtOM9ildBdGWLJuvav-qVkkuhiD94tVb1FZyG5tudU_r1z_gDESvFTYfKbymBRbjLsrQsKTYrODsTblWYFTBCys4Wy07Dow8emlZBuu0gF6rJuSaMDJr1VTHq_ks6K8fEwfirHPhHwpno0BlROG3DPX5YGtFFx_GU08mHGJODnoPRc6RkLjCc6PLycarSIxysgTJi1YtEJT6JVrwOzx-qU4en4OvDFpofsr-RQG",
+      "download_status": "remote",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}

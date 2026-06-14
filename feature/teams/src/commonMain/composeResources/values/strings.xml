@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="teams_title">KICKOFF26</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_favorites_filter">Favorites filter</string>
+    <string name="cd_favorite_star">Favorite</string>
+    <string name="filter_all">All</string>
+    <string name="group_section_template">GROUP %1$s</string>
+    <string name="empty_teams_title">No favorite teams yet</string>
+    <string name="empty_teams_subtitle">Tap the star on a team to add it to your favorites</string>
+    <string name="error_title">Something went wrong</string>
+    <string name="error_message">We couldn\'t load the teams. Please try again.</string>
+</resources>

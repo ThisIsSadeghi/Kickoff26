@@ -1,0 +1,223 @@
+{
+  "feature": "teams",
+  "type": "icons",
+  "icons": [
+    {
+      "name": "calendar_today",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "calendar_today",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/calendar_today.xml",
+      "res_reference": "DesignSystemResources.drawable.calendar_today",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/calendar_today/materialsymbolsoutlined/calendar_today_24px.xml",
+      "download_status": "skip-exists",
+      "usage_count": 4,
+      "users": [
+        "groups",
+        "home",
+        "matches",
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "format_list_bulleted",
+      "style": "outlined",
+      "filled": false,
+      "scope": "domain",
+      "drawable_name": "format_list_bulleted",
+      "extension": "xml",
+      "drawable_path": "feature/teams/src/commonMain/composeResources/drawable/format_list_bulleted.xml",
+      "res_reference": "Res.drawable.format_list_bulleted",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/format_list_bulleted/materialsymbolsoutlined/format_list_bulleted_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "groups",
+      "style": "outlined",
+      "filled": true,
+      "scope": "domain",
+      "drawable_name": "groups_fill",
+      "extension": "xml",
+      "drawable_path": "feature/teams/src/commonMain/composeResources/drawable/groups_fill.xml",
+      "res_reference": "Res.drawable.groups_fill",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/groups/materialsymbolsoutlined/groups_fill1_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "search",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/search.xml",
+      "res_reference": "DesignSystemResources.drawable.search",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/search/materialsymbolsoutlined/search_24px.xml",
+      "download_status": "skip-exists",
+      "usage_count": 3,
+      "users": [
+        "groups",
+        "matches",
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "sports_soccer",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "sports_soccer",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/sports_soccer.xml",
+      "res_reference": "DesignSystemResources.drawable.sports_soccer",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/sports_soccer/materialsymbolsoutlined/sports_soccer_24px.xml",
+      "download_status": "skip-exists",
+      "usage_count": 5,
+      "users": [
+        "groups",
+        "home",
+        "matches",
+        "teams",
+        "today"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 2
+        },
+        {
+          "state": "empty",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "star",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "star",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/star.xml",
+      "res_reference": "DesignSystemResources.drawable.star",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/star/materialsymbolsoutlined/star_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 2,
+      "users": [
+        "matches",
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 5
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "star",
+      "style": "outlined",
+      "filled": true,
+      "scope": "chrome",
+      "drawable_name": "star_fill",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/star_fill.xml",
+      "res_reference": "DesignSystemResources.drawable.star_fill",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/star/materialsymbolsoutlined/star_fill1_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 2,
+      "users": [
+        "matches",
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "star_outline",
+      "style": "outlined",
+      "filled": false,
+      "scope": "domain",
+      "drawable_name": "star_outline",
+      "extension": "unknown",
+      "drawable_path": "feature/teams/src/commonMain/composeResources/drawable/star_outline",
+      "res_reference": "Res.drawable.star_outline",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/star_outline/materialsymbolsoutlined/star_outline_24px.xml",
+      "download_status": "http-404",
+      "usage_count": 1,
+      "users": [
+        "teams"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        },
+        {
+          "state": "empty",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}
