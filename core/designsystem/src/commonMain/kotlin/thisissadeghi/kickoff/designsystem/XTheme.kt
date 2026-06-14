@@ -1,5 +1,6 @@
 package thisissadeghi.kickoff.designsystem
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -12,10 +13,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kickoff26.core.designsystem.generated.resources.Res
-import kickoff26.core.designsystem.generated.resources.outfit_bold
-import kickoff26.core.designsystem.generated.resources.outfit_medium
-import kickoff26.core.designsystem.generated.resources.outfit_regular
+import kickoff26.core.designsystem.generated.resources.public_sans_bold
+import kickoff26.core.designsystem.generated.resources.public_sans_medium
+import kickoff26.core.designsystem.generated.resources.public_sans_regular
 import org.jetbrains.compose.resources.Font
+import thisissadeghi.kickoff.common.theme.AppThemeMode
 
 object XTheme {
     object Icons
@@ -29,10 +31,19 @@ object XTheme {
 }
 
 @Composable
-fun XTheme(content: @Composable () -> Unit) {
+fun XTheme(
+    themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    content: @Composable () -> Unit,
+) {
+    val useDarkColors =
+        when (themeMode) {
+            AppThemeMode.SYSTEM -> isSystemInDarkTheme()
+            AppThemeMode.LIGHT -> false
+            AppThemeMode.DARK -> true
+        }
     MaterialTheme(
         content = content,
-        colorScheme = XDarkColors,
+        colorScheme = if (useDarkColors) XDarkColors else XLightColors,
         shapes = Shapes,
         typography = XTypography(),
     )
@@ -113,7 +124,7 @@ internal val XDarkColors =
 
 /**
  * App-global type scale: the Material 3 [Typography] with every role re-pointed at
- * the project [FontFamily] (Outfit). M3 has no `defaultFontFamily`, so the family is
+ * the project [FontFamily] (Public Sans). M3 has no `defaultFontFamily`, so the family is
  * applied per-role via `.copy(fontFamily = …)`; each role keeps its M3 default
  * size/weight/line-height and the family resolves the matching weight file.
  *
@@ -124,9 +135,9 @@ internal val XDarkColors =
 @Composable
 private fun XFontFamily(): FontFamily =
     FontFamily(
-        Font(Res.font.outfit_regular, FontWeight.Normal),
-        Font(Res.font.outfit_medium, FontWeight.Medium),
-        Font(Res.font.outfit_bold, FontWeight.Bold),
+        Font(Res.font.public_sans_regular, FontWeight.Normal),
+        Font(Res.font.public_sans_medium, FontWeight.Medium),
+        Font(Res.font.public_sans_bold, FontWeight.Bold),
     )
 
 @Composable
