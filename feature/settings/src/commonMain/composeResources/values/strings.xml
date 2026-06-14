@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">SETTINGS</string>
+    <string name="cd_back">Back</string>
+    <string name="section_language">LANGUAGE</string>
+    <string name="section_theme">THEME</string>
+    <string name="section_time_zone">TIME ZONE</string>
+    <string name="section_about">ABOUT</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="time_zone_title">Time Zone</string>
+    <string name="time_zone_helper">Affects match dates &amp; times</string>
+    <string name="about_app_name">Kickoff 26</string>
+    <string name="about_subtitle">World Cup 2026</string>
+    <string name="about_version_label">Version</string>
+    <string name="legal_privacy_policy">Privacy Policy</string>
+    <string name="legal_terms_of_service">Terms of Service</string>
+    <string name="legal_licenses">Licenses</string>
+    <string name="error_title">Couldn\'t load settings</string>
+    <string name="error_message">Check your connection and try again</string>
+</resources>

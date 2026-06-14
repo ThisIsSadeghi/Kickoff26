@@ -1,0 +1,33 @@
+{
+  "feature": "settings",
+  "type": "images",
+  "images": [
+    {
+      "role": "background",
+      "state": "success",
+      "alt": "A cinematic, low-angle shot of a futuristic stadium at night, illuminated by brilliant neon green floodlights that pierce through a light haze. The deep black stadium background is filled with a dense, silhouetted crowd of sports fans, creating an electric and celebratory global atmosphere. The visual style is high-contrast and professional, utilizing a primary palette of stadium green and deep match-night black to evoke the intensity of the World Cup 2026.",
+      "scope": "domain",
+      "drawable_name": "success_background",
+      "extension": "png",
+      "drawable_path": "feature/settings/src/commonMain/composeResources/drawable/success_background.png",
+      "res_reference": "Res.drawable.success_background",
+      "source_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuASypoCXTs0LkzAlikqjMcSanWa-QeliS1xBGS7wafuoh4xhw6fQTNHu5JFIgOIvKiPKg0Rutbya6cyHF5JAcuFG-Bp6AxV6L79See0xyBtT_Pkf0Y4OgcxiyM1NZsY2jbNa0QJk93Spt599lfKOXoulQAq9iIYbCYgOMPURrcNfnOQulS6Za2IRAcPHrrNv8qGSGXvsauMm6kZbGqdqHZ5lVIQJNQXhgXi-Zq7_NliU6c_lIuzkvyr1F79KENT6ZuH9rVZCdz63FG2",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "settings"
+      ],
+      "occurrences": [
+        {
+          "state": "success"
+        }
+      ],
+      "delivery": "bundled",
+      "delivery_confidence": "high",
+      "delivery_reason": "locked (user-confirmed in /ui-designer)",
+      "delivery_locked": true
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}

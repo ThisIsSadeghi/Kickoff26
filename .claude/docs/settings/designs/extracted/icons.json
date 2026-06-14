@@ -1,0 +1,75 @@
+{
+  "feature": "settings",
+  "type": "icons",
+  "icons": [
+    {
+      "name": "arrow_back",
+      "style": "outlined",
+      "filled": false,
+      "scope": "domain",
+      "drawable_name": "arrow_back",
+      "extension": "xml",
+      "drawable_path": "feature/settings/src/commonMain/composeResources/drawable/arrow_back.xml",
+      "res_reference": "Res.drawable.arrow_back",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/arrow_back/materialsymbolsoutlined/arrow_back_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "settings"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "chevron_right",
+      "style": "outlined",
+      "filled": false,
+      "scope": "chrome",
+      "drawable_name": "chevron_right",
+      "extension": "xml",
+      "drawable_path": "core/designsystem/src/commonMain/composeResources/drawable/chevron_right.xml",
+      "res_reference": "DesignSystemResources.drawable.chevron_right",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/chevron_right/materialsymbolsoutlined/chevron_right_24px.xml",
+      "download_status": "skip-exists",
+      "usage_count": 2,
+      "users": [
+        "groups",
+        "settings"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "sports_soccer",
+      "style": "outlined",
+      "filled": true,
+      "scope": "domain",
+      "drawable_name": "sports_soccer_fill",
+      "extension": "xml",
+      "drawable_path": "feature/settings/src/commonMain/composeResources/drawable/sports_soccer_fill.xml",
+      "res_reference": "Res.drawable.sports_soccer_fill",
+      "source_url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/sports_soccer/materialsymbolsoutlined/sports_soccer_fill1_24px.xml",
+      "download_status": "downloaded",
+      "usage_count": 1,
+      "users": [
+        "settings"
+      ],
+      "occurrences": [
+        {
+          "state": "success",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "generator": "download_assets.py",
+  "version": 1
+}

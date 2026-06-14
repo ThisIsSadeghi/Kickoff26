@@ -1,0 +1,200 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kickoff26 Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;family=Outfit:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0A1209',
+                        surface: '#141E12',
+                        'surface-variant': '#1E3020',
+                        'on-surface': '#E2EEDF',
+                        'on-surface-variant': '#A5C0A0',
+                        outline: '#5C7A5A',
+                        'outline-variant': '#2E4A2C',
+                        primary: '#86E8AB',
+                        'on-primary': '#003919',
+                        'primary-container': '#005227',
+                        'on-primary-container': '#C8FFD7',
+                        error: '#FFB4AB',
+                        'on-error': '#690005',
+                        'error-container': '#93000A',
+                        'on-error-container': '#FFDAD6',
+                        secondary: '#FFD700',
+                        tertiary: '#4FC3F7',
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.5rem',
+                        'lg': '1rem',
+                        'xl': '1.5rem',
+                        '2xl': '24px',
+                        'full': '9999px'
+                    },
+                    fontFamily: {
+                        headline: ['Outfit', 'Public Sans', 'sans-serif'],
+                        display: ['Outfit', 'Public Sans', 'sans-serif'],
+                        body: ['Public Sans', 'sans-serif'],
+                        label: ['Public Sans', 'sans-serif']
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A1209;
+            color: #E2EEDF;
+            font-family: 'Public Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2E4A2C;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased overflow-hidden">
+<!-- Top App Bar -->
+<!-- Rule: Suppress Nav Shell as this is a focused task page (Settings) -->
+<header class="fixed top-0 left-0 right-0 h-[64px] bg-[#0A1209] border-b border-[#2E4A2C] flex items-center px-4 z-50">
+<button aria-label="Go back" class="mr-4 p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#E2EEDF]">arrow_back</span>
+</button>
+<h1 class="text-[#86E8AB] text-xl font-extrabold tracking-tight uppercase font-headline">SETTINGS</h1>
+</header>
+<main class="h-screen pt-[64px] overflow-y-auto custom-scrollbar">
+<div class="px-4 pt-6 pb-24 space-y-6 max-w-2xl mx-auto">
+<!-- Section 1: Language -->
+<section class="space-y-3">
+<h2 class="text-[#A5C0A0] text-xs font-bold tracking-[0.15em] uppercase font-label px-1">LANGUAGE</h2>
+<div class="bg-[#141E12] rounded-2xl border border-[#2E4A2C]/30 overflow-hidden">
+<!-- Row 1: English (Selected) -->
+<div class="flex items-center justify-between p-4 active:bg-white/5 transition-colors cursor-pointer group">
+<span class="text-[#E2EEDF] font-bold font-body">English</span>
+<div class="w-6 h-6 rounded-full border-2 border-[#86E8AB] flex items-center justify-center p-1 bg-[#005227]">
+<div class="w-full h-full bg-[#86E8AB] rounded-full"></div>
+</div>
+</div>
+<div class="h-[1px] w-full bg-[#2E4A2C]/20"></div>
+<!-- Row 2: Persian (Unselected) -->
+<div class="flex items-center justify-between p-4 active:bg-white/5 transition-colors cursor-pointer group">
+<span class="text-[#E2EEDF] font-bold font-body" dir="rtl">فارسی</span>
+<div class="w-6 h-6 rounded-full border-2 border-[#5C7A5A]"></div>
+</div>
+</div>
+</section>
+<!-- Section 2: Theme -->
+<section class="space-y-3">
+<h2 class="text-[#A5C0A0] text-xs font-bold tracking-[0.15em] uppercase font-label px-1">THEME</h2>
+<div class="bg-[#1E3020] rounded-2xl p-1 flex items-center h-14">
+<!-- Segment: System (Selected) -->
+<button class="flex-1 h-full flex items-center justify-center rounded-lg bg-[#86E8AB] text-[#003919] font-bold text-sm transition-all duration-300">
+                        System
+                    </button>
+<!-- Segment: Light -->
+<button class="flex-1 h-full flex items-center justify-center text-[#A5C0A0] font-medium text-sm transition-all duration-300">
+                        Light
+                    </button>
+<!-- Segment: Dark -->
+<button class="flex-1 h-full flex items-center justify-center text-[#A5C0A0] font-medium text-sm transition-all duration-300">
+                        Dark
+                    </button>
+</div>
+</section>
+<!-- Section 3: About -->
+<section class="space-y-3">
+<h2 class="text-[#A5C0A0] text-xs font-bold tracking-[0.15em] uppercase font-label px-1">TIME ZONE</h2>
+<div class="bg-[#141E12] rounded-2xl border border-[#2E4A2C]/30 p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+<div class="flex flex-col">
+<span class="text-[#E2EEDF] font-bold font-body">Time Zone</span>
+<span class="text-[#A5C0A0] text-xs font-medium">Affects match dates &amp; times</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[#A5C0A0] text-sm font-medium">GMT-5 (New York)</span>
+<span class="material-symbols-outlined text-[#5C7A5A]">chevron_right</span>
+</div>
+</div>
+</section><section class="space-y-3">
+<h2 class="text-[#A5C0A0] text-xs font-bold tracking-[0.15em] uppercase font-label px-1">ABOUT</h2>
+<div class="bg-[#141E12] rounded-2xl border border-[#2E4A2C]/30 p-6 flex flex-col items-center">
+<div class="w-14 h-14 bg-[#1E3020] rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[#86E8AB] text-3xl" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+</div>
+<h3 class="text-[#E2EEDF] text-xl font-bold font-headline mb-1">Kickoff 26</h3>
+<p class="text-[#A5C0A0] text-sm font-medium mb-6">World Cup 2026</p>
+<div class="h-[1px] w-full bg-[#2E4A2C]/20 mb-6"></div>
+<div class="w-full flex items-center justify-between">
+<span class="text-[#A5C0A0] text-sm font-medium">Version</span>
+<span class="text-[#E2EEDF] text-sm font-bold">1.0.0</span>
+</div>
+</div>
+</section>
+<!-- Decorative Visual: Stadium Crowd Abstract -->
+<div class="relative w-full h-32 rounded-2xl overflow-hidden mt-8 opacity-40 group">
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A1209] to-transparent z-10"></div>
+<img alt="Abstract Stadium Lighting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A cinematic, low-angle shot of a futuristic stadium at night, illuminated by brilliant neon green floodlights that pierce through a light haze. The deep black stadium background is filled with a dense, silhouetted crowd of sports fans, creating an electric and celebratory global atmosphere. The visual style is high-contrast and professional, utilizing a primary palette of stadium green and deep match-night black to evoke the intensity of the World Cup 2026." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASypoCXTs0LkzAlikqjMcSanWa-QeliS1xBGS7wafuoh4xhw6fQTNHu5JFIgOIvKiPKg0Rutbya6cyHF5JAcuFG-Bp6AxV6L79See0xyBtT_Pkf0Y4OgcxiyM1NZsY2jbNa0QJk93Spt599lfKOXoulQAq9iIYbCYgOMPURrcNfnOQulS6Za2IRAcPHrrNv8qGSGXvsauMm6kZbGqdqHZ5lVIQJNQXhgXi-Zq7_NliU6c_lIuzkvyr1F79KENT6ZuH9rVZCdz63FG2">
+</div>
+<!-- Legal Links -->
+<div class="flex flex-wrap justify-center gap-6 pt-4">
+<a class="text-[#A5C0A0] text-xs font-medium hover:text-[#86E8AB] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#A5C0A0] text-xs font-medium hover:text-[#86E8AB] transition-colors" href="#">Terms of Service</a>
+<a class="text-[#A5C0A0] text-xs font-medium hover:text-[#86E8AB] transition-colors" href="#">Licenses</a>
+</div>
+</div>
+</main>
+<script>
+        // Simple Interaction Script for Segmented Control
+        const themeButtons = document.querySelectorAll('section:nth-child(2) button');
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                themeButtons.forEach(b => {
+                    b.classList.remove('bg-[#86E8AB]', 'text-[#003919]', 'font-bold');
+                    b.classList.add('text-[#A5C0A0]', 'font-medium');
+                    b.classList.remove('rounded-lg');
+                });
+                btn.classList.add('bg-[#86E8AB]', 'text-[#003919]', 'font-bold', 'rounded-lg');
+                btn.classList.remove('text-[#A5C0A0]', 'font-medium');
+            });
+        });
+
+        // Simple Radio Toggle Logic
+        const languageRows = document.querySelectorAll('section:nth-child(1) .flex');
+        languageRows.forEach(row => {
+            row.addEventListener('click', () => {
+                languageRows.forEach(r => {
+                    const indicator = r.querySelector('.w-6');
+                    indicator.innerHTML = '';
+                    indicator.classList.remove('border-[#86E8AB]', 'bg-[#005227]');
+                    indicator.classList.add('border-[#5C7A5A]');
+                });
+                const currentIndicator = row.querySelector('.w-6');
+                currentIndicator.classList.add('border-[#86E8AB]', 'bg-[#005227]');
+                currentIndicator.classList.remove('border-[#5C7A5A]');
+                currentIndicator.innerHTML = '<div class="w-full h-full bg-[#86E8AB] rounded-full scale-75"></div>';
+            });
+        });
+    </script>
+
+
+</body></html>
