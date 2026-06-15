@@ -6,6 +6,7 @@ import org.koin.dsl.module
 import thisissadeghi.kickoff.common.favorites.FavoriteTeamsRepository
 import thisissadeghi.kickoff.common.locale.LanguageController
 import thisissadeghi.kickoff.common.theme.ThemeController
+import thisissadeghi.kickoff.common.timezone.TimeZoneController
 
 /**
  * Created by Ali Sadeghi
@@ -24,6 +25,11 @@ internal val themeModule: Module =
         singleOf(::ThemeController)
     }
 
+internal val timezoneModule: Module =
+    module {
+        singleOf(::TimeZoneController)
+    }
+
 internal val favoritesModule: Module =
     module {
         singleOf(::FavoriteTeamsRepository)
@@ -31,5 +37,5 @@ internal val favoritesModule: Module =
 
 val commonModule: Module =
     module {
-        includes(commonPlatformModule, localeModule, themeModule, favoritesModule)
+        includes(commonPlatformModule, localeModule, themeModule, timezoneModule, favoritesModule)
     }
