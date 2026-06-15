@@ -37,7 +37,8 @@ data class MatchDto(
 
 data class TeamDto(
     val code: String,
-    val name: String,
+    val nameEn: String,
+    val nameFa: String? = null,
     val flagUrl: String,
 )
 

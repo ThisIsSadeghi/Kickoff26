@@ -8,8 +8,8 @@ data class GameItem(
     val id: String,
     @SerialName("home_team_id") val homeTeamId: String,
     @SerialName("away_team_id") val awayTeamId: String,
-    @SerialName("home_score") val homeScore: String,
-    @SerialName("away_score") val awayScore: String,
+    @SerialName("home_score") val homeScore: String = "",
+    @SerialName("away_score") val awayScore: String = "",
     val group: String,
     val matchday: String,
     val type: String,
@@ -25,6 +25,7 @@ data class GameItem(
 data class TeamItem(
     val id: String,
     @SerialName("name_en") val nameEn: String,
+    @SerialName("name_fa") val nameFa: String? = null,
     val flag: String,
     @SerialName("fifa_code") val fifaCode: String,
 )

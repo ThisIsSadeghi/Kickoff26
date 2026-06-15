@@ -7,9 +7,13 @@ import kickoff26.feature.matches.generated.resources.knockout_round_of_32
 import kickoff26.feature.matches.generated.resources.knockout_semi_finals
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.getString
 import thisissadeghi.kickoff.common.Either
+import thisissadeghi.kickoff.common.timezone.TimeZoneController
+import thisissadeghi.kickoff.common.timezone.convertApiDateTime
+import thisissadeghi.kickoff.common.timezone.toKickoffTimeLabel
 import thisissadeghi.kickoff.matches.data.datasource.MatchesRemoteDataSource
 import thisissadeghi.kickoff.matches.data.model.GameItem
 import thisissadeghi.kickoff.matches.data.model.KnockoutFinalDto
@@ -47,6 +51,7 @@ private val KNOCKOUT_ROUND_TYPES = listOf("r32", "r16", "qf", "sf")
 
 class MatchesRepositoryImpl(
     private val remoteDataSource: MatchesRemoteDataSource,
+    private val timeZoneController: TimeZoneController,
 ) : MatchesRepository {
     private var cachedGames: List<GameItem>? = null
     private var cachedTeams: List<TeamItem>? = null
@@ -90,6 +95,8 @@ class MatchesRepositoryImpl(
 
         val groupGames = games.filter { it.type == "group" }
 
+        val timeZone = timeZoneController.timeZone.value
+
         val matchdays =
             groupGames
                 .map { it.matchday.toInt() }
@@ -111,10 +118,11 @@ class MatchesRepositoryImpl(
                 stadiumsById = stadiumsById,
                 matchday = matchday,
                 group = group,
+                timeZone = timeZone,
             )
 
         val knockoutRounds = buildKnockoutRounds(games, teamsById)
-        val final = buildFinal(games, stadiumsById)
+        val final = buildFinal(games, stadiumsById, timeZone)
 
         return MatchesDto(
             matchdays = matchdays,
@@ -131,23 +139,25 @@ class MatchesRepositoryImpl(
         stadiumsById: Map<String, StadiumItem>,
         matchday: Int,
         group: String,
+        timeZone: TimeZone,
     ): ImmutableList<MatchDateSectionDto> {
         val filteredGames =
             groupGames.filter {
                 it.matchday.toInt() == matchday && it.group == group
             }
 
-        val matches = filteredGames.map { toMatchDto(it, teamsById, stadiumsById) }
+        val matches = filteredGames.map { toMatchDto(it, teamsById, stadiumsById, timeZone) }
 
-        val gamesByMatch = filteredGames.associateBy { it.id }
+        val dateTimeByMatchId =
+            filteredGames.associate { it.id to convertApiDateTime(it.localDate, timeZone) }
 
         return matches
-            .groupBy { formatDateHeaderLabel(gamesByMatch.getValue(it.id).localDate) }
+            .groupBy { formatDateHeaderLabel(dateTimeByMatchId.getValue(it.id)) }
             .entries
-            .sortedBy { (_, sectionMatches) -> sectionMatches.minOf { gamesByMatch.getValue(it.id).localDate } }
+            .sortedBy { (_, sectionMatches) -> sectionMatches.minOf { dateTimeByMatchId.getValue(it.id) } }
             .map { (dateLabel, sectionMatches) ->
                 val sortedMatches =
-                    sectionMatches.sortedBy { gamesByMatch.getValue(it.id).localDate }
+                    sectionMatches.sortedBy { dateTimeByMatchId.getValue(it.id) }
                 MatchDateSectionDto(dateLabel = dateLabel, matches = sortedMatches.toImmutableList())
             }.toImmutableList()
     }
@@ -156,11 +166,12 @@ class MatchesRepositoryImpl(
         game: GameItem,
         teamsById: Map<String, TeamItem>,
         stadiumsById: Map<String, StadiumItem>,
+        timeZone: TimeZone,
     ): MatchDto {
         val status =
             when {
                 game.finished == "TRUE" -> MatchStatus.FINISHED
-                game.timeElapsed == "playing" -> MatchStatus.LIVE
+                game.timeElapsed == "live" -> MatchStatus.LIVE
                 else -> MatchStatus.UPCOMING
             }
 
@@ -175,7 +186,12 @@ class MatchesRepositoryImpl(
             awayScore = if (status == MatchStatus.UPCOMING) null else game.awayScore.toIntOrNull(),
             status = status,
             liveMinuteLabel = null,
-            kickoffTimeLabel = if (status == MatchStatus.UPCOMING) formatKickoffTime(game.localDate) else null,
+            kickoffTimeLabel =
+                if (status == MatchStatus.UPCOMING) {
+                    convertApiDateTime(game.localDate, timeZone).toKickoffTimeLabel()
+                } else {
+                    null
+                },
             stadiumName = stadium?.nameEn.orEmpty(),
             stadiumLocation = stadium?.cityEn.orEmpty(),
         )
@@ -239,12 +255,13 @@ class MatchesRepositoryImpl(
     private fun buildFinal(
         games: List<GameItem>,
         stadiumsById: Map<String, StadiumItem>,
+        timeZone: TimeZone,
     ): KnockoutFinalDto {
         val finalGame = games.first { it.type == "final" }
         val stadium = stadiumsById[finalGame.stadiumId]
 
         return KnockoutFinalDto(
-            dateLabel = formatFinalDateLabel(finalGame.localDate),
+            dateLabel = formatFinalDateLabel(convertApiDateTime(finalGame.localDate, timeZone)),
             stadiumName = stadium?.nameEn.orEmpty(),
             stadiumLocation = stadium?.cityEn.orEmpty(),
         )
@@ -253,35 +270,21 @@ class MatchesRepositoryImpl(
     private fun toTeamDto(item: TeamItem): TeamDto =
         TeamDto(
             code = item.fifaCode,
-            name = item.nameEn,
+            nameEn = item.nameEn,
+            nameFa = item.nameFa,
             flagUrl = item.flag,
         )
 }
 
-/** "Friday, June 12" — weekday + month + day, parsed from "MM/dd/yyyy HH:mm". */
-private fun formatDateHeaderLabel(localDate: String): String {
-    val (month, day, year) = parseMonthDayYear(localDate)
-    val date = LocalDate(year, month, day)
-    val dayName = DAY_NAMES[date.dayOfWeek.ordinal]
-    val monthName = MONTH_NAMES[date.month.ordinal]
-    return "$dayName, $monthName $day"
+/** "Friday, June 12" — weekday + month + day, in the user's selected time zone. */
+private fun formatDateHeaderLabel(dateTime: LocalDateTime): String {
+    val dayName = DAY_NAMES[dateTime.dayOfWeek.ordinal]
+    val monthName = MONTH_NAMES[dateTime.month.ordinal]
+    return "$dayName, $monthName ${dateTime.day}"
 }
 
-/** "July 19, 2026" — month + day + year, no weekday. */
-private fun formatFinalDateLabel(localDate: String): String {
-    val (month, day, year) = parseMonthDayYear(localDate)
-    val monthName = MONTH_NAMES[month - 1]
-    return "$monthName $day, $year"
-}
-
-/** "HH:mm" from the time portion of "MM/dd/yyyy HH:mm". */
-private fun formatKickoffTime(localDate: String): String = localDate.substringAfter(" ")
-
-private fun parseMonthDayYear(localDate: String): Triple<Int, Int, Int> {
-    val datePart = localDate.substringBefore(" ")
-    val parts = datePart.split("/")
-    val month = parts[0].toIntOrNull() ?: 1
-    val day = parts[1].toIntOrNull() ?: 1
-    val year = parts[2].toIntOrNull() ?: 2026
-    return Triple(month, day, year)
+/** "July 19, 2026" — month + day + year, no weekday, in the user's selected time zone. */
+private fun formatFinalDateLabel(dateTime: LocalDateTime): String {
+    val monthName = MONTH_NAMES[dateTime.month.ordinal]
+    return "$monthName ${dateTime.day}, ${dateTime.year}"
 }
