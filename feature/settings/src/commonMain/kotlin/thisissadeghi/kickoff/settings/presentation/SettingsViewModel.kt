@@ -6,10 +6,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.datetime.TimeZone
 import thisissadeghi.kickoff.common.Either
 import thisissadeghi.kickoff.common.UiState
 import thisissadeghi.kickoff.common.setState
 import thisissadeghi.kickoff.common.theme.AppThemeMode
+import thisissadeghi.kickoff.common.timezone.toDisplayLabel
 import thisissadeghi.kickoff.settings.data.model.AppLanguage
 import thisissadeghi.kickoff.settings.data.repository.SettingsRepository
 
@@ -52,18 +54,24 @@ class SettingsViewModel(
     }
 
     fun onTimeZoneClick() {
-        // Destination out of scope per blueprint (no-op).
+        _uiModel.setState { copy(isTimeZonePickerOpen = true) }
     }
 
-    fun onPrivacyPolicyClick() {
-        // Destination out of scope per blueprint (no-op).
+    fun onTimeZonePickerDismiss() {
+        _uiModel.setState { copy(isTimeZonePickerOpen = false) }
     }
 
-    fun onTermsOfServiceClick() {
-        // Destination out of scope per blueprint (no-op).
-    }
-
-    fun onLicensesClick() {
-        // Destination out of scope per blueprint (no-op).
+    fun onTimeZoneSelected(id: String) {
+        repository.setTimeZone(id)
+        val state = _uiModel.value.dataState
+        if (state is UiState.Success) {
+            val label = TimeZone.of(id).toDisplayLabel()
+            _uiModel.setState {
+                copy(
+                    dataState = UiState.Success(state.value.copy(timeZoneId = id, timeZoneLabel = label)),
+                    isTimeZonePickerOpen = false,
+                )
+            }
+        }
     }
 }

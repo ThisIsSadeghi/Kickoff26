@@ -16,4 +16,6 @@ interface SettingsLocalDataSource {
     fun setLanguage(language: AppLanguage)
 
     fun setThemeMode(mode: AppThemeMode)
+
+    fun setTimeZone(id: String)
 }

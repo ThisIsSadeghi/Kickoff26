@@ -22,9 +22,6 @@ fun SettingsContent(
     onLanguageSelected: (AppLanguage) -> Unit,
     onThemeSelected: (AppThemeMode) -> Unit,
     onTimeZoneClick: () -> Unit,
-    onPrivacyPolicyClick: () -> Unit,
-    onTermsOfServiceClick: () -> Unit,
-    onLicensesClick: () -> Unit,
 ) {
     Column(
         modifier =
@@ -40,7 +37,6 @@ fun SettingsContent(
         ThemeSection(data.themeMode, onThemeSelected)
         TimeZoneSection(data.timeZoneLabel, onTimeZoneClick)
         AboutSection(data.appVersion)
-        SettingsFooter(onPrivacyPolicyClick, onTermsOfServiceClick, onLicensesClick)
     }
 }
 
@@ -53,15 +49,13 @@ private fun SettingsContentPreview() {
                 SettingsDto(
                     language = AppLanguage.ENGLISH,
                     themeMode = AppThemeMode.SYSTEM,
+                    timeZoneId = "America/New_York",
                     timeZoneLabel = "GMT-5 (New York)",
                     appVersion = "1.0.0",
                 ),
             onLanguageSelected = {},
             onThemeSelected = {},
             onTimeZoneClick = {},
-            onPrivacyPolicyClick = {},
-            onTermsOfServiceClick = {},
-            onLicensesClick = {},
         )
     }
 }

@@ -19,6 +19,7 @@ import thisissadeghi.kickoff.settings.data.model.AppLanguage
 import thisissadeghi.kickoff.settings.data.model.SettingsDto
 import thisissadeghi.kickoff.settings.presentation.ui.components.SettingsContent
 import thisissadeghi.kickoff.settings.presentation.ui.components.SettingsTopBar
+import thisissadeghi.kickoff.settings.presentation.ui.components.TimeZonePickerSheet
 
 @Composable
 fun SettingsScreen(
@@ -33,9 +34,8 @@ fun SettingsScreen(
         onLanguageSelected = viewModel::onLanguageSelected,
         onThemeSelected = viewModel::onThemeSelected,
         onTimeZoneClick = viewModel::onTimeZoneClick,
-        onPrivacyPolicyClick = viewModel::onPrivacyPolicyClick,
-        onTermsOfServiceClick = viewModel::onTermsOfServiceClick,
-        onLicensesClick = viewModel::onLicensesClick,
+        onTimeZoneSelected = viewModel::onTimeZoneSelected,
+        onTimeZonePickerDismiss = viewModel::onTimeZonePickerDismiss,
     )
 }
 
@@ -47,9 +47,8 @@ fun SettingsScreenRoot(
     onLanguageSelected: (AppLanguage) -> Unit,
     onThemeSelected: (AppThemeMode) -> Unit,
     onTimeZoneClick: () -> Unit,
-    onPrivacyPolicyClick: () -> Unit,
-    onTermsOfServiceClick: () -> Unit,
-    onLicensesClick: () -> Unit,
+    onTimeZoneSelected: (String) -> Unit,
+    onTimeZonePickerDismiss: () -> Unit,
 ) {
     XScreen(topBar = { SettingsTopBar(onBackClick) }) {
         when (val state = uiModel.dataState) {
@@ -66,11 +65,16 @@ fun SettingsScreenRoot(
                     onLanguageSelected = onLanguageSelected,
                     onThemeSelected = onThemeSelected,
                     onTimeZoneClick = onTimeZoneClick,
-                    onPrivacyPolicyClick = onPrivacyPolicyClick,
-                    onTermsOfServiceClick = onTermsOfServiceClick,
-                    onLicensesClick = onLicensesClick,
                 )
         }
+    }
+    val dataState = uiModel.dataState
+    if (uiModel.isTimeZonePickerOpen && dataState is UiState.Success) {
+        TimeZonePickerSheet(
+            selectedTimeZoneId = dataState.value.timeZoneId,
+            onTimeZoneSelected = onTimeZoneSelected,
+            onDismissRequest = onTimeZonePickerDismiss,
+        )
     }
 }
 
@@ -85,9 +89,8 @@ private fun SettingsScreenRootLoadingPreview() {
             onLanguageSelected = {},
             onThemeSelected = {},
             onTimeZoneClick = {},
-            onPrivacyPolicyClick = {},
-            onTermsOfServiceClick = {},
-            onLicensesClick = {},
+            onTimeZoneSelected = {},
+            onTimeZonePickerDismiss = {},
         )
     }
 }
@@ -104,6 +107,7 @@ private fun SettingsScreenRootSuccessPreview() {
                             SettingsDto(
                                 language = AppLanguage.ENGLISH,
                                 themeMode = AppThemeMode.SYSTEM,
+                                timeZoneId = "America/New_York",
                                 timeZoneLabel = "GMT-5 (New York)",
                                 appVersion = "1.0.0",
                             ),
@@ -114,9 +118,8 @@ private fun SettingsScreenRootSuccessPreview() {
             onLanguageSelected = {},
             onThemeSelected = {},
             onTimeZoneClick = {},
-            onPrivacyPolicyClick = {},
-            onTermsOfServiceClick = {},
-            onLicensesClick = {},
+            onTimeZoneSelected = {},
+            onTimeZonePickerDismiss = {},
         )
     }
 }
@@ -132,9 +135,8 @@ private fun SettingsScreenRootFailedPreview() {
             onLanguageSelected = {},
             onThemeSelected = {},
             onTimeZoneClick = {},
-            onPrivacyPolicyClick = {},
-            onTermsOfServiceClick = {},
-            onLicensesClick = {},
+            onTimeZoneSelected = {},
+            onTimeZonePickerDismiss = {},
         )
     }
 }

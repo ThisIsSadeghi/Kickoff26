@@ -13,12 +13,14 @@
     <string name="theme_dark">Dark</string>
     <string name="time_zone_title">Time Zone</string>
     <string name="time_zone_helper">Affects match dates &amp; times</string>
+    <string name="time_zone_picker_title">Select Time Zone</string>
     <string name="about_app_name">Kickoff 26</string>
     <string name="about_subtitle">World Cup 2026</string>
     <string name="about_version_label">Version</string>
-    <string name="legal_privacy_policy">Privacy Policy</string>
-    <string name="legal_terms_of_service">Terms of Service</string>
-    <string name="legal_licenses">Licenses</string>
+    <string name="about_description">Kickoff26 is a World Cup 2026 companion app for Android &amp; iOS, built and maintained by ThisIsSadeghi.</string>
+    <string name="about_github_label">View on GitHub</string>
+    <string name="about_kmpilot_label">Powered by KMPilot</string>
+    <string name="cd_open_link">Open link</string>
     <string name="error_title">Couldn\'t load settings</string>
     <string name="error_message">Check your connection and try again</string>
 </resources>

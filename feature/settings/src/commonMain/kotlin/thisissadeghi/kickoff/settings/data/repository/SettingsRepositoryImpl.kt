@@ -14,4 +14,6 @@ class SettingsRepositoryImpl(
     override fun setLanguage(language: AppLanguage) = dataSource.setLanguage(language)
 
     override fun setThemeMode(mode: AppThemeMode) = dataSource.setThemeMode(mode)
+
+    override fun setTimeZone(id: String) = dataSource.setTimeZone(id)
 }
