@@ -20,7 +20,6 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 import thisissadeghi.kickoff.data.config.BuildOptionProvider
 import thisissadeghi.kickoff.data.remote.network.adapters.ColorHexJsonAdapter
-import thisissadeghi.kickoff.data.remote.network.adapters.DescriptionsJsonAdapter
 import thisissadeghi.kickoff.data.remote.network.adapters.InstantSerializer
 import thisissadeghi.kickoff.data.remote.network.adapters.PhoneJsonAdapter
 import thisissadeghi.kickoff.data.remote.network.ktor.ApiClient
@@ -57,7 +56,6 @@ internal val RemoteDataSourceModule =
                     SerializersModule {
                         contextual(ColorHexJsonAdapter)
                         contextual(PhoneJsonAdapter)
-                        contextual(DescriptionsJsonAdapter)
                         contextual(InstantSerializer)
                     }
 
