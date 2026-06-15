@@ -63,8 +63,8 @@ private fun TieCardResolvedPreview() {
         TieCard(
             tie =
                 KnockoutTieDto(
-                    homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                    awayTeam = TeamDto(code = "NED", name = "Netherlands", flagUrl = ""),
+                    homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                    awayTeam = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = ""),
                     homeScore = "2",
                     awayScore = "1",
                     winner = KnockoutSide.HOME,
@@ -80,7 +80,7 @@ private fun TieCardTbdPreview() {
         TieCard(
             tie =
                 KnockoutTieDto(
-                    homeTeam = TeamDto(code = "USA", name = "United States", flagUrl = ""),
+                    homeTeam = TeamDto(code = "USA", nameEn = "United States", flagUrl = ""),
                     awayTeam = null,
                 ),
         )

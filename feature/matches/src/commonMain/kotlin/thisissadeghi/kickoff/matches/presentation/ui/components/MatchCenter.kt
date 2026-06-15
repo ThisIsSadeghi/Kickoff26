@@ -37,7 +37,7 @@ fun MatchCenter(match: MatchDto) {
                     XText("-", style = scoreStyle, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                     XText("${match.awayScore}", style = scoreStyle, color = MaterialTheme.colorScheme.onSurface)
                 }
-                LiveBadge(minuteLabel = match.liveMinuteLabel.orEmpty())
+                LiveBadge()
             }
             MatchStatus.FINISHED -> {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -72,8 +72,8 @@ fun MatchCenter(match: MatchDto) {
 @Preview
 @Composable
 private fun MatchCenterLivePreview() {
-    val mexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-    val netherlands = TeamDto(code = "NED", name = "Netherlands", flagUrl = "")
+    val mexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+    val netherlands = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = "")
     XTheme {
         MatchCenter(
             match =
@@ -96,8 +96,8 @@ private fun MatchCenterLivePreview() {
 @Preview
 @Composable
 private fun MatchCenterFinishedPreview() {
-    val mexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-    val netherlands = TeamDto(code = "NED", name = "Netherlands", flagUrl = "")
+    val mexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+    val netherlands = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = "")
     XTheme {
         MatchCenter(
             match =
@@ -119,8 +119,8 @@ private fun MatchCenterFinishedPreview() {
 @Preview
 @Composable
 private fun MatchCenterUpcomingPreview() {
-    val argentina = TeamDto(code = "ARG", name = "Argentina", flagUrl = "")
-    val brazil = TeamDto(code = "BRA", name = "Brazil", flagUrl = "")
+    val argentina = TeamDto(code = "ARG", nameEn = "Argentina", flagUrl = "")
+    val brazil = TeamDto(code = "BRA", nameEn = "Brazil", flagUrl = "")
     XTheme {
         MatchCenter(
             match =

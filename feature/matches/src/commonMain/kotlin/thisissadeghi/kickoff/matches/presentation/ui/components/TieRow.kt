@@ -25,6 +25,7 @@ import thisissadeghi.kickoff.designsystem.DesignSystemResources
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.matches.data.model.TeamDto
+import thisissadeghi.kickoff.matches.presentation.ui.localizedName
 
 @Composable
 fun TieRow(
@@ -38,7 +39,7 @@ fun TieRow(
                 AsyncImage(
                     url = team.flagUrl,
                     loadingResId = DesignSystemResources.drawable.ds_image_placeholder,
-                    contentDescription = team.name,
+                    contentDescription = team.localizedName(),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.size(16.dp).clip(CircleShape),
                 )
@@ -70,7 +71,7 @@ fun TieRow(
 @Composable
 private fun TieRowResolvedPreview() {
     XTheme {
-        TieRow(team = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""), score = "2", isWinner = true)
+        TieRow(team = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""), score = "2", isWinner = true)
     }
 }
 

@@ -87,13 +87,13 @@ private val previewRounds: ImmutableList<KnockoutRoundDto> =
             ties =
                 persistentListOf(
                     KnockoutTieDto(
-                        homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                        awayTeam = TeamDto(code = "NED", name = "Netherlands", flagUrl = ""),
+                        homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                        awayTeam = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = ""),
                         homeScore = "2",
                         awayScore = "1",
                         winner = KnockoutSide.HOME,
                     ),
-                    KnockoutTieDto(homeTeam = TeamDto(code = "USA", name = "United States", flagUrl = ""), awayTeam = null),
+                    KnockoutTieDto(homeTeam = TeamDto(code = "USA", nameEn = "United States", flagUrl = ""), awayTeam = null),
                 ),
         ),
         KnockoutRoundDto(roundLabel = "Round of 16", ties = persistentListOf(KnockoutTieDto())),

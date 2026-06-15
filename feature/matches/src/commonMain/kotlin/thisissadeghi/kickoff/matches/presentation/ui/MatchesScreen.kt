@@ -87,8 +87,8 @@ fun MatchesScreenRoot(
     }
 }
 
-private val previewMexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-private val previewPoland = TeamDto(code = "POL", name = "Poland", flagUrl = "")
+private val previewMexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+private val previewPoland = TeamDto(code = "POL", nameEn = "Poland", flagUrl = "")
 
 private val previewMatchesDto =
     MatchesDto(

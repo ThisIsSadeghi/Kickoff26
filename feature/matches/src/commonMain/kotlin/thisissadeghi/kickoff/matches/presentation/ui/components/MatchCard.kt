@@ -57,8 +57,8 @@ fun MatchCard(
 @Preview
 @Composable
 private fun MatchCardLivePreview() {
-    val mexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-    val netherlands = TeamDto(code = "NED", name = "Netherlands", flagUrl = "")
+    val mexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+    val netherlands = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = "")
     XTheme {
         MatchCard(
             match =
@@ -82,8 +82,8 @@ private fun MatchCardLivePreview() {
 @Preview
 @Composable
 private fun MatchCardUpcomingPreview() {
-    val argentina = TeamDto(code = "ARG", name = "Argentina", flagUrl = "")
-    val brazil = TeamDto(code = "BRA", name = "Brazil", flagUrl = "")
+    val argentina = TeamDto(code = "ARG", nameEn = "Argentina", flagUrl = "")
+    val brazil = TeamDto(code = "BRA", nameEn = "Brazil", flagUrl = "")
     XTheme {
         MatchCard(
             match =
@@ -105,8 +105,8 @@ private fun MatchCardUpcomingPreview() {
 @Preview
 @Composable
 private fun MatchCardFinishedPreview() {
-    val spain = TeamDto(code = "ESP", name = "Spain", flagUrl = "")
-    val germany = TeamDto(code = "GER", name = "Germany", flagUrl = "")
+    val spain = TeamDto(code = "ESP", nameEn = "Spain", flagUrl = "")
+    val germany = TeamDto(code = "GER", nameEn = "Germany", flagUrl = "")
     XTheme {
         MatchCard(
             match =

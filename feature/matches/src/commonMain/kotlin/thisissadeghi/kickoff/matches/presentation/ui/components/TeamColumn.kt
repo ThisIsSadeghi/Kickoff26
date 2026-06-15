@@ -21,6 +21,7 @@ import thisissadeghi.kickoff.designsystem.DesignSystemResources
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.matches.data.model.TeamDto
+import thisissadeghi.kickoff.matches.presentation.ui.localizedName
 
 @Composable
 fun TeamColumn(
@@ -31,7 +32,7 @@ fun TeamColumn(
         AsyncImage(
             url = team.flagUrl,
             loadingResId = DesignSystemResources.drawable.ds_image_placeholder,
-            contentDescription = team.name,
+            contentDescription = team.localizedName(),
             contentScale = ContentScale.Crop,
             modifier =
                 Modifier
@@ -48,7 +49,7 @@ fun TeamColumn(
             modifier = Modifier.padding(top = 8.dp),
         )
         XText(
-            text = team.name.uppercase(),
+            text = team.localizedName().uppercase(),
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -59,6 +60,6 @@ fun TeamColumn(
 @Composable
 private fun TeamColumnPreview() {
     XTheme {
-        TeamColumn(team = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""))
+        TeamColumn(team = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""))
     }
 }

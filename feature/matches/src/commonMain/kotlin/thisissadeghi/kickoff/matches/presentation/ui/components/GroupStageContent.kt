@@ -57,8 +57,8 @@ fun GroupStageContent(
 @Preview
 @Composable
 private fun GroupStageContentPreview() {
-    val mexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-    val netherlands = TeamDto(code = "NED", name = "Netherlands", flagUrl = "")
+    val mexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+    val netherlands = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = "")
     val match =
         MatchDto(
             id = "1",

@@ -112,13 +112,13 @@ private fun BracketColumnRoundOf32Preview() {
                     ties =
                         kotlinx.collections.immutable.persistentListOf(
                             KnockoutTieDto(
-                                homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                                awayTeam = TeamDto(code = "NED", name = "Netherlands", flagUrl = ""),
+                                homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                                awayTeam = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = ""),
                                 homeScore = "2",
                                 awayScore = "1",
                                 winner = KnockoutSide.HOME,
                             ),
-                            KnockoutTieDto(homeTeam = TeamDto(code = "USA", name = "United States", flagUrl = ""), awayTeam = null),
+                            KnockoutTieDto(homeTeam = TeamDto(code = "USA", nameEn = "United States", flagUrl = ""), awayTeam = null),
                         ),
                 ),
             onTiePositioned = { _, _ -> },
@@ -138,8 +138,8 @@ private fun BracketColumnRoundOf16Preview() {
                     ties =
                         kotlinx.collections.immutable.persistentListOf(
                             KnockoutTieDto(
-                                homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                                awayTeam = TeamDto(code = "NED", name = "Netherlands", flagUrl = ""),
+                                homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                                awayTeam = TeamDto(code = "NED", nameEn = "Netherlands", flagUrl = ""),
                                 homeScore = "2",
                                 awayScore = "1",
                                 winner = KnockoutSide.HOME,
