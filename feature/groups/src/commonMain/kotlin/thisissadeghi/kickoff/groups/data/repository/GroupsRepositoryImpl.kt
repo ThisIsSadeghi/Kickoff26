@@ -2,7 +2,13 @@ package thisissadeghi.kickoff.groups.data.repository
 
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 import thisissadeghi.kickoff.common.Either
+import thisissadeghi.kickoff.common.timezone.TimeZoneController
+import thisissadeghi.kickoff.common.timezone.convertApiDateTime
+import thisissadeghi.kickoff.common.timezone.toKickoffTimeLabel
 import thisissadeghi.kickoff.groups.data.datasource.GroupsRemoteDataSource
 import thisissadeghi.kickoff.groups.data.model.FixtureDto
 import thisissadeghi.kickoff.groups.data.model.FixtureStatus
@@ -30,6 +36,7 @@ private val MONTH_NAMES =
 
 class GroupsRepositoryImpl(
     private val remoteDataSource: GroupsRemoteDataSource,
+    private val timeZoneController: TimeZoneController,
 ) : GroupsRepository {
     private var cachedGames: List<GameItem>? = null
     private var cachedTeams: List<TeamItem>? = null
@@ -68,8 +75,10 @@ class GroupsRepositoryImpl(
 
         val selectedGroupGames = groupStageGames.filter { it.group == selectedGroup }
 
+        val timeZone = timeZoneController.timeZone.value
+
         val standings = buildStandings(selectedGroupGames, teamsById)
-        val fixtures = buildFixtures(selectedGroupGames, teamsById)
+        val fixtures = buildFixtures(selectedGroupGames, teamsById, timeZone)
 
         return GroupsDto(
             groups = groups,
@@ -152,47 +161,49 @@ class GroupsRepositoryImpl(
     private fun buildFixtures(
         selectedGroupGames: List<GameItem>,
         teamsById: Map<String, TeamItem>,
+        timeZone: TimeZone,
     ): ImmutableList<FixtureDto> =
         selectedGroupGames
             .sortedWith(
                 compareBy<GameItem> { statusPriority(it) }
-                    .thenBy { fixtureDateSortKey(it) },
-            ).map { toFixtureDto(it, teamsById) }
+                    .thenBy { fixtureDateSortKey(it, timeZone) },
+            ).map { toFixtureDto(it, teamsById, timeZone) }
             .toImmutableList()
 
     private fun statusPriority(game: GameItem): Int =
         when {
             game.finished == "TRUE" -> 1
-            game.timeElapsed == "playing" -> 0
+            game.timeElapsed == "live" -> 0
             else -> 2
         }
 
     /**
      * Sort key for [fixtureDateSortKey]: FINISHED fixtures sort by date descending
      * (most recent first), LIVE/UPCOMING sort by date ascending (soonest first).
-     * Negating the underlying "MM/dd/yyyy HH:mm" sortable value for FINISHED
-     * achieves the descending order within [compareBy]'s ascending sort.
+     * Negating the underlying epoch-seconds value for FINISHED achieves the
+     * descending order within [compareBy]'s ascending sort.
      */
-    private fun fixtureDateSortKey(game: GameItem): Long {
-        val (month, day, year) = parseMonthDayYear(game.localDate)
-        val timePart = game.localDate.substringAfter(" ", "")
-        val (hour, minute) = parseHourMinute(timePart)
-        val sortableValue =
-            (((year.toLong() * 100 + month) * 100 + day) * 100 + hour) * 100 + minute
-
-        return if (game.finished == "TRUE") -sortableValue else sortableValue
+    private fun fixtureDateSortKey(
+        game: GameItem,
+        timeZone: TimeZone,
+    ): Long {
+        val epochSeconds = convertApiDateTime(game.localDate, timeZone).toInstant(timeZone).epochSeconds
+        return if (game.finished == "TRUE") -epochSeconds else epochSeconds
     }
 
     private fun toFixtureDto(
         game: GameItem,
         teamsById: Map<String, TeamItem>,
+        timeZone: TimeZone,
     ): FixtureDto {
         val status =
             when {
                 game.finished == "TRUE" -> FixtureStatus.FINISHED
-                game.timeElapsed == "playing" -> FixtureStatus.LIVE
+                game.timeElapsed == "live" -> FixtureStatus.LIVE
                 else -> FixtureStatus.UPCOMING
             }
+
+        val dateTime = if (status == FixtureStatus.UPCOMING) convertApiDateTime(game.localDate, timeZone) else null
 
         return FixtureDto(
             id = game.id,
@@ -202,8 +213,8 @@ class GroupsRepositoryImpl(
             awayScore = if (status == FixtureStatus.UPCOMING) null else game.awayScore.toIntOrNull(),
             status = status,
             liveMinuteLabel = null,
-            dateLabel = if (status == FixtureStatus.UPCOMING) formatFixtureDateLabel(game.localDate) else null,
-            kickoffTimeLabel = if (status == FixtureStatus.UPCOMING) formatKickoffTime(game.localDate) else null,
+            dateLabel = dateTime?.let(::formatFixtureDateLabel),
+            kickoffTimeLabel = dateTime?.toKickoffTimeLabel(),
         )
     }
 }
@@ -220,32 +231,10 @@ private class StandingTotals(
 private fun toTeamDto(item: TeamItem): TeamDto =
     TeamDto(
         code = item.fifaCode,
-        name = item.nameEn,
+        nameEn = item.nameEn,
+        nameFa = item.nameFa,
         flagUrl = item.flag,
     )
 
-/** "June 24" — month + day, no weekday/year, parsed from "MM/dd/yyyy HH:mm". */
-private fun formatFixtureDateLabel(localDate: String): String {
-    val (month, day, _) = parseMonthDayYear(localDate)
-    return "${MONTH_NAMES[month - 1]} $day"
-}
-
-/** "HH:mm" from the time portion of "MM/dd/yyyy HH:mm". */
-private fun formatKickoffTime(localDate: String): String = localDate.substringAfter(" ")
-
-private fun parseMonthDayYear(localDate: String): Triple<Int, Int, Int> {
-    val datePart = localDate.substringBefore(" ")
-    val parts = datePart.split("/")
-    val month = parts[0].toIntOrNull() ?: 1
-    val day = parts[1].toIntOrNull() ?: 1
-    val year = parts[2].toIntOrNull() ?: 2026
-    return Triple(month, day, year)
-}
-
-private fun parseHourMinute(timePart: String): Pair<Int, Int> {
-    if (timePart.isEmpty()) return 0 to 0
-    val parts = timePart.split(":")
-    val hour = parts.getOrNull(0)?.toIntOrNull() ?: 0
-    val minute = parts.getOrNull(1)?.toIntOrNull() ?: 0
-    return hour to minute
-}
+/** "June 24" — month + day, no weekday/year, in the user's selected time zone. */
+private fun formatFixtureDateLabel(dateTime: LocalDateTime): String = "${MONTH_NAMES[dateTime.month.ordinal]} ${dateTime.day}"
