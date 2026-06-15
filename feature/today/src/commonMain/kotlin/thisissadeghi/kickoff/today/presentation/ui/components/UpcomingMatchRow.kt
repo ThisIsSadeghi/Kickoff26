@@ -90,8 +90,8 @@ private fun UpcomingMatchRowPreview() {
             match =
                 MatchDto(
                     group = "B",
-                    homeTeam = TeamDto(code = "ARG", name = "Argentina", flagUrl = ""),
-                    awayTeam = TeamDto(code = "BRA", name = "Brazil", flagUrl = ""),
+                    homeTeam = TeamDto(code = "ARG", nameEn = "Argentina", flagUrl = ""),
+                    awayTeam = TeamDto(code = "BRA", nameEn = "Brazil", flagUrl = ""),
                     homeScore = null,
                     awayScore = null,
                     kickoffTime = "16:00",

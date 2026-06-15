@@ -18,6 +18,7 @@ import thisissadeghi.kickoff.designsystem.DesignSystemResources
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.today.data.model.TeamDto
+import thisissadeghi.kickoff.today.presentation.ui.localizedName
 
 @Composable
 fun FlagTeamLabel(team: TeamDto) {
@@ -29,7 +30,7 @@ fun FlagTeamLabel(team: TeamDto) {
         AsyncImage(
             url = team.flagUrl,
             loadingResId = DesignSystemResources.drawable.ds_image_placeholder,
-            contentDescription = team.name,
+            contentDescription = team.localizedName(),
             modifier = Modifier.size(width = 24.dp, height = 16.dp).clip(RoundedCornerShape(2.dp)),
         )
     }
@@ -38,5 +39,5 @@ fun FlagTeamLabel(team: TeamDto) {
 @Preview
 @Composable
 private fun FlagTeamLabelPreview() {
-    XTheme { FlagTeamLabel(team = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")) }
+    XTheme { FlagTeamLabel(team = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")) }
 }

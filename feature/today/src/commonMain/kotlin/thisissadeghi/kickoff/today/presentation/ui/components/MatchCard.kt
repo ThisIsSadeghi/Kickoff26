@@ -44,7 +44,7 @@ fun MatchCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 GroupBadge(match.group, faded = !match.isLive)
-                if (match.isLive) LiveBadge(match.liveMinuteLabel) else KickoffBadge(match.kickoffTime)
+                if (match.isLive) LiveBadge() else KickoffBadge(match.kickoffTime)
             }
             Row(
                 Modifier.fillMaxWidth(),
@@ -76,8 +76,8 @@ private fun MatchCardLivePreview() {
             match =
                 MatchDto(
                     group = "A",
-                    homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                    awayTeam = TeamDto(code = "POL", name = "Poland", flagUrl = ""),
+                    homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                    awayTeam = TeamDto(code = "POL", nameEn = "Poland", flagUrl = ""),
                     homeScore = 1,
                     awayScore = 0,
                     kickoffTime = "13:00",
@@ -100,8 +100,8 @@ private fun MatchCardUpcomingPreview() {
             match =
                 MatchDto(
                     group = "A",
-                    homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                    awayTeam = TeamDto(code = "POL", name = "Poland", flagUrl = ""),
+                    homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                    awayTeam = TeamDto(code = "POL", nameEn = "Poland", flagUrl = ""),
                     homeScore = null,
                     awayScore = null,
                     kickoffTime = "13:00",

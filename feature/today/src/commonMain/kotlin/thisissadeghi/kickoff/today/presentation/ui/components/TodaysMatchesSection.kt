@@ -49,8 +49,8 @@ private fun TodaysMatchesSectionPreview() {
                 listOf(
                     MatchDto(
                         group = "A",
-                        homeTeam = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
-                        awayTeam = TeamDto(code = "POL", name = "Poland", flagUrl = ""),
+                        homeTeam = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
+                        awayTeam = TeamDto(code = "POL", nameEn = "Poland", flagUrl = ""),
                         homeScore = null,
                         awayScore = null,
                         kickoffTime = "13:00",

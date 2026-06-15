@@ -28,6 +28,7 @@ import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.today.data.model.FollowingTeamDto
 import thisissadeghi.kickoff.today.data.model.TeamDto
+import thisissadeghi.kickoff.today.presentation.ui.localizedName
 
 @Composable
 fun TeamChip(
@@ -49,7 +50,7 @@ fun TeamChip(
         AsyncImage(
             url = item.team.flagUrl,
             loadingResId = DesignSystemResources.drawable.ds_image_placeholder,
-            contentDescription = item.team.name,
+            contentDescription = item.team.localizedName(),
             modifier = Modifier.size(40.dp).clip(CircleShape),
         )
         Column {
@@ -70,7 +71,7 @@ private fun TeamChipPreview() {
         TeamChip(
             item =
                 FollowingTeamDto(
-                    team = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
+                    team = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
                     nextOpponentCode = "KOR",
                     nextMatchDateLabel = "Jun 14",
                 ),

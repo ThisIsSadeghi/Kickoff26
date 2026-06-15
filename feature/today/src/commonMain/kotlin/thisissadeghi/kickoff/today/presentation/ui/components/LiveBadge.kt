@@ -17,14 +17,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kickoff26.feature.today.generated.resources.Res
-import kickoff26.feature.today.generated.resources.today_live_template
+import kickoff26.feature.today.generated.resources.today_live_label
 import org.jetbrains.compose.resources.stringResource
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.today.presentation.ui.motion.livePulseAlpha
 
 @Composable
-fun LiveBadge(minuteLabel: String?) {
+fun LiveBadge() {
     val alpha = livePulseAlpha
     Row(
         modifier =
@@ -37,7 +37,7 @@ fun LiveBadge(minuteLabel: String?) {
     ) {
         Box(Modifier.size(6.dp).clip(CircleShape).background(XTheme.Colors.Danger.copy(alpha = alpha)))
         XText(
-            text = stringResource(Res.string.today_live_template, minuteLabel.orEmpty()),
+            text = stringResource(Res.string.today_live_label),
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Black),
             color = XTheme.Colors.Danger,
         )
@@ -47,5 +47,5 @@ fun LiveBadge(minuteLabel: String?) {
 @Preview
 @Composable
 private fun LiveBadgePreview() {
-    XTheme { LiveBadge(minuteLabel = "45'") }
+    XTheme { LiveBadge() }
 }

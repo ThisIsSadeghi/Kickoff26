@@ -42,8 +42,8 @@ fun TodayContent(
 @Preview
 @Composable
 private fun TodayContentPreview() {
-    val mexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-    val poland = TeamDto(code = "POL", name = "Poland", flagUrl = "")
+    val mexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+    val poland = TeamDto(code = "POL", nameEn = "Poland", flagUrl = "")
     val match =
         MatchDto(
             group = "A",

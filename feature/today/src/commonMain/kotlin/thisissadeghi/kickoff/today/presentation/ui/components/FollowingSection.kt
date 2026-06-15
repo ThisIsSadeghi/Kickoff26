@@ -58,7 +58,7 @@ private fun FollowingSectionPreview() {
             teams =
                 listOf(
                     FollowingTeamDto(
-                        team = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
+                        team = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
                         nextOpponentCode = "KOR",
                         nextMatchDateLabel = "Jun 14",
                     ),

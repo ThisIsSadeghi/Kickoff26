@@ -26,31 +26,32 @@ import thisissadeghi.kickoff.today.presentation.ui.components.TodayTopBar
 fun TodayScreen(
     viewModel: TodayViewModel = koinViewModel(),
     onSettingsClick: () -> Unit,
+    onMatchesClick: () -> Unit,
+    onGroupsClick: () -> Unit,
+    onTeamsClick: () -> Unit,
 ) {
     val uiModel by viewModel.uiModel.collectAsStateWithLifecycle()
     TodayScreenRoot(
         uiModel = uiModel,
-        onLanguageToggle = viewModel::onLanguageToggle,
         onRetry = viewModel::retry,
         onSettingsClick = onSettingsClick,
+        onMatchesClick = onMatchesClick,
+        onGroupsClick = onGroupsClick,
+        onTeamsClick = onTeamsClick,
     )
 }
 
 @Composable
 fun TodayScreenRoot(
     uiModel: TodayUiModel,
-    onLanguageToggle: () -> Unit,
     onRetry: () -> Unit,
     onSettingsClick: () -> Unit,
+    onMatchesClick: () -> Unit,
+    onGroupsClick: () -> Unit,
+    onTeamsClick: () -> Unit,
 ) {
     XScreen(
-        topBar = {
-            TodayTopBar(
-                language = uiModel.language,
-                onLanguageToggle = onLanguageToggle,
-                onSettingsClick = onSettingsClick,
-            )
-        },
+        topBar = { TodayTopBar(onSettingsClick = onSettingsClick) },
     ) {
         when (val state = uiModel.dataState) {
             is UiState.Uninitialized, is UiState.Loading -> AppLoadingState()
@@ -61,9 +62,9 @@ fun TodayScreenRoot(
                     onTeamClick = {},
                     onViewAllMatches = {},
                     onViewAllUpcoming = {},
-                    onMatchesClick = {},
-                    onGroupsClick = {},
-                    onTeamsClick = {},
+                    onMatchesClick = onMatchesClick,
+                    onGroupsClick = onGroupsClick,
+                    onTeamsClick = onTeamsClick,
                     onBracketClick = {},
                 )
             is UiState.Failed ->
@@ -82,9 +83,11 @@ private fun TodayScreenRootLoadingPreview() {
     XTheme {
         TodayScreenRoot(
             uiModel = TodayUiModel(dataState = UiState.Loading),
-            onLanguageToggle = {},
             onRetry = {},
             onSettingsClick = {},
+            onMatchesClick = {},
+            onGroupsClick = {},
+            onTeamsClick = {},
         )
     }
 }
@@ -92,8 +95,8 @@ private fun TodayScreenRootLoadingPreview() {
 @Preview
 @Composable
 private fun TodayScreenRootSuccessPreview() {
-    val mexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-    val poland = TeamDto(code = "POL", name = "Poland", flagUrl = "")
+    val mexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+    val poland = TeamDto(code = "POL", nameEn = "Poland", flagUrl = "")
     val match =
         MatchDto(
             group = "A",
@@ -124,9 +127,11 @@ private fun TodayScreenRootSuccessPreview() {
                             ),
                         ),
                 ),
-            onLanguageToggle = {},
             onRetry = {},
             onSettingsClick = {},
+            onMatchesClick = {},
+            onGroupsClick = {},
+            onTeamsClick = {},
         )
     }
 }
@@ -137,9 +142,11 @@ private fun TodayScreenRootFailedPreview() {
     XTheme {
         TodayScreenRoot(
             uiModel = TodayUiModel(dataState = UiState.Failed(ErrorModel.Message("Network error"))),
-            onLanguageToggle = {},
             onRetry = {},
             onSettingsClick = {},
+            onMatchesClick = {},
+            onGroupsClick = {},
+            onTeamsClick = {},
         )
     }
 }
