@@ -13,7 +13,8 @@ data class TeamGroupDto(
 
 data class TeamDto(
     val code: String,
-    val name: String,
+    val nameEn: String,
+    val nameFa: String? = null,
     val flagUrl: String,
     val isFavorite: Boolean = false,
 )

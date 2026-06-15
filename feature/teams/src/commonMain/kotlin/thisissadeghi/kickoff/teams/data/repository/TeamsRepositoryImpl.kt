@@ -90,7 +90,8 @@ class TeamsRepositoryImpl(
     ): TeamDto =
         TeamDto(
             code = item.fifaCode,
-            name = item.nameEn,
+            nameEn = item.nameEn,
+            nameFa = item.nameFa,
             flagUrl = item.flag,
             isFavorite = item.fifaCode in favoriteCodes,
         )
