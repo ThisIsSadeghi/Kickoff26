@@ -81,7 +81,7 @@ internal val RemoteDataSourceModule =
                 install(Resources)
 
                 install(TokenHeaderPlugin) {
-                    tokenManager = get()
+                    tokenRepository = get()
                 }
 
                 defaultRequest {

@@ -1,10 +1,10 @@
-package thisissadeghi.kickoff.data.token
+package thisissadeghi.kickoff.data.repository.token
 
 /**
  * Interface for managing authentication tokens
  * Provides methods to store, retrieve, and clear tokens
  */
-interface TokenManager {
+interface TokenRepository {
     /**
      * Get the current access token
      * @return access token or null if not available
