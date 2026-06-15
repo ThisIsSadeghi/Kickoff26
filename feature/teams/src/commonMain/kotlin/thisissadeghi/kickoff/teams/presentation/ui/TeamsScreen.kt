@@ -61,13 +61,11 @@ fun TeamsScreenRoot(
     onFavoritesToggle: () -> Unit,
     onFavoriteToggle: (String) -> Unit,
     onRetry: () -> Unit,
-    onSearchClick: () -> Unit = {},
 ) {
     XScreen(
         topBar = {
             TeamsTopBar(
                 favoritesOnly = uiModel.favoritesOnly,
-                onSearchClick = onSearchClick,
                 onFavoritesToggle = onFavoritesToggle,
             )
         },
@@ -138,16 +136,16 @@ private val previewTeamsDto =
                     letter = "A",
                     teams =
                         persistentListOf(
-                            TeamDto(code = "CAN", name = "Canada", flagUrl = "", isFavorite = true),
-                            TeamDto(code = "USA", name = "United States", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "CAN", nameEn = "Canada", flagUrl = "", isFavorite = true),
+                            TeamDto(code = "USA", nameEn = "United States", flagUrl = "", isFavorite = false),
                         ),
                 ),
                 TeamGroupDto(
                     letter = "B",
                     teams =
                         persistentListOf(
-                            TeamDto(code = "ENG", name = "England", flagUrl = "", isFavorite = false),
-                            TeamDto(code = "MEX", name = "Mexico", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "ENG", nameEn = "England", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "", isFavorite = false),
                         ),
                 ),
             ),
@@ -212,7 +210,7 @@ private fun TeamsScreenRootEmptyPreview() {
                                             letter = "A",
                                             teams =
                                                 persistentListOf(
-                                                    TeamDto(code = "CAN", name = "Canada", flagUrl = "", isFavorite = false),
+                                                    TeamDto(code = "CAN", nameEn = "Canada", flagUrl = "", isFavorite = false),
                                                 ),
                                         ),
                                     ),

@@ -34,6 +34,7 @@ import thisissadeghi.kickoff.designsystem.XIconButton
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.teams.data.model.TeamDto
+import thisissadeghi.kickoff.teams.presentation.ui.localizedName
 
 @Composable
 fun TeamCard(
@@ -55,7 +56,7 @@ fun TeamCard(
             AsyncImage(
                 url = team.flagUrl,
                 loadingResId = DesignSystemResources.drawable.ds_image_placeholder,
-                contentDescription = team.name,
+                contentDescription = team.localizedName(),
                 contentScale = ContentScale.Crop,
                 modifier =
                     Modifier
@@ -66,7 +67,7 @@ fun TeamCard(
             )
             Spacer(modifier = Modifier.height(12.dp))
             XText(
-                text = team.name,
+                text = team.localizedName(),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -116,9 +117,9 @@ fun TeamCard(
 }
 
 private val previewFavoritedTeam =
-    TeamDto(code = "CAN", name = "Canada", flagUrl = "", isFavorite = true)
+    TeamDto(code = "CAN", nameEn = "Canada", flagUrl = "", isFavorite = true)
 private val previewUnfavoritedTeam =
-    TeamDto(code = "USA", name = "United States", flagUrl = "", isFavorite = false)
+    TeamDto(code = "USA", nameEn = "United States", flagUrl = "", isFavorite = false)
 
 @Preview
 @Composable

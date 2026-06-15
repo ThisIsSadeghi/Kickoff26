@@ -82,24 +82,24 @@ private val previewTeamsDto =
                     letter = "A",
                     teams =
                         persistentListOf(
-                            TeamDto(code = "CAN", name = "Canada", flagUrl = "", isFavorite = true),
-                            TeamDto(code = "USA", name = "United States", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "CAN", nameEn = "Canada", flagUrl = "", isFavorite = true),
+                            TeamDto(code = "USA", nameEn = "United States", flagUrl = "", isFavorite = false),
                         ),
                 ),
                 TeamGroupDto(
                     letter = "B",
                     teams =
                         persistentListOf(
-                            TeamDto(code = "ENG", name = "England", flagUrl = "", isFavorite = false),
-                            TeamDto(code = "MEX", name = "Mexico", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "ENG", nameEn = "England", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "", isFavorite = false),
                         ),
                 ),
                 TeamGroupDto(
                     letter = "C",
                     teams =
                         persistentListOf(
-                            TeamDto(code = "ARG", name = "Argentina", flagUrl = "", isFavorite = false),
-                            TeamDto(code = "FRA", name = "France", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "ARG", nameEn = "Argentina", flagUrl = "", isFavorite = false),
+                            TeamDto(code = "FRA", nameEn = "France", flagUrl = "", isFavorite = false),
                         ),
                 ),
             ),
