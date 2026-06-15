@@ -18,17 +18,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kickoff26.feature.groups.generated.resources.Res
-import kickoff26.feature.groups.generated.resources.live_minute_template
+import kickoff26.feature.groups.generated.resources.live_label
 import org.jetbrains.compose.resources.stringResource
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.groups.presentation.ui.motion.rememberLiveBadgePulseAlpha
 
 @Composable
-fun LiveBadge(
-    minuteLabel: String?,
-    modifier: Modifier = Modifier,
-) {
+fun LiveBadge(modifier: Modifier = Modifier) {
     val alpha = rememberLiveBadgePulseAlpha()
     Row(
         modifier =
@@ -42,7 +39,7 @@ fun LiveBadge(
     ) {
         Box(Modifier.size(4.dp).background(MaterialTheme.colorScheme.onError, CircleShape))
         XText(
-            text = stringResource(Res.string.live_minute_template, minuteLabel.orEmpty()),
+            text = stringResource(Res.string.live_label),
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, fontWeight = FontWeight.Black),
             color = MaterialTheme.colorScheme.onError,
         )
@@ -52,5 +49,5 @@ fun LiveBadge(
 @Preview
 @Composable
 private fun LiveBadgePreview() {
-    XTheme { LiveBadge(minuteLabel = "54") }
+    XTheme { LiveBadge() }
 }

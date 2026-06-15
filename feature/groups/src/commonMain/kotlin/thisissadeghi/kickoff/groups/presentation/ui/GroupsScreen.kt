@@ -64,10 +64,10 @@ fun GroupsScreenRoot(
     }
 }
 
-private val previewMexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-private val previewBrazil = TeamDto(code = "BRA", name = "Brazil", flagUrl = "")
-private val previewCroatia = TeamDto(code = "CRO", name = "Croatia", flagUrl = "")
-private val previewGhana = TeamDto(code = "GHA", name = "Ghana", flagUrl = "")
+private val previewMexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+private val previewBrazil = TeamDto(code = "BRA", nameEn = "Brazil", flagUrl = "")
+private val previewCroatia = TeamDto(code = "CRO", nameEn = "Croatia", flagUrl = "")
+private val previewGhana = TeamDto(code = "GHA", nameEn = "Ghana", flagUrl = "")
 
 private val previewGroupsDto =
     GroupsDto(

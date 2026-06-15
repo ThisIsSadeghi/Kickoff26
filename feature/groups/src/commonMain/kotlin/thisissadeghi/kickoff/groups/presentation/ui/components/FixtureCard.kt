@@ -24,14 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kickoff26.feature.groups.generated.resources.Res
-import kickoff26.feature.groups.generated.resources.cd_stadium
-import kickoff26.feature.groups.generated.resources.cd_view_fixture
 import kickoff26.feature.groups.generated.resources.ft_label
-import kickoff26.feature.groups.generated.resources.stadium
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import thisissadeghi.kickoff.designsystem.DesignSystemResources
-import thisissadeghi.kickoff.designsystem.XIcon
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.groups.data.model.FixtureDto
@@ -65,23 +59,15 @@ fun FixtureCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                FixtureTeamCode(fixture.homeTeam.code)
-                FixtureCenter(fixture)
-                FixtureTeamCode(fixture.awayTeam.code)
-            }
-            FixtureTrailingIcon(fixture.status)
+            FixtureTeamCode(fixture.homeTeam.code)
+            FixtureCenter(fixture)
+            FixtureTeamCode(fixture.awayTeam.code)
         }
         if (isLive) {
             LiveBadge(
-                minuteLabel = fixture.liveMinuteLabel,
                 modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
             )
         }
@@ -197,34 +183,10 @@ private fun KickoffPill(fixture: FixtureDto) {
     }
 }
 
-@Composable
-private fun FixtureTrailingIcon(status: FixtureStatus) {
-    when (status) {
-        FixtureStatus.LIVE ->
-            XIcon(
-                painter = painterResource(Res.drawable.stadium),
-                contentDescription = stringResource(Res.string.cd_stadium),
-                tint = MaterialTheme.colorScheme.primary,
-            )
-        FixtureStatus.FINISHED ->
-            XIcon(
-                painter = painterResource(DesignSystemResources.drawable.chevron_right),
-                contentDescription = stringResource(Res.string.cd_view_fixture),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-            )
-        FixtureStatus.UPCOMING ->
-            XIcon(
-                painter = painterResource(DesignSystemResources.drawable.calendar_today),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-    }
-}
-
-private val previewMexico = TeamDto(code = "MEX", name = "Mexico", flagUrl = "")
-private val previewGhana = TeamDto(code = "GHA", name = "Ghana", flagUrl = "")
-private val previewBrazil = TeamDto(code = "BRA", name = "Brazil", flagUrl = "")
-private val previewCroatia = TeamDto(code = "CRO", name = "Croatia", flagUrl = "")
+private val previewMexico = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = "")
+private val previewGhana = TeamDto(code = "GHA", nameEn = "Ghana", flagUrl = "")
+private val previewBrazil = TeamDto(code = "BRA", nameEn = "Brazil", flagUrl = "")
+private val previewCroatia = TeamDto(code = "CRO", nameEn = "Croatia", flagUrl = "")
 
 @Preview
 @Composable

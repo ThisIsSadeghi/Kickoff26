@@ -49,6 +49,7 @@ import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.groups.data.model.StandingRowDto
 import thisissadeghi.kickoff.groups.data.model.TeamDto
 import thisissadeghi.kickoff.groups.presentation.ui.formatGoalDifference
+import thisissadeghi.kickoff.groups.presentation.ui.localizedName
 
 @Composable
 fun StandingsTable(
@@ -177,7 +178,7 @@ fun StandingsRow(row: StandingRowDto) {
                 AsyncImage(
                     url = row.team.flagUrl,
                     loadingResId = DesignSystemResources.drawable.ds_image_placeholder,
-                    contentDescription = row.team.name,
+                    contentDescription = row.team.localizedName(),
                     contentScale = ContentScale.Crop,
                     modifier =
                         Modifier
@@ -241,7 +242,7 @@ private val previewStandings =
     persistentListOf(
         StandingRowDto(
             rank = 1,
-            team = TeamDto(code = "MEX", name = "Mexico", flagUrl = ""),
+            team = TeamDto(code = "MEX", nameEn = "Mexico", flagUrl = ""),
             played = 2,
             won = 2,
             drawn = 0,
@@ -253,7 +254,7 @@ private val previewStandings =
         ),
         StandingRowDto(
             rank = 2,
-            team = TeamDto(code = "BRA", name = "Brazil", flagUrl = ""),
+            team = TeamDto(code = "BRA", nameEn = "Brazil", flagUrl = ""),
             played = 2,
             won = 1,
             drawn = 1,
@@ -265,7 +266,7 @@ private val previewStandings =
         ),
         StandingRowDto(
             rank = 3,
-            team = TeamDto(code = "CRO", name = "Croatia", flagUrl = ""),
+            team = TeamDto(code = "CRO", nameEn = "Croatia", flagUrl = ""),
             played = 2,
             won = 0,
             drawn = 1,
@@ -277,7 +278,7 @@ private val previewStandings =
         ),
         StandingRowDto(
             rank = 4,
-            team = TeamDto(code = "GHA", name = "Ghana", flagUrl = ""),
+            team = TeamDto(code = "GHA", nameEn = "Ghana", flagUrl = ""),
             played = 2,
             won = 0,
             drawn = 0,
