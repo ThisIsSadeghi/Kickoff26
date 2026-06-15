@@ -2,7 +2,8 @@
 
 # ⚽ Kickoff26
 
-Follow group standings, matches, and a countdown to kickoff —
+Your daily companion for the 2026 World Cup — today's matches, group
+standings, the knockout bracket, and your favorite teams —
 one shared Kotlin Multiplatform codebase for **Android** and **iOS**.
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4.0-7F52FF?logo=kotlin&logoColor=white)
@@ -15,32 +16,44 @@ one shared Kotlin Multiplatform codebase for **Android** and **iOS**.
 
 ---
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="docs/screenshots/home_android.png" alt="Kickoff26 — Home (Android)" width="280" /></td>
-    <td align="center"><img src="docs/screenshots/home_ios.png" alt="Kickoff26 — Home (iOS)" width="280" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>🤖 Android</sub></td>
-    <td align="center"><sub>🍏 iOS</sub></td>
-  </tr>
-</table>
+## 📱 Screenshots
+
+<div align="center">
+
+| Today | Matches | Groups | Teams |
+|:---:|:---:|:---:|:---:|
+| ![Today screenshot](docs/screenshots/shot_home.png) | ![Matches screenshot](docs/screenshots/shot_matches.png) | ![Groups screenshot](docs/screenshots/shot_groups.png) | ![Teams screenshot](docs/screenshots/shot_teams.png) |
+
+</div>
 
 ## 📖 About
 
-Kickoff26 is a 2026 World Cup companion app: browse group standings, track
-matches with live scores, and watch the countdown to kickoff — all from one
-Kotlin Multiplatform codebase shared across Android and iOS.
+Kickoff26 is a 2026 World Cup companion app built with Kotlin Multiplatform
+and Compose, sharing one codebase across Android and iOS:
 
-> 🚧 **Under active development.** Only the **Home** feature (countdown,
-> upcoming matches, group standings) is implemented so far. The **Matches** and
-> **Profile** tabs are placeholders — more features are on the way.
+- **Today** — a daily digest: today's matches, the teams you follow, a short
+  list of upcoming fixtures, and quick links to the rest of the app
+- **Matches** — group-stage fixtures filterable by matchday and group, plus
+  the full knockout bracket (Round of 32 → Final)
+- **Groups** — standings (P/W/D/L/GF/GA/GD/Pts) and fixtures for each group,
+  switchable via a group-letter pill row
+- **Teams** — every tournament team grouped by group, with a favorite toggle
+  shared with Today's "Following" section
+- **Settings** — language (English/فارسی), theme (system/light/dark), match
+  time zone, and app info
+
+> 🚧 **Under active development.** Today, Matches, Groups, Teams, and Settings
+> are implemented and live on real `worldcup26.ir` data. Match/group/team
+> detail screens and stadium info are planned next.
 
 ## ✨ Features
 
-- 🟢 **Group standings** — tabbed group tables with team standings
-- ⚽ **Matches** — match cards with live badges and scorelines
-- ⏱️ **Countdown** to kickoff
+- 📅 **Today** — daily digest of today's matches, followed teams, and upcoming fixtures
+- ⚽ **Matches** — group-stage fixture browser + knockout bracket (R32 → Final) with live scores
+- 🏆 **Groups** — per-group standings table and fixtures (A–H)
+- ⭐ **Teams** — full team roster by group with favoriting, shared with Today
+- ⚙️ **Settings** — language, theme, and time zone preferences, plus about/links
+- 🌍 **Bilingual** — English / فارسی with RTL support
 - 🎨 **World Cup green/gold theme** via a shared design system
 
 ## 🚀 Powered by KMPilot
