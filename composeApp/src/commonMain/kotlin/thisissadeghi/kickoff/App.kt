@@ -1,5 +1,6 @@
 package thisissadeghi.kickoff
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,8 +45,8 @@ import kickoff26.composeapp.generated.resources.tab_today
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import thisissadeghi.kickoff.common.locale.ProvideAppLocale
-import thisissadeghi.kickoff.common.theme.ThemeController
+import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
+import thisissadeghi.kickoff.data.repository.theme.ThemeRepository
 import thisissadeghi.kickoff.designsystem.DesignSystemResources
 import thisissadeghi.kickoff.designsystem.SnackbarController
 import thisissadeghi.kickoff.designsystem.Toast
@@ -64,10 +65,16 @@ fun App() {
 
 @Composable
 private fun AppContent() {
-    val themeController = koinInject<ThemeController>()
-    val themeMode by themeController.themeMode.collectAsStateWithLifecycle()
+    val themeRepository = koinInject<ThemeRepository>()
+    val themeMode by themeRepository.themeMode.collectAsStateWithLifecycle()
+    val darkTheme =
+        when (themeMode) {
+            AppThemeMode.SYSTEM -> isSystemInDarkTheme()
+            AppThemeMode.LIGHT -> false
+            AppThemeMode.DARK -> true
+        }
 
-    XTheme(themeMode = themeMode) {
+    XTheme(darkTheme = darkTheme) {
         val toastState = rememberToastState()
         val snackbarHostState = remember { SnackbarHostState() }
         val navController = rememberNavController()
