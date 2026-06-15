@@ -17,7 +17,6 @@ import kickoff26.core.designsystem.generated.resources.public_sans_bold
 import kickoff26.core.designsystem.generated.resources.public_sans_medium
 import kickoff26.core.designsystem.generated.resources.public_sans_regular
 import org.jetbrains.compose.resources.Font
-import thisissadeghi.kickoff.common.theme.AppThemeMode
 
 object XTheme {
     object Icons
@@ -32,18 +31,12 @@ object XTheme {
 
 @Composable
 fun XTheme(
-    themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val useDarkColors =
-        when (themeMode) {
-            AppThemeMode.SYSTEM -> isSystemInDarkTheme()
-            AppThemeMode.LIGHT -> false
-            AppThemeMode.DARK -> true
-        }
     MaterialTheme(
         content = content,
-        colorScheme = if (useDarkColors) XDarkColors else XLightColors,
+        colorScheme = if (darkTheme) XDarkColors else XLightColors,
         shapes = Shapes,
         typography = XTypography(),
     )

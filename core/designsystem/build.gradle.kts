@@ -7,6 +7,11 @@ plugins {
 }
 
 kotlin {
+    compilerOptions {
+        // LocalAppLocale is an `expect object` (a classifier); expect/actual
+        // classifiers are Beta and require this flag to suppress the warning.
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
 
 // Target declarations - add or remove as needed below. These define
 // which platforms this KMP module supports.
@@ -66,6 +71,7 @@ kotlin {
         androidMain {
             dependencies {
                 implementation(libs.compose.ui.tooling.preview)
+                implementation(libs.coreKtx)
             }
         }
 
