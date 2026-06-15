@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/screenshots/logo.png" alt="Kickoff26 logo" width="160" />
+
 # ⚽ Kickoff26
 
 Your daily companion for the 2026 World Cup — today's matches, group
