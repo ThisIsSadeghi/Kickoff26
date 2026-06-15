@@ -72,9 +72,11 @@ jobs:
       - name: Stage artifacts
         run: |
           mkdir -p dist
-          cp androidApp/build/outputs/bundle/release/*.aab dist/ 2>/dev/null || true
-          cp androidApp/build/outputs/apk/release/*.apk   dist/ 2>/dev/null || true
-          cd dist && sha256sum * > SHA256SUMS.txt
+          cp androidApp/build/outputs/bundle/release/*.aab dist/
+          cp androidApp/build/outputs/apk/release/*.apk   dist/
+          # Subshell so the cd doesn't leak into later commands.
+          ( cd dist && sha256sum ./*.aab ./*.apk > SHA256SUMS.txt )
+          echo "Staged:" && ls -la dist
           cat dist/SHA256SUMS.txt
 
       # SLSA build provenance: cryptographic proof these files were produced by
