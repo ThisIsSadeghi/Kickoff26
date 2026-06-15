@@ -56,6 +56,8 @@ android {
     }
 }
 
+base.archivesName.set("KickOff26-V${libs.versions.android.versionName.get()}")
+
 dependencies {
     implementation(project(":composeApp"))
     implementation(libs.activityCompose)

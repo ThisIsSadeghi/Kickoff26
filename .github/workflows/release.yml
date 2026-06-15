@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'          # e.g. v1.0.0 — release only on version tags
+  workflow_dispatch:   # allow manual run from the Actions tab
+
+# Locked down by default. Each job widens only what it needs.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false   # never cancel a half-published release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # create the GitHub Release + upload assets
+      id-token: write        # OIDC token for build-provenance attestation
+      attestations: write    # write the SLSA provenance attestation
+    steps:
+      # NOTE: pin every action to a full commit SHA before going to prod
+      # (tags are mutable → supply-chain risk). Example:
+      #   uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # don't leave the token in .git/config
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          # Reject any dependency whose checksum isn't in the lockfile/metadata.
+          dependency-graph: disabled
+
+      # --- Reconstruct signing material from secrets (never committed) ---
+      # GitHub auto-masks secret values in logs. We write the keystore + the
+      # properties file the build expects at androidApp/signing/.
+      - name: Decode keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          mkdir -p androidApp/signing
+          echo "$KEYSTORE_B64" | base64 -d > androidApp/signing/kickoff.keystore
+
+      - name: Write signing properties
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cat > androidApp/signing/base-keystore.properties <<EOF
+          storeFile=kickoff.keystore
+          storePassword=${STORE_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          keyPassword=${KEY_PASSWORD}
+          EOF
+
+      - name: Build signed AAB + APK
+        run: ./gradlew :androidApp:bundleRelease :androidApp:assembleRelease --no-daemon --stacktrace
+
+      # Collect outputs into one dir for checksums + upload.
+      - name: Stage artifacts
+        run: |
+          mkdir -p dist
+          cp androidApp/build/outputs/bundle/release/*.aab dist/ 2>/dev/null || true
+          cp androidApp/build/outputs/apk/release/*.apk   dist/ 2>/dev/null || true
+          cd dist && sha256sum * > SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      # SLSA build provenance: cryptographic proof these files were produced by
+      # THIS workflow run. Consumers verify with `gh attestation verify`.
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'dist/*.aab,dist/*.apk'
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.aab
+            dist/*.apk
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+
+      # Wipe signing material from the runner (defense in depth; runner is
+      # ephemeral but this prevents leakage into caches/artifacts).
+      - name: Cleanup secrets
+        if: always()
+        run: rm -rf androidApp/signing

@@ -54,7 +54,7 @@ kotlin {
     }
 }
 
-base.archivesName.set("Kickoff26-${libs.versions.android.versionName.get()}")
+base.archivesName.set("KickOff26-V${libs.versions.android.versionName.get()}")
 
 buildkonfig {
     packageName = "thisissadeghi.kickoff"
