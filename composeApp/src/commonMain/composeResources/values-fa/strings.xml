@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_today">امروز</string>
+    <string name="tab_matches">بازی‌ها</string>
+    <string name="tab_groups">گروه‌ها</string>
+    <string name="tab_teams">تیم‌ها</string>
+</resources>

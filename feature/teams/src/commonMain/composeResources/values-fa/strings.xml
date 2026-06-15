@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="teams_title">کیکاف۲۶</string>
+    <string name="cd_favorites_filter">فیلتر مورد علاقه</string>
+    <string name="cd_favorite_star">مورد علاقه</string>
+    <string name="filter_all">همه</string>
+    <string name="group_section_template">گروه %1$s</string>
+    <string name="empty_teams_title">هنوز تیم مورد علاقه‌ای نیست</string>
+    <string name="empty_teams_subtitle">برای افزودن تیم به مورد علاقه‌ها، ستاره را لمس کنید</string>
+    <string name="error_title">مشکلی رخ داده است</string>
+    <string name="error_message">نتوانستیم تیم‌ها را بارگذاری کنیم. لطفاً دوباره امتحان کنید.</string>
+</resources>

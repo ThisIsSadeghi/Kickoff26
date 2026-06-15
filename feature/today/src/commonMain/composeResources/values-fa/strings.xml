@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_app_name">کیکاف ۲۶</string>
+    <string name="cd_settings">تنظیمات</string>
+    <string name="today_matches_title">بازی‌های امروز</string>
+    <string name="today_view_all_label">مشاهده همه</string>
+    <string name="today_live_label">زنده</string>
+    <string name="today_group_label_template">گروه %1$s</string>
+    <string name="cd_location">مکان</string>
+    <string name="today_stadium_template">%1$s، %2$s</string>
+    <string name="today_following_title">دنبال‌کنی</string>
+    <string name="today_following_empty">برای دنبال‌کردن تیم‌ها، آن‌ها را ستاره کنید</string>
+    <string name="today_following_subtitle_template">مقابل %1$s · %2$s</string>
+    <string name="today_upcoming_title">قریب‌الوقوع</string>
+    <string name="today_tomorrow_label">فردا</string>
+    <string name="today_vs_label">در مقابل</string>
+    <string name="today_explore_title">کاوش</string>
+    <string name="today_quicklink_matches">بازی‌ها</string>
+    <string name="today_quicklink_groups">گروه‌ها</string>
+    <string name="today_quicklink_teams">تیم‌ها</string>
+    <string name="today_quicklink_bracket">جدول</string>
+    <string name="today_error_title">بارگذاری ناموفق</string>
+    <string name="today_error_message">نتوانستیم بازی‌های امروز را بارگذاری کنیم.</string>
+</resources>

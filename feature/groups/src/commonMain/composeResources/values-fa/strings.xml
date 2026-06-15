@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="groups_title">گروه‌ها</string>
+    <string name="group_tab_template">گروه %1$s</string>
+    <string name="standings_header_template">جدول رده‌بندی: گروه %1$s</string>
+    <string name="standings_col_rank">#</string>
+    <string name="standings_col_team">تیم</string>
+    <string name="standings_col_mp">بازی</string>
+    <string name="standings_col_w">برد</string>
+    <string name="standings_col_d">تساوی</string>
+    <string name="standings_col_l">باخت</string>
+    <string name="standings_col_gf">گل زده</string>
+    <string name="standings_col_ga">گل خورده</string>
+    <string name="standings_col_gd">تفاضل گل</string>
+    <string name="standings_col_pts">امتیاز</string>
+    <string name="fixtures_header">بازی‌های گروهی</string>
+    <string name="live_minute_template">زنده %1$s\'</string>
+    <string name="ft_label">پایان</string>
+    <string name="error_title">نتوانستیم گروه‌ها را بارگذاری کنیم</string>
+    <string name="error_message">اتصال خود را بررسی کنید و دوباره امتحان کنید</string>
+</resources>

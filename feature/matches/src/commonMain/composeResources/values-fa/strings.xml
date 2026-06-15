@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="matches_title">بازی‌ها</string>
+    <string name="segment_group_stage">مرحله گروهی</string>
+    <string name="segment_knockout">حذفی</string>
+    <string name="matchday_template">روز بازی %1$d</string>
+    <string name="group_badge_template">گروه %1$s</string>
+    <string name="live_label">زنده</string>
+    <string name="ft_label">پایان</string>
+    <string name="vs_label">در مقابل</string>
+    <string name="cd_location">مکان</string>
+    <string name="stadium_template">%1$s، %2$s</string>
+    <string name="knockout_round_of_32">دور ۳۲ تیمی</string>
+    <string name="knockout_round_of_16">دور ۱۶ تیمی</string>
+    <string name="knockout_quarter_finals">چهارم نهایی</string>
+    <string name="knockout_semi_finals">نیمه نهایی</string>
+    <string name="knockout_final">فینال</string>
+    <string name="knockout_tbd">تعیین نشده</string>
+    <string name="knockout_locked_label">بعد از مرحله\nگروهی تعیین می‌شود</string>
+    <string name="cd_trophy">جام</string>
+    <string name="empty_title">هیچ بازی‌ای یافت نشد</string>
+    <string name="empty_subtitle">یک روز بازی یا گروه متفاوت امتحان کنید</string>
+    <string name="error_title">نتوانستیم بازی‌ها را بارگذاری کنیم</string>
+    <string name="error_message">اتصال خود را بررسی کنید و دوباره امتحان کنید</string>
+</resources>

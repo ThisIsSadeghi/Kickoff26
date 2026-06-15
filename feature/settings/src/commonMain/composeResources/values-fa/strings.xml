@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">تنظیمات</string>
+    <string name="cd_back">بازگشت</string>
+    <string name="section_language">زبان</string>
+    <string name="section_theme">تم</string>
+    <string name="section_time_zone">منطقه زمانی</string>
+    <string name="section_about">درباره</string>
+    <string name="language_english">انگلیسی</string>
+    <string name="language_persian">فارسی</string>
+    <string name="theme_system">سیستمی</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="time_zone_title">منطقه زمانی</string>
+    <string name="time_zone_helper">تاریخ و ساعت بازی‌ها را تحت تاثیر قرار می‌دهد</string>
+    <string name="time_zone_picker_title">منطقه زمانی را انتخاب کنید</string>
+    <string name="about_app_name">کیکاف ۲۶</string>
+    <string name="about_subtitle">جام جهانی ۲۰۲۶</string>
+    <string name="about_version_label">نسخه</string>
+    <string name="about_description">کیکاف۲۶ یک برنامه همراه جام جهانی ۲۰۲۶ برای Android و iOS است که توسط ThisIsSadeghi ایجاد و نگهداری می‌شود.</string>
+    <string name="about_github_label">مشاهده در GitHub</string>
+    <string name="about_kmpilot_label">قدرت‌گرفته از KMPilot</string>
+    <string name="cd_open_link">باز کردن پیوند</string>
+    <string name="error_title">نتوانستیم تنظیمات را بارگذاری کنیم</string>
+    <string name="error_message">اتصال خود را بررسی کنید و دوباره امتحان کنید</string>
+</resources>
