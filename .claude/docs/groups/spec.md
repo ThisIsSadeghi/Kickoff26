@@ -3,10 +3,10 @@
 ## Metadata
 | Field | Value |
 |-------|-------|
-| Version | 1.0.0 |
+| Version | 1.1.2 |
 | Status | Active |
 | Created | 2026-06-14 |
-| Updated | 2026-06-14 |
+| Updated | 2026-06-15 |
 
 ## Purpose
 "Groups" is the World Cup group-stage standings + fixtures tab. The user picks a group (A-H) via a horizontal pill row; the screen shows that group's 4-team standings table (P/W/D/L/GF/GA/GD/Pts) plus a list of that group's fixtures (LIVE first, then FINISHED, then UPCOMING). It is the 3rd of the app's 4 bottom-nav tabs (`today`, `matches` done; `groups` next, `teams` last), sourced from the same `worldcup26.ir` API as `matches`/`today`.
@@ -19,7 +19,7 @@
 ## Non-Goals
 - Knockout stage, matchday filters - out of scope (that's `matches`).
 - Match-detail screen - `FixtureCard`'s `onFixtureClick` is wired as a callback per Rule 10; integration wires it to a no-op `{}` for now (no `matchdetail`/`groupdetail` feature exists yet - same precedent as `matches`' `onMatchClick = {}`).
-- Search (top-bar search icon is decorative chrome only, per blueprint - no search screen/logic).
+- Search - top-bar search icon removed (was decorative chrome only, no search screen/logic ever existed).
 - Stadium info in fixture cards (standings-only flag images; fixtures show team codes as text).
 
 ## Background & Rationale
@@ -42,8 +42,15 @@ Stitch design approved 2026-06-14 (`.claude/docs/groups/designs/groups_blueprint
 | Standings scope | Computed only from games with `finished == "TRUE"` in the selected group | Include in-progress LIVE scores | Matches conventional "MP" semantics (a live match isn't yet a completed result) |
 | Standings tiebreak | Points desc -> Goal Difference desc -> Goals For desc -> team code asc | Head-to-head | API has no head-to-head endpoint; GD/GF tiebreak matches sample data ordering (BRA GD+1 ranks above CRO GD 0 at equal points) |
 | Fixtures ordering | Status priority LIVE -> FINISHED -> UPCOMING; FINISHED sorted by date desc (most recent first), UPCOMING sorted by date asc (soonest first) | Pure chronological | Matches blueprint's "newest/live first" sample ordering (CRO 1-1 GHA LIVE, then MEX 2-1 BRA FT, then MEX vs GHA upcoming) |
-| `liveMinuteLabel` | Always `null` (LIVE status derived from `time_elapsed == "playing"`, API provides no minute) | Parse a minute from API | Same precedent as `matches`/`today` - `liveMinuteLabel = null` always in the real-data path |
+| `liveMinuteLabel` | Always `null` (LIVE status derived from `time_elapsed == "live"`, API provides no minute) | Parse a minute from API | Same precedent as `matches`/`today` - `liveMinuteLabel = null` always in the real-data path |
 | `onFixtureClick` target | No-op `{}` at integration time (hardwired inside `GroupsScreen`) | Wire to a stub `matchdetail` route | No `matchdetail` feature exists; same as `matches`' `onMatchClick = {}` |
+| Timezone-aware fixture dates & sort order | `GroupsRepositoryImpl` injects `TimeZoneController` (`:core:common`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` (Washington, DC / `America/New_York`) is converted via `convertApiDateTime` to `timeZoneController.timeZone.value` before deriving `FixtureDto.dateLabel`/`kickoffTimeLabel` (UPCOMING) and the FINISHED-desc/UPCOMING-asc `fixtureDateSortKey` (epoch-seconds of the converted instant) | Sort/format directly from the raw DC time string without conversion | API returns times in Washington, DC (EDT/GMT-4); settings' time zone picker converts them to user's selected zone; using the shared `:core:common` helper keeps every displayed fixture date/time consistent across Matches/Today/Groups |
+
+## Last Updated
+- 2026-06-15 - Fix live-match detection & remove unused minute placeholder: change `timeElapsed` check from `"playing"` to `"live"` per actual API response format. Remove minute template from `live_minute_template` → `live_label` ("Live"). Update `LiveBadge` to not accept `minuteLabel` parameter. LIVE fixtures now display simple "Live" badge without minute since API provides no elapsed-minute data; status priority sort (LIVE -> FINISHED -> UPCOMING) works correctly.
+- 2026-06-15 - Add Persian (fa) locale support: create values-fa/strings.xml sibling with Persian translations for all 18 user-facing strings (groups_title, group_tab_template, …, error_message). Bilingual (English/Persian) i18n now complete.
+- 2026-06-15 - Correct API timezone source from `Asia/Tehran` to `America/New_York` (Washington, DC / EDT): API `local_date` values are in DC time, not Tehran. Updated `:core:common`'s `API_TIME_ZONE` constant and `convertApiDateTime` documentation; updated Design Decision to reflect the correct source timezone
+- 2026-06-15 - Fix JSON parse crash on `/get/games`: `GameItem.homeScore`/`awayScore` now default `""` so `coerceInputValues` handles JSON `null` on not-yet-played knockout games; remove top-bar search icon and per-status trailing fixture icons (chevron/calendar/stadium) - fixture row content now centered horizontally+vertically, `LiveBadge` overlay remains sole live indicator; `GroupsTopBar` (no border, icon+title row with `spacedBy(16.dp)`) is the baseline style for other features' top bars; make fixture dates/times and fixture sort order timezone-aware — `GroupsRepositoryImpl` now injects `TimeZoneController` and converts `local_date` (America/New_York) via `:core:common`'s `convertApiDateTime`/`toKickoffTimeLabel` to the user's selected time zone (Settings) before computing `dateLabel`/`kickoffTimeLabel`/`fixtureDateSortKey`
 
 ## Requirements
 
@@ -65,7 +72,7 @@ The system SHALL show a sortable 4-team standings table (P/W/D/L/GF/GA/GD/Pts) f
 The system SHALL show all of the selected group's fixtures, ordered LIVE -> FINISHED -> UPCOMING, each rendered per its status.
 
 #### Scenario: LIVE fixture
-- GIVEN the group has a LIVE game (`time_elapsed == "playing"`)
+- GIVEN the group has a LIVE game (`time_elapsed == "live"`)
 - WHEN the screen renders fixtures
 - THEN `LiveBadge` MUST be shown, pulsing (respecting reduced-motion), with border `primary @ 20%`
 
@@ -99,6 +106,15 @@ The system SHALL wire `GroupsRoute` as the 3rd bottom-nav tab (`TopLevelDestinat
 - GIVEN the app is running with the bottom nav visible
 - WHEN the user taps the "Groups" tab
 - THEN `GroupsScreen` (Group A standings + fixtures) MUST be displayed
+
+### Requirement: Timezone-aware fixture times
+The system SHALL display fixture dates/times (`FixtureDto.dateLabel`, `kickoffTimeLabel`) and order fixtures, in the user's selected time zone (Settings → Time Zone), converting from the API's `Asia/Tehran`-based `local_date`.
+
+#### Scenario: Fixture dates, times, and ordering follow the selected time zone
+- GIVEN the user has selected a time zone other than Asia/Tehran in Settings
+- WHEN `GroupsRepositoryImpl.getGroups(selectedGroup)` builds `GroupsDto`
+- THEN every UPCOMING `FixtureDto.dateLabel`/`kickoffTimeLabel` MUST reflect the converted `LocalDateTime` in the selected zone
+- AND `fixtureDateSortKey` MUST be computed from the converted instant's epoch seconds, so FINISHED-desc/UPCOMING-asc ordering reflects the selected zone
 
 ## Architecture
 
@@ -153,11 +169,13 @@ worldcup26.ir → GroupsRemoteDataSource → GroupsRepository → GroupsViewMode
 ```
 `GroupsRepositoryImpl` caches raw `games`/`teams` after the first success; every `getGroups(selectedGroup)` call recomputes `GroupsDto` (groups list, standings, fixtures) from the cache - no UI mapping in the data layer (Rule 11), and no re-fetch on group switch.
 
+`GroupsRepositoryImpl` also injects `TimeZoneController` (`:core:common`, Koin-auto-resolved) and reads `timeZoneController.timeZone.value` on every `getGroups(...)` call; `local_date` (`Asia/Tehran`) is converted to that zone via `convertApiDateTime`, and `LocalDateTime.toKickoffTimeLabel()`/date formatters derive `FixtureDto.dateLabel`/`kickoffTimeLabel`, while `fixtureDateSortKey` uses the converted instant's epoch seconds — so a Settings time-zone change is reflected on the next `getGroups(...)` call without restart.
+
 ### Key Classes
 | Class | Purpose | Location |
 |-------|---------|----------|
 | GroupsRemoteDataSource / Impl | 2 `ApiClient.get(...)` calls (`/get/games`, `/get/teams`), envelope unwrap | data/datasource/ |
-| GroupsRepository / Impl | Caching, group-list derivation, standings computation (finished games only, tiebreak Pts->GD->GF->code), fixtures ordering + date/time label formatting | data/repository/ |
+| GroupsRepository / Impl | Caching, group-list derivation, standings computation (finished games only, tiebreak Pts->GD->GF->code), timezone-aware fixtures ordering + date/time label formatting (via injected `TimeZoneController` + `:core:common`'s `convertApiDateTime`/`toKickoffTimeLabel`) | data/repository/ |
 | GroupsViewModel | `loadGroups`/`retry`/`onGroupSelected` | presentation/ |
 | GroupsScreen / GroupsScreenRoot | UI composition - `XScreen` with `topBar = GroupsTopBar`, routes `UiState` to `AppLoadingState`/`AppErrorState`/`GroupsContent` | presentation/ui/ |
 
@@ -169,8 +187,8 @@ data class GameItem(
     val id: String,
     @SerialName("home_team_id") val homeTeamId: String,
     @SerialName("away_team_id") val awayTeamId: String,
-    @SerialName("home_score") val homeScore: String,
-    @SerialName("away_score") val awayScore: String,
+    @SerialName("home_score") val homeScore: String = "",
+    @SerialName("away_score") val awayScore: String = "",
     val group: String,
     val matchday: String,
     val type: String,
@@ -224,6 +242,8 @@ data class FixtureDto(
 )
 ```
 
+`FixtureDto.dateLabel`/`kickoffTimeLabel` (UPCOMING) and fixture ordering (`fixtureDateSortKey`) are computed in the user's selected time zone (see Design Decisions → "Timezone-aware fixture dates & sort order").
+
 ## Repository Contract
 ```kotlin
 interface GroupsRepository {
@@ -241,6 +261,8 @@ val groupsModule: Module =
         viewModelOf(::GroupsViewModel)
     }
 ```
+
+`GroupsRepositoryImpl`'s second constructor parameter, `TimeZoneController`, is a `:core:common` singleton — Koin resolves it automatically; no module change needed (same pattern as `FavoriteTeamsRepository`).
 
 ## Integration Points
 
@@ -283,8 +305,8 @@ data class GroupsUiModel(
 | `GroupTabRow` / `GroupTabChip` | Horizontal A-H pill row, sticky header |
 | `StandingsTable` / `StandingsHeaderCell` / `StandingsRow` / `StandingsStatCell` | 4-team standings table; rank-1/2 highlighted (top-2 advance visual); GD cell colored `error` when negative |
 | `FixturesSectionHeader` | "Group fixtures" section header |
-| `FixtureCard` / `FixtureTeamCode` / `FixtureCenter` / `ScorePill` / `KickoffPill` / `FixtureTrailingIcon` / `ScoreDigit` | Per-fixture row; LIVE/FINISHED/UPCOMING rendering, winner's score tinted `primary` |
+| `FixtureCard` / `FixtureTeamCode` / `FixtureCenter` / `ScorePill` / `KickoffPill` / `ScoreDigit` | Per-fixture row, content centered horizontally+vertically; LIVE/FINISHED/UPCOMING rendering, winner's score tinted `primary`. Trailing status icon removed - `LiveBadge` overlay remains sole live indicator |
 | `LiveBadge` | Pulsing LIVE indicator (reduced-motion aware) |
 
 ## Strings
-21 keys in `feature/groups/src/commonMain/composeResources/values/strings.xml`: `groups_title`, `cd_search`, `group_tab_template`, `standings_header_template`, `standings_col_*` (rank/team/mp/w/d/l/gf/ga/gd/pts), `fixtures_header`, `live_minute_template`, `ft_label`, `cd_stadium`, `cd_view_fixture`, `error_title`, `error_message`.
+18 keys in `feature/groups/src/commonMain/composeResources/values/strings.xml`: `groups_title`, `group_tab_template`, `standings_header_template`, `standings_col_*` (rank/team/mp/w/d/l/gf/ga/gd/pts), `fixtures_header`, `live_minute_template`, `ft_label`, `error_title`, `error_message`.

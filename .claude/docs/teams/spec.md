@@ -3,10 +3,10 @@
 ## Metadata
 | Field | Value |
 |-------|-------|
-| Version | 1.0.1 |
+| Version | 1.0.4 |
 | Status | Active |
 | Created | 2026-06-14 |
-| Updated | 2026-06-14 |
+| Updated | 2026-06-15 |
 
 ## Purpose
 Teams is the 4th top-level (bottom-bar) screen. It lists every World Cup 2026 team grouped by group letter (A–L), each with flag, name, code, and a favorite toggle. Users can filter the list by group via a horizontal chip row and switch to a favorites-only view via the top-bar star toggle. Favorite state is shared with the `today` feature's "Following" section through the common `FavoriteTeamsRepository`.
@@ -19,7 +19,6 @@ Teams is the 4th top-level (bottom-bar) screen. It lists every World Cup 2026 te
 
 ## Non-Goals
 - No team detail screen (tapping a card does nothing beyond the favorite star — out of scope).
-- No search functionality beyond the top-bar search icon placeholder (`onSearchClick` callback wired but no search screen/behavior — matches `matches` precedent for unimplemented top-bar actions).
 - No new favorites storage — reuses existing `core/common` `FavoriteTeamsRepository` singleton (already backs `today`'s "Following" section).
 
 ## Background & Rationale
@@ -44,6 +43,8 @@ The design pipeline (`/ui-designer`) already produced an approved blueprint for 
 | Bottom-nav tab | Rebind existing `TopLevelDestination.TEAMS` placeholder to the new `TeamsRoute`; swap chrome icon `groups`↔`groups_fill` on selection | Add a brand-new tab slot | The TEAMS tab + `XNavigationBar` entry already existed as app-shell chrome (Case B) — only the route + active icon needed fixing |
 
 ## Last Updated
+- 2026-06-15 - Add Persian (fa) locale support: create values-fa/strings.xml sibling with Persian translations for all 9 user-facing strings (teams_title, cd_favorites_filter, …, error_message). Bilingual (English/Persian) i18n now complete.
+- 2026-06-15 - Fix JSON parse crash on `/get/games`: `GameItem.homeScore`/`awayScore` now default `""`; align TeamsTopBar to groups baseline (no border, spacing 16.dp, Bold title), remove search icon
 - 2026-06-14 - Generated from completed implementation (Group 3: Integration)
 - 2026-06-14 - Fixed `TeamCard` badge/star corner positioning: moved the 16dp content padding from the outer Box to the inner Column (flag+text), so the group-letter badge (top-left) and favorite star (top-right) sit at the card's 8dp corner inset matching Stitch `top-2 left-2`/`top-2 right-2`, instead of a 24dp inset that put them fully on top of the flag image.
 
@@ -169,8 +170,8 @@ data class GameItem(
     val id: String,
     @SerialName("home_team_id") val homeTeamId: String,
     @SerialName("away_team_id") val awayTeamId: String,
-    @SerialName("home_score") val homeScore: String,
-    @SerialName("away_score") val awayScore: String,
+    @SerialName("home_score") val homeScore: String = "",
+    @SerialName("away_score") val awayScore: String = "",
     val group: String,
     val matchday: String,
     val type: String,
