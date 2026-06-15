@@ -10,7 +10,7 @@ import kickoff26.feature.settings.generated.resources.error_title
 import org.jetbrains.compose.resources.stringResource
 import thisissadeghi.kickoff.common.ErrorModel
 import thisissadeghi.kickoff.common.UiState
-import thisissadeghi.kickoff.common.theme.AppThemeMode
+import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
 import thisissadeghi.kickoff.designsystem.XScreen
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.designsystem.app.AppErrorState

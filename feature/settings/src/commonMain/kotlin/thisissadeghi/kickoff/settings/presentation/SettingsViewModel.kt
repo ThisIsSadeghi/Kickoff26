@@ -10,8 +10,8 @@ import kotlinx.datetime.TimeZone
 import thisissadeghi.kickoff.common.Either
 import thisissadeghi.kickoff.common.UiState
 import thisissadeghi.kickoff.common.setState
-import thisissadeghi.kickoff.common.theme.AppThemeMode
-import thisissadeghi.kickoff.common.timezone.toDisplayLabel
+import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
+import thisissadeghi.kickoff.data.timezone.toDisplayLabel
 import thisissadeghi.kickoff.settings.data.model.AppLanguage
 import thisissadeghi.kickoff.settings.data.repository.SettingsRepository
 

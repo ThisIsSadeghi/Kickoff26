@@ -1,6 +1,6 @@
 package thisissadeghi.kickoff.settings.data.model
 
-import thisissadeghi.kickoff.common.theme.AppThemeMode
+import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
 
 /**
  * The two languages the Settings screen lets the user pick between.

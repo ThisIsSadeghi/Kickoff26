@@ -1,7 +1,7 @@
 package thisissadeghi.kickoff.matches.presentation.ui
 
 import androidx.compose.runtime.Composable
-import thisissadeghi.kickoff.common.locale.LocalAppLocale
+import thisissadeghi.kickoff.designsystem.locale.LocalAppLocale
 import thisissadeghi.kickoff.matches.data.model.TeamDto
 
 @Composable

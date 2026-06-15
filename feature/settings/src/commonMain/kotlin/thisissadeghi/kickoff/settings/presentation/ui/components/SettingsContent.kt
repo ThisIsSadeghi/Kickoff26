@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import thisissadeghi.kickoff.common.theme.AppThemeMode
+import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
 import thisissadeghi.kickoff.designsystem.XTheme
 import thisissadeghi.kickoff.settings.data.model.AppLanguage
 import thisissadeghi.kickoff.settings.data.model.SettingsDto

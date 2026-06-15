@@ -5,7 +5,7 @@ import kickoff26.feature.teams.generated.resources.error_message
 import kotlinx.collections.immutable.toImmutableList
 import thisissadeghi.kickoff.common.Either
 import thisissadeghi.kickoff.common.ErrorModel
-import thisissadeghi.kickoff.common.favorites.FavoriteTeamsRepository
+import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepository
 import thisissadeghi.kickoff.teams.data.datasource.TeamsRemoteDataSource
 import thisissadeghi.kickoff.teams.data.model.GameItem
 import thisissadeghi.kickoff.teams.data.model.TeamDto

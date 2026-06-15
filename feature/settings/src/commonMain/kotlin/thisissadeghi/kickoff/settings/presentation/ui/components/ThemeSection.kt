@@ -22,7 +22,7 @@ import kickoff26.feature.settings.generated.resources.theme_dark
 import kickoff26.feature.settings.generated.resources.theme_light
 import kickoff26.feature.settings.generated.resources.theme_system
 import org.jetbrains.compose.resources.stringResource
-import thisissadeghi.kickoff.common.theme.AppThemeMode
+import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
 import thisissadeghi.kickoff.designsystem.XSelectionButton
 import thisissadeghi.kickoff.designsystem.XText
 import thisissadeghi.kickoff.designsystem.XTheme

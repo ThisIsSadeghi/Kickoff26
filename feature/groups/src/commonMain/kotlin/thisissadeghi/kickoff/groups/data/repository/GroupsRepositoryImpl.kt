@@ -6,9 +6,9 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import thisissadeghi.kickoff.common.Either
-import thisissadeghi.kickoff.common.timezone.TimeZoneController
-import thisissadeghi.kickoff.common.timezone.convertApiDateTime
-import thisissadeghi.kickoff.common.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.timezone.convertApiDateTime
+import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
 import thisissadeghi.kickoff.groups.data.datasource.GroupsRemoteDataSource
 import thisissadeghi.kickoff.groups.data.model.FixtureDto
 import thisissadeghi.kickoff.groups.data.model.FixtureStatus
@@ -36,7 +36,7 @@ private val MONTH_NAMES =
 
 class GroupsRepositoryImpl(
     private val remoteDataSource: GroupsRemoteDataSource,
-    private val timeZoneController: TimeZoneController,
+    private val timeZoneRepository: TimeZoneRepository,
 ) : GroupsRepository {
     private var cachedGames: List<GameItem>? = null
     private var cachedTeams: List<TeamItem>? = null
@@ -75,7 +75,7 @@ class GroupsRepositoryImpl(
 
         val selectedGroupGames = groupStageGames.filter { it.group == selectedGroup }
 
-        val timeZone = timeZoneController.timeZone.value
+        val timeZone = timeZoneRepository.timeZone.value
 
         val standings = buildStandings(selectedGroupGames, teamsById)
         val fixtures = buildFixtures(selectedGroupGames, teamsById, timeZone)

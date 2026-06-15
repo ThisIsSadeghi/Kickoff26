@@ -7,10 +7,10 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
 import kotlinx.datetime.todayIn
 import thisissadeghi.kickoff.common.Either
-import thisissadeghi.kickoff.common.favorites.FavoriteTeamsRepository
-import thisissadeghi.kickoff.common.timezone.TimeZoneController
-import thisissadeghi.kickoff.common.timezone.convertApiDateTime
-import thisissadeghi.kickoff.common.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepository
+import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.timezone.convertApiDateTime
+import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
 import thisissadeghi.kickoff.today.data.datasource.TodayRemoteDataSource
 import thisissadeghi.kickoff.today.data.model.FollowingTeamDto
 import thisissadeghi.kickoff.today.data.model.GameItem
@@ -26,7 +26,7 @@ private val MONTH_NAMES =
 class TodayRepositoryImpl(
     private val dataSource: TodayRemoteDataSource,
     private val favoriteTeamsRepository: FavoriteTeamsRepository,
-    private val timeZoneController: TimeZoneController,
+    private val timeZoneRepository: TimeZoneRepository,
 ) : TodayRepository {
     override suspend fun getToday(): Either<TodayDto> {
         val teamsResult = dataSource.getTeams()
@@ -43,7 +43,7 @@ class TodayRepositoryImpl(
         if (gamesResult is Either.Failure) return Either.Failure(gamesResult.error)
         val games = (gamesResult as Either.Success).data
 
-        val timeZone = timeZoneController.timeZone.value
+        val timeZone = timeZoneRepository.timeZone.value
         val dateTimeByGameId = games.associate { it.id to convertApiDateTime(it.localDate, timeZone) }
 
         val referenceDate = resolveReferenceDate(games, dateTimeByGameId, timeZone)

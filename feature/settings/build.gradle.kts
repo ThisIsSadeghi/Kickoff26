@@ -41,6 +41,7 @@ kotlin {
 
             implementation(project(":core:designsystem"))
             implementation(project(":core:common"))
+            implementation(project(":core:data"))
         }
         androidMain.dependencies {
             implementation(libs.koin.android)

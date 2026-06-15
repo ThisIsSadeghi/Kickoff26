@@ -11,9 +11,9 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.getString
 import thisissadeghi.kickoff.common.Either
-import thisissadeghi.kickoff.common.timezone.TimeZoneController
-import thisissadeghi.kickoff.common.timezone.convertApiDateTime
-import thisissadeghi.kickoff.common.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.timezone.convertApiDateTime
+import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
 import thisissadeghi.kickoff.matches.data.datasource.MatchesRemoteDataSource
 import thisissadeghi.kickoff.matches.data.model.GameItem
 import thisissadeghi.kickoff.matches.data.model.KnockoutFinalDto
@@ -51,7 +51,7 @@ private val KNOCKOUT_ROUND_TYPES = listOf("r32", "r16", "qf", "sf")
 
 class MatchesRepositoryImpl(
     private val remoteDataSource: MatchesRemoteDataSource,
-    private val timeZoneController: TimeZoneController,
+    private val timeZoneRepository: TimeZoneRepository,
 ) : MatchesRepository {
     private var cachedGames: List<GameItem>? = null
     private var cachedTeams: List<TeamItem>? = null
@@ -95,7 +95,7 @@ class MatchesRepositoryImpl(
 
         val groupGames = games.filter { it.type == "group" }
 
-        val timeZone = timeZoneController.timeZone.value
+        val timeZone = timeZoneRepository.timeZone.value
 
         val matchdays =
             groupGames
