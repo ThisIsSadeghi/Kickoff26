@@ -11,6 +11,7 @@ import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepository
 import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
 import thisissadeghi.kickoff.data.timezone.convertApiDateTime
 import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.timezone.venueTimeZone
 import thisissadeghi.kickoff.today.data.datasource.TodayRemoteDataSource
 import thisissadeghi.kickoff.today.data.model.FollowingTeamDto
 import thisissadeghi.kickoff.today.data.model.GameItem
@@ -44,7 +45,7 @@ class TodayRepositoryImpl(
         val games = (gamesResult as Either.Success).data
 
         val timeZone = timeZoneRepository.timeZone.value
-        val dateTimeByGameId = games.associate { it.id to convertApiDateTime(it.localDate, timeZone) }
+        val dateTimeByGameId = games.associate { it.id to convertApiDateTime(it.localDate, venueTimeZone(it.stadiumId), timeZone) }
 
         val referenceDate = resolveReferenceDate(games, dateTimeByGameId, timeZone)
         val sortedGames = games.sortedBy { dateTimeByGameId.getValue(it.id) }

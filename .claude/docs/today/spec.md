@@ -3,10 +3,10 @@
 ## Metadata
 | Field | Value |
 |-------|-------|
-| Version | 1.3.2 |
+| Version | 1.3.3 |
 | Status | Active |
 | Created | 2026-06-11 |
-| Updated | 2026-06-15 |
+| Updated | 2026-06-16 |
 
 ## Purpose
 "Today" is the primary (start) tab of Kickoff26, replacing "Home". It surfaces the World Cup 2026 matches happening **today**, the teams the user is implicitly following (those playing today), a short list of upcoming fixtures, and quick-links to other sections of the app. It is built design-aware from the approved Stitch blueprint `.claude/docs/today/designs/today_blueprint.md`.
@@ -41,7 +41,7 @@ The WC2026 tournament has started (current date 2026-06-11, which is also the fi
 | Decision | Choice | Alternatives | Rationale |
 |----------|--------|--------------|-----------|
 | "Today" reference date | Computed via `resolveReferenceDate()`: the earliest fixture date ≥ `Clock.System.todayIn(timeZoneController.timeZone.value)` (fixture dates are the converted, user-timezone `LocalDate`s), falling back to the tournament's last fixture date once that clock passes every fixture | Hardcoded constant `"06/11/2026"`; `TimeZone.currentSystemDefault()` (device default, original 1.2.0 scope) | The hardcoded matchday-1 constant froze "Today's Matches"/"Upcoming"/date-labels on the first day forever. Anchoring to the user's *selected* time zone (Settings), not the device's, keeps "today" consistent with every displayed kickoff time — late-night kickoffs that shift across a day boundary after conversion are bucketed correctly. |
-| Timezone-aware kickoff & date labels | `TodayRepositoryImpl` injects `TimeZoneController` (`:core:common`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` (Washington, DC / `America/New_York`) is converted via `convertApiDateTime` to `timeZoneController.timeZone.value`, then `LocalDateTime.toKickoffTimeLabel()` derives `MatchDto.kickoffTime` and the converted `.date` drives `matchDateLabel`/`nextMatchDateLabel` and the today/future partitioning | Format directly from the raw DC time string without conversion | API returns times in Washington, DC (EDT/GMT-4); settings' time zone picker converts them to user's selected zone and anchors the "today" boundary to the user's timezone |
+| Timezone-aware kickoff & date labels | `TodayRepositoryImpl` injects `TimeZoneRepository` (`:core:data`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` is the **venue local time** — each stadium has its own IANA timezone stored in `STADIUM_TIMEZONES` map in `core/data/.../timezone/MatchTime.kt`; `venueTimeZone(game.stadiumId)` supplies the source timezone to `convertApiDateTime(localDate, venueTimeZone, targetTimeZone)`, which converts to `timeZoneRepository.timeZone.value`; then `LocalDateTime.toKickoffTimeLabel()` derives `MatchDto.kickoffTime` and the converted `.date` drives `matchDateLabel`/`nextMatchDateLabel` and the today/future partitioning | Format directly from the raw string; treat all games as DC time | API `local_date` is venue local (e.g. LA games at PDT/UTC-7, NY games at EDT/UTC-4, Dallas at CDT/UTC-5, Mexico City at UTC-6) — a single fixed timezone caused a 3-hour error for western venues (18:00 LA showed as 01:30 Tehran instead of 04:30) |
 | "Following" teams | Derived: each FIFA code in `FavoriteTeamsRepository.favoriteTeamCodes` (new `:core:common` singleton, Koin `singleOf`), annotated with its next future fixture (`nextOpponentCode`, `nextMatchDateLabel`); empty when the user has no favorites | Derive from "teams playing today" (previous approach) | "Following" must reflect the user's chosen teams, not an incidental derivation from today's schedule. `FavoriteTeamsRepository` is the shared source of truth a future "Teams" tab will write to via `toggleFavorite()`; `today` only reads it (Rule: features never depend on other features, but may depend on `:core:common`). `today_following_empty` ("Star teams to follow them here") renders when `favoriteTeamCodes` is empty. |
 | Stadium data source | New `/get/stadiums` endpoint + `StadiumItem` model (`name_en`, `city_en` → `stadiumName`/`stadiumLocation`) | Hardcode/omit stadium row | `GameItem.stadium_id` is the only stadium link; `home` never needed stadium info so no existing model. `/get/stadiums` exists on `worldcup26.ir` (verified) and is required by the blueprint's `StadiumRow`. |
 | Bottom nav structure | Wire the full **4-tab** nav per blueprint: `Today` (route `TodayRoute`, `startDestination`, icon `calendar_today_fill`, label "Today") / `Matches` (icon `sports_score`, label "Matches") / `Groups` (icon `grid_view`, label "Groups") / `Teams` (icon `groups`, label "Teams"). `Groups`/`Teams` are placeholder destinations (route `TodayRoute`, no-op, same pattern `Matches`/`Profile` had pointing at `HomeRoute`); the existing `Profile` tab is dropped. | Keep existing 3-tab nav (Today/Matches/Profile), rename tab 1 only | Blueprint specifies a 4-tab Today/Matches/Groups/Teams nav with dedicated icons (`calendar_today_fill`/`sports_score`/`grid_view`/`groups`, all already downloaded as feature-domain icons in Task 11). User directed full adoption of the new nav structure rather than the minimal 3-tab rename. `Groups`/`Teams` features don't exist yet, so their tabs are placeholders pointing at `TodayRoute` until those features land. |
@@ -50,6 +50,7 @@ The WC2026 tournament has started (current date 2026-06-11, which is also the fi
 | Upcoming list size | Cap at the next 5 future fixtures (sorted by date) | Unbounded list | "Upcoming" is a short preview inside a daily-digest screen ("View All" is the no-op escape hatch to a future full list); 100+ rows in a `LazyColumn` `item {}` block (not its own `LazyColumn`) would be unreasonable. |
 
 ## Last Updated
+- 2026-06-16 - Fix venue timezone bug: API `local_date` is venue local time, not Washington DC time. Added `STADIUM_TIMEZONES` map + `venueTimeZone(stadiumId)` in `core/data/.../timezone/MatchTime.kt`; updated `convertApiDateTime` signature to accept an explicit `venueTimeZone` parameter; `TodayRepositoryImpl` now passes `venueTimeZone(game.stadiumId)` as the source timezone. Western US venues (LA/Seattle/Vancouver = PDT/UTC-7) were 3h off; fix confirmed Iran vs NZ: 18:00 PDT → 04:30 Tehran (was 01:30).
 - 2026-06-15 - Fix live-match detection & remove unused minute placeholder: change `timeElapsed` check from `"playing"` to `"live"` per actual API response format. Remove minute template from `today_live_template` → `today_live_label` ("LIVE"). Update `LiveBadge` to not accept `minuteLabel` parameter. Live matches now display simple "LIVE" badge without minute since API provides no elapsed-minute data.
 - 2026-06-15 - Add Persian (fa) locale support: create values-fa/strings.xml sibling with Persian translations for all 20 user-facing strings (today_app_name, cd_settings, today_matches_title, …, today_error_message). Bilingual (English/Persian) i18n now complete; runtime locale selection via Settings → Language drives Res string access.
 - 2026-06-15 - Correct API timezone source from `Asia/Tehran` to `America/New_York` (Washington, DC / EDT): API `local_date` values are in DC time, not Tehran. Updated `:core:common`'s `API_TIME_ZONE` constant and `convertApiDateTime` documentation; updated Design Decision, Requirement, and Architecture sections to reflect the correct source timezone
@@ -147,13 +148,13 @@ The system SHALL launch into the Today screen as the start destination, with a 4
 - THEN the build MUST succeed with no unresolved references to `home`/`Home*`/`outfit`
 
 ### Requirement: Timezone-aware match times
-The system SHALL display kickoff times and date labels (`matchDateLabel`, `nextMatchDateLabel`) in the user's selected time zone (Settings → Time Zone), and SHALL anchor the "today" reference date to that time zone, converting from the API's Washington, DC-based `local_date`.
+The system SHALL display kickoff times and date labels (`matchDateLabel`, `nextMatchDateLabel`) in the user's selected time zone (Settings → Time Zone), and SHALL anchor the "today" reference date to that time zone, converting from the API's venue-local `local_date` using each game's stadium timezone.
 
 #### Scenario: Kickoff times and the today boundary follow the selected time zone
-- GIVEN the user has selected a time zone other than America/New_York in Settings
+- GIVEN the user has selected a time zone in Settings
 - WHEN `TodayRepositoryImpl.getToday()` builds `TodayDto`
-- THEN every `MatchDto.kickoffTime`, `matchDateLabel`, and `FollowingTeamDto.nextMatchDateLabel` MUST reflect the converted `LocalDateTime`/`LocalDate` in the selected zone
-- AND `resolveReferenceDate()` MUST use `Clock.System.todayIn(timeZoneController.timeZone.value)`, so `TodayDto.matches`/`upcomingMatches` partitioning reflects the selected zone's "today"
+- THEN every `MatchDto.kickoffTime`, `matchDateLabel`, and `FollowingTeamDto.nextMatchDateLabel` MUST reflect the `LocalDateTime` converted from `venueTimeZone(game.stadiumId)` to the user's selected zone
+- AND `resolveReferenceDate()` MUST use `Clock.System.todayIn(timeZoneRepository.timeZone.value)`, so `TodayDto.matches`/`upcomingMatches` partitioning reflects the selected zone's "today"
 
 ## Architecture
 
@@ -199,7 +200,7 @@ feature/today/src/commonMain/kotlin/thisissadeghi/kickoff/today/
 ```
 (Repository fetches teams/stadiums/games, partitions into today's matches / following teams / upcoming matches, and returns `Either<TodayDto>` unchanged. ViewModel stores it in `UiState<TodayDto>` inside `TodayUiModel`. No mapping to a presentation-layer mirror type — Rule 11.)
 
-`TodayRepositoryImpl` also injects `TimeZoneController` (`:core:common`, Koin-auto-resolved) and reads `timeZoneController.timeZone.value` on every `getToday()` call; `local_date` (Washington, DC / `America/New_York`) is converted to that zone via `convertApiDateTime`, and `LocalDateTime.toKickoffTimeLabel()`/`.date` drive `kickoffTime`, `matchDateLabel`, `nextMatchDateLabel`, and the `resolveReferenceDate()` today/future boundary.
+`TodayRepositoryImpl` also injects `TimeZoneRepository` (`:core:data`, Koin-auto-resolved) and reads `timeZoneRepository.timeZone.value` on every `getToday()` call; `local_date` is **venue local time** — `venueTimeZone(game.stadiumId)` (from the `STADIUM_TIMEZONES` map in `core/data/.../timezone/MatchTime.kt`) is the source timezone passed to `convertApiDateTime(localDate, venueTimeZone, targetTimeZone)`, and `LocalDateTime.toKickoffTimeLabel()`/`.date` drive `kickoffTime`, `matchDateLabel`, `nextMatchDateLabel`, and the `resolveReferenceDate()` today/future boundary.
 
 ### Key Classes
 | Class | Purpose | Location |
@@ -207,9 +208,9 @@ feature/today/src/commonMain/kotlin/thisissadeghi/kickoff/today/
 | TodayRemoteDataSource | API operations interface (`getGames`/`getTeams`/`getStadiums`) | data/datasource/ |
 | TodayRemoteDataSourceImpl | Ktor `Resources`-based implementation | data/datasource/ |
 | TodayRepository | Data coordination interface (`getToday(): Either<TodayDto>`) | data/repository/ |
-| TodayRepositoryImpl | Fetches + partitions + maps games/teams/stadiums into `TodayDto`; derives `followingTeams` from `FavoriteTeamsRepository`; converts kickoff times/date labels and the "today" reference date to the user's selected zone via injected `TimeZoneController` + `:core:common`'s `convertApiDateTime`/`toKickoffTimeLabel` (Rule 11) | data/repository/ |
+| TodayRepositoryImpl | Fetches + partitions + maps games/teams/stadiums into `TodayDto`; derives `followingTeams` from `FavoriteTeamsRepository`; converts kickoff times/date labels and the "today" reference date to the user's selected zone via injected `TimeZoneRepository` + `venueTimeZone(stadiumId)`/`convertApiDateTime`/`toKickoffTimeLabel` from `:core:data` (Rule 11) | data/repository/ |
 | FavoriteTeamsRepository | Shared `:core:common` singleton holding `favoriteTeamCodes: StateFlow<Set<String>>` + `toggleFavorite()`; read-only here, written by a future "Teams" tab | `:core:common` favorites/ |
-| TimeZoneController | Shared `:core:common` singleton holding `timeZone: StateFlow<TimeZone>` (default `Asia/Tehran`) + `setTimeZone()`; read-only here, written by the Settings feature | `:core:common` timezone/ |
+| TimeZoneRepository | Shared `:core:data` singleton holding `timeZone: StateFlow<TimeZone>` (user's selected zone) + `setTimeZone()`; read-only here, written by the Settings feature | `:core:data` timezone/ |
 | TodayViewModel | Loads `getToday()` on init, exposes `retry()` | presentation/ |
 | TodayScreen / TodayScreenRoot | UI composition, routes `UiState`, `XScreen(topBar = TodayTopBar)`; threads `onMatchesClick`/`onGroupsClick`/`onTeamsClick`/`onSettingsClick` to `TodayContent`/`TodayTopBar` | presentation/TodayScreen.kt |
 
