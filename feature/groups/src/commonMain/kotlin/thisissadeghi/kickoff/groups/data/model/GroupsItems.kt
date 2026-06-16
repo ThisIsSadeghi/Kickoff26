@@ -16,6 +16,7 @@ data class GameItem(
     @SerialName("local_date") val localDate: String,
     @SerialName("time_elapsed") val timeElapsed: String,
     val finished: String,
+    @SerialName("stadium_id") val stadiumId: String,
 )
 
 @Serializable

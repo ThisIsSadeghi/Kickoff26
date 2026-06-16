@@ -3,10 +3,10 @@
 ## Metadata
 | Field | Value |
 |-------|-------|
-| Version | 1.1.2 |
+| Version | 1.1.3 |
 | Status | Active |
 | Created | 2026-06-14 |
-| Updated | 2026-06-15 |
+| Updated | 2026-06-16 |
 
 ## Purpose
 "Groups" is the World Cup group-stage standings + fixtures tab. The user picks a group (A-H) via a horizontal pill row; the screen shows that group's 4-team standings table (P/W/D/L/GF/GA/GD/Pts) plus a list of that group's fixtures (LIVE first, then FINISHED, then UPCOMING). It is the 3rd of the app's 4 bottom-nav tabs (`today`, `matches` done; `groups` next, `teams` last), sourced from the same `worldcup26.ir` API as `matches`/`today`.
@@ -44,9 +44,10 @@ Stitch design approved 2026-06-14 (`.claude/docs/groups/designs/groups_blueprint
 | Fixtures ordering | Status priority LIVE -> FINISHED -> UPCOMING; FINISHED sorted by date desc (most recent first), UPCOMING sorted by date asc (soonest first) | Pure chronological | Matches blueprint's "newest/live first" sample ordering (CRO 1-1 GHA LIVE, then MEX 2-1 BRA FT, then MEX vs GHA upcoming) |
 | `liveMinuteLabel` | Always `null` (LIVE status derived from `time_elapsed == "live"`, API provides no minute) | Parse a minute from API | Same precedent as `matches`/`today` - `liveMinuteLabel = null` always in the real-data path |
 | `onFixtureClick` target | No-op `{}` at integration time (hardwired inside `GroupsScreen`) | Wire to a stub `matchdetail` route | No `matchdetail` feature exists; same as `matches`' `onMatchClick = {}` |
-| Timezone-aware fixture dates & sort order | `GroupsRepositoryImpl` injects `TimeZoneController` (`:core:common`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` (Washington, DC / `America/New_York`) is converted via `convertApiDateTime` to `timeZoneController.timeZone.value` before deriving `FixtureDto.dateLabel`/`kickoffTimeLabel` (UPCOMING) and the FINISHED-desc/UPCOMING-asc `fixtureDateSortKey` (epoch-seconds of the converted instant) | Sort/format directly from the raw DC time string without conversion | API returns times in Washington, DC (EDT/GMT-4); settings' time zone picker converts them to user's selected zone; using the shared `:core:common` helper keeps every displayed fixture date/time consistent across Matches/Today/Groups |
+| Timezone-aware fixture dates & sort order | `GroupsRepositoryImpl` injects `TimeZoneRepository` (`:core:data`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` is the **venue local time** — `venueTimeZone(game.stadiumId)` (from `STADIUM_TIMEZONES` map in `core/data/.../timezone/MatchTime.kt`) is the source timezone, converted to `timeZoneRepository.timeZone.value` via `convertApiDateTime(localDate, venueTimeZone, targetTimeZone)` before deriving `FixtureDto.dateLabel`/`kickoffTimeLabel` (UPCOMING) and the FINISHED-desc/UPCOMING-asc `fixtureDateSortKey` (epoch-seconds of the converted instant) | Sort/format directly from the raw string; treat all games as DC time | API `local_date` is venue local (LA=PDT/UTC-7, NY=EDT/UTC-4, Dallas=CDT/UTC-5, Mexico City=UTC-6) — fixed timezone caused 3h errors for western venues; shared `:core:data` helper keeps every displayed fixture date/time consistent across Matches/Today/Groups |
 
 ## Last Updated
+- 2026-06-16 - Fix venue timezone bug: API `local_date` is venue local time, not Washington DC time. Added `@SerialName("stadium_id") val stadiumId: String` to `GroupsItems.GameItem` (was missing). `GroupsRepositoryImpl` now calls `convertApiDateTime(localDate, venueTimeZone(game.stadiumId), targetTimeZone)` — both `fixtureDateSortKey` and `toFixtureDto` call sites updated.
 - 2026-06-15 - Fix live-match detection & remove unused minute placeholder: change `timeElapsed` check from `"playing"` to `"live"` per actual API response format. Remove minute template from `live_minute_template` → `live_label` ("Live"). Update `LiveBadge` to not accept `minuteLabel` parameter. LIVE fixtures now display simple "Live" badge without minute since API provides no elapsed-minute data; status priority sort (LIVE -> FINISHED -> UPCOMING) works correctly.
 - 2026-06-15 - Add Persian (fa) locale support: create values-fa/strings.xml sibling with Persian translations for all 18 user-facing strings (groups_title, group_tab_template, …, error_message). Bilingual (English/Persian) i18n now complete.
 - 2026-06-15 - Correct API timezone source from `Asia/Tehran` to `America/New_York` (Washington, DC / EDT): API `local_date` values are in DC time, not Tehran. Updated `:core:common`'s `API_TIME_ZONE` constant and `convertApiDateTime` documentation; updated Design Decision to reflect the correct source timezone
@@ -108,12 +109,12 @@ The system SHALL wire `GroupsRoute` as the 3rd bottom-nav tab (`TopLevelDestinat
 - THEN `GroupsScreen` (Group A standings + fixtures) MUST be displayed
 
 ### Requirement: Timezone-aware fixture times
-The system SHALL display fixture dates/times (`FixtureDto.dateLabel`, `kickoffTimeLabel`) and order fixtures, in the user's selected time zone (Settings → Time Zone), converting from the API's `Asia/Tehran`-based `local_date`.
+The system SHALL display fixture dates/times (`FixtureDto.dateLabel`, `kickoffTimeLabel`) and order fixtures, in the user's selected time zone (Settings → Time Zone), converting from each venue's local time using `venueTimeZone(game.stadiumId)`.
 
 #### Scenario: Fixture dates, times, and ordering follow the selected time zone
-- GIVEN the user has selected a time zone other than Asia/Tehran in Settings
+- GIVEN the user has selected a time zone in Settings
 - WHEN `GroupsRepositoryImpl.getGroups(selectedGroup)` builds `GroupsDto`
-- THEN every UPCOMING `FixtureDto.dateLabel`/`kickoffTimeLabel` MUST reflect the converted `LocalDateTime` in the selected zone
+- THEN every UPCOMING `FixtureDto.dateLabel`/`kickoffTimeLabel` MUST reflect the `LocalDateTime` converted from `venueTimeZone(game.stadiumId)` to the user's selected zone
 - AND `fixtureDateSortKey` MUST be computed from the converted instant's epoch seconds, so FINISHED-desc/UPCOMING-asc ordering reflects the selected zone
 
 ## Architecture
@@ -169,13 +170,13 @@ worldcup26.ir → GroupsRemoteDataSource → GroupsRepository → GroupsViewMode
 ```
 `GroupsRepositoryImpl` caches raw `games`/`teams` after the first success; every `getGroups(selectedGroup)` call recomputes `GroupsDto` (groups list, standings, fixtures) from the cache - no UI mapping in the data layer (Rule 11), and no re-fetch on group switch.
 
-`GroupsRepositoryImpl` also injects `TimeZoneController` (`:core:common`, Koin-auto-resolved) and reads `timeZoneController.timeZone.value` on every `getGroups(...)` call; `local_date` (`Asia/Tehran`) is converted to that zone via `convertApiDateTime`, and `LocalDateTime.toKickoffTimeLabel()`/date formatters derive `FixtureDto.dateLabel`/`kickoffTimeLabel`, while `fixtureDateSortKey` uses the converted instant's epoch seconds — so a Settings time-zone change is reflected on the next `getGroups(...)` call without restart.
+`GroupsRepositoryImpl` also injects `TimeZoneRepository` (`:core:data`, Koin-auto-resolved) and reads `timeZoneRepository.timeZone.value` on every `getGroups(...)` call; `local_date` is **venue local time** — `venueTimeZone(game.stadiumId)` (from `STADIUM_TIMEZONES` map in `core/data/.../timezone/MatchTime.kt`) provides the source timezone to `convertApiDateTime(localDate, venueTimeZone, targetTimeZone)`; `LocalDateTime.toKickoffTimeLabel()`/date formatters derive `FixtureDto.dateLabel`/`kickoffTimeLabel`, while `fixtureDateSortKey` uses the converted instant's epoch seconds — so a Settings time-zone change is reflected on the next `getGroups(...)` call without restart.
 
 ### Key Classes
 | Class | Purpose | Location |
 |-------|---------|----------|
 | GroupsRemoteDataSource / Impl | 2 `ApiClient.get(...)` calls (`/get/games`, `/get/teams`), envelope unwrap | data/datasource/ |
-| GroupsRepository / Impl | Caching, group-list derivation, standings computation (finished games only, tiebreak Pts->GD->GF->code), timezone-aware fixtures ordering + date/time label formatting (via injected `TimeZoneController` + `:core:common`'s `convertApiDateTime`/`toKickoffTimeLabel`) | data/repository/ |
+| GroupsRepository / Impl | Caching, group-list derivation, standings computation (finished games only, tiebreak Pts->GD->GF->code), timezone-aware fixtures ordering + date/time label formatting (via injected `TimeZoneRepository` + `venueTimeZone(stadiumId)`/`convertApiDateTime`/`toKickoffTimeLabel` from `:core:data`) | data/repository/ |
 | GroupsViewModel | `loadGroups`/`retry`/`onGroupSelected` | presentation/ |
 | GroupsScreen / GroupsScreenRoot | UI composition - `XScreen` with `topBar = GroupsTopBar`, routes `UiState` to `AppLoadingState`/`AppErrorState`/`GroupsContent` | presentation/ui/ |
 
@@ -195,6 +196,7 @@ data class GameItem(
     @SerialName("local_date") val localDate: String,
     @SerialName("time_elapsed") val timeElapsed: String,
     val finished: String,
+    @SerialName("stadium_id") val stadiumId: String,
 )
 
 @Serializable
@@ -262,7 +264,7 @@ val groupsModule: Module =
     }
 ```
 
-`GroupsRepositoryImpl`'s second constructor parameter, `TimeZoneController`, is a `:core:common` singleton — Koin resolves it automatically; no module change needed (same pattern as `FavoriteTeamsRepository`).
+`GroupsRepositoryImpl`'s second constructor parameter, `TimeZoneRepository`, is a `:core:data` singleton — Koin resolves it automatically; no module change needed.
 
 ## Integration Points
 

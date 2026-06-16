@@ -9,6 +9,7 @@ import thisissadeghi.kickoff.common.Either
 import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
 import thisissadeghi.kickoff.data.timezone.convertApiDateTime
 import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.timezone.venueTimeZone
 import thisissadeghi.kickoff.groups.data.datasource.GroupsRemoteDataSource
 import thisissadeghi.kickoff.groups.data.model.FixtureDto
 import thisissadeghi.kickoff.groups.data.model.FixtureStatus
@@ -187,7 +188,7 @@ class GroupsRepositoryImpl(
         game: GameItem,
         timeZone: TimeZone,
     ): Long {
-        val epochSeconds = convertApiDateTime(game.localDate, timeZone).toInstant(timeZone).epochSeconds
+        val epochSeconds = convertApiDateTime(game.localDate, venueTimeZone(game.stadiumId), timeZone).toInstant(timeZone).epochSeconds
         return if (game.finished == "TRUE") -epochSeconds else epochSeconds
     }
 
@@ -203,7 +204,7 @@ class GroupsRepositoryImpl(
                 else -> FixtureStatus.UPCOMING
             }
 
-        val dateTime = if (status == FixtureStatus.UPCOMING) convertApiDateTime(game.localDate, timeZone) else null
+        val dateTime = if (status == FixtureStatus.UPCOMING) convertApiDateTime(game.localDate, venueTimeZone(game.stadiumId), timeZone) else null
 
         return FixtureDto(
             id = game.id,
