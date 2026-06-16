@@ -3,10 +3,10 @@
 ## Metadata
 | Field | Value |
 |-------|-------|
-| Version | 1.2.1 |
+| Version | 1.2.2 |
 | Status | Active |
 | Created | 2026-06-11 |
-| Updated | 2026-06-15 |
+| Updated | 2026-06-16 |
 
 ## Purpose
 "Matches" is the WC2026 fixtures tab: a Group Stage fixtures browser (filterable by matchday + group) and a Knockout bracket (Round of 32 → Final), sourced from the same `worldcup26.ir` API as `today`. Built design-aware from the approved Stitch blueprint `.claude/docs/matches/designs/matches_blueprint.md`.
@@ -45,10 +45,11 @@
 | Re-filter without re-fetch | `MatchesRepositoryImpl` caches raw `games`/`teams`/`stadiums` after the first successful fetch; `getMatches(matchday, group)` recomputes `MatchesDto` from the cache on every call (matchday/group/tab changes never re-hit the network) | Re-fetch all 3 endpoints on every filter change | 104 games / 48 teams / 17 stadiums is trivial to re-filter in memory; avoids redundant network calls on every chip tap. Matches blueprint note: "both come from the same `MatchesDto`". |
 | MatchStatus mapping | `finished == "TRUE"` → `FINISHED`; `time_elapsed == "live"` → `LIVE`; else → `UPCOMING`. `liveMinuteLabel = null` (API exposes no elapsed-minute field) | Hardcode LIVE/FINISHED examples per the mockup | Live match detection via `time_elapsed` status field. No minute data available from the API. |
 | Date header format | "Friday, June 12" (day-of-week + month + day), computed in `MatchesRepositoryImpl` from `local_date` (`MM/dd/yyyy HH:mm`) via `kotlinx.datetime.LocalDate` | Reuse `today`'s `formatMatchDateLabel` ("Tomorrow"/"Jun 12") | Blueprint's `DateHeader` shows full weekday names; `today`'s short format doesn't fit. New formatter lives alongside `MatchesRepositoryImpl` (data-layer DTO field, same placement precedent as `today`'s formatter). |
-| Timezone-aware kickoff & final times | `MatchesRepositoryImpl` injects `TimeZoneController` (`:core:common`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` (Washington, DC / `America/New_York`) is converted to `timeZoneController.timeZone.value` via `:core:common`'s `convertApiDateTime`, then `LocalDateTime.toKickoffTimeLabel()` and the date formatters derive `MatchDto.kickoffTimeLabel`, `MatchDateSectionDto.dateLabel`, and `KnockoutFinalDto.dateLabel`. Date-section grouping/sorting also sorts on the converted `LocalDateTime` (Comparable) | Format directly from the raw DC time string without conversion | API returns times in Washington, DC (EDT/GMT-4); settings' time zone picker converts them to user's selected zone; converting via a shared `:core:common` helper keeps kickoff time, date headers, grouping/sorting, and the Final date mutually consistent and reusable by `today`/`groups` |
+| Timezone-aware kickoff & final times | `MatchesRepositoryImpl` injects `TimeZoneRepository` (`:core:data`, Koin auto-resolves the existing singleton — no DI wiring change); `local_date` is the **venue local time** — `venueTimeZone(game.stadiumId)` (from `STADIUM_TIMEZONES` map in `core/data/.../timezone/MatchTime.kt`) is the source timezone, converted to `timeZoneRepository.timeZone.value` via `convertApiDateTime(localDate, venueTimeZone, targetTimeZone)`; then `LocalDateTime.toKickoffTimeLabel()` and the date formatters derive `MatchDto.kickoffTimeLabel`, `MatchDateSectionDto.dateLabel`, and `KnockoutFinalDto.dateLabel`; date-section grouping/sorting also sorts on the converted `LocalDateTime` | Format directly from the raw string; treat all games as DC time | API `local_date` is venue local (LA=PDT/UTC-7, NY=EDT/UTC-4, Dallas=CDT/UTC-5, Mexico City=UTC-6); a single fixed `America/New_York` source caused 3h errors for western venues; converting per-stadium keeps kickoff, date headers, grouping/sorting, and the Final date mutually consistent across features |
 | Group badge accent colors | Per blueprint: Group A → `primary` accent, Group C → `tertiary`, Group E → `secondary`, all others (B, D, F–L) → neutral `surfaceVariant` | Assign each of the 12 groups a unique accent | Blueprint only defines 3 accent variants + 1 neutral default; extending to 12 unique colors isn't specified by the design and would require new color roles. |
 
 ## Last Updated
+- 2026-06-16 - Fix venue timezone bug: API `local_date` is venue local time, not Washington DC time. `MatchesRepositoryImpl` now calls `convertApiDateTime(localDate, venueTimeZone(game.stadiumId), targetTimeZone)` — `venueTimeZone` looks up the stadium's IANA timezone from `STADIUM_TIMEZONES` in `MatchTime.kt` (16 venues: Eastern/Central/Western US + Mexico). All 3 conversion call sites updated (date sections, kickoff label, Final date).
 - 2026-06-15 - Fix live-match detection & remove unused minute placeholder: change `timeElapsed` check from `"playing"` to `"live"` per actual API response format. Remove minute template from `live_minute_template` → `live_label` ("Live"). Update `LiveBadge` to not accept `minuteLabel` parameter. Live matches now display simple "Live" badge without minute since API provides no elapsed-minute data.
 - 2026-06-15 - Add Persian (fa) locale support: create values-fa/strings.xml sibling with Persian translations for all 22 user-facing strings (matches_title, segment_group_stage, …, error_message). Bilingual (English/Persian) i18n now complete; runtime locale selection via Settings → Language drives Res string access.
 - 2026-06-15 - Correct API timezone source from `Asia/Tehran` to `America/New_York` (Washington, DC / EDT): API `local_date` values are in DC time, not Tehran. Updated `:core:common`'s `API_TIME_ZONE` constant and `convertApiDateTime` documentation; updated Design Decision to reflect the correct source timezone
@@ -109,13 +110,13 @@ The system SHALL wire `MatchesRoute` as the 2nd bottom-nav tab with active/inact
 - AND the bottom-nav container MUST have `RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)`
 
 ### Requirement: Timezone-aware match times
-The system SHALL display kickoff times, date-section headers, and the Final date label in the user's selected time zone (Settings → Time Zone), converting from the API's `Asia/Tehran`-based `local_date`.
+The system SHALL display kickoff times, date-section headers, and the Final date label in the user's selected time zone (Settings → Time Zone), converting from each venue's local time using `venueTimeZone(stadiumId)`.
 
 #### Scenario: Kickoff times follow the selected time zone
-- GIVEN the user has selected a time zone other than Asia/Tehran in Settings
+- GIVEN the user has selected a time zone in Settings
 - WHEN `MatchesRepositoryImpl.getMatches(...)` builds `MatchesDto`
-- THEN every `MatchDto.kickoffTimeLabel`, `MatchDateSectionDto.dateLabel`, and `KnockoutFinalDto.dateLabel` MUST reflect the converted `LocalDateTime` in the selected zone
-- AND date-section grouping/sorting MUST use the converted `LocalDateTime`, not the raw `Asia/Tehran` string
+- THEN every `MatchDto.kickoffTimeLabel`, `MatchDateSectionDto.dateLabel`, and `KnockoutFinalDto.dateLabel` MUST reflect the `LocalDateTime` converted from `venueTimeZone(game.stadiumId)` to the user's selected zone
+- AND date-section grouping/sorting MUST use the converted `LocalDateTime`, not the raw venue string
 
 ## Architecture
 
@@ -186,13 +187,13 @@ worldcup26.ir → MatchesRemoteDataSource → MatchesRepository → MatchesViewM
 ```
 `MatchesRepositoryImpl` caches raw `games`/`teams`/`stadiums` after the first success; every `getMatches(...)` call recomputes `MatchesDto` (matchdays/groups lists, filtered `dateSections`, full `knockoutRounds`, `final`) from the cache — no UI mapping in the data layer (Rule 11).
 
-`MatchesRepositoryImpl` also injects `TimeZoneController` (`:core:common`, Koin-auto-resolved) and reads `timeZoneController.timeZone.value` on every `getMatches(...)` call; `local_date` (`Asia/Tehran`) is converted to that zone via `convertApiDateTime`, and `LocalDateTime.toKickoffTimeLabel()`/date formatters derive `kickoffTimeLabel`, `dateSections[].dateLabel`, and `final.dateLabel` — so a Settings time-zone change is reflected on the next `getMatches(...)` call without restart.
+`MatchesRepositoryImpl` also injects `TimeZoneRepository` (`:core:data`, Koin-auto-resolved) and reads `timeZoneRepository.timeZone.value` on every `getMatches(...)` call; `local_date` is **venue local time** — `venueTimeZone(game.stadiumId)` (from `STADIUM_TIMEZONES` map in `core/data/.../timezone/MatchTime.kt`) provides the source timezone to `convertApiDateTime(localDate, venueTimeZone, targetTimeZone)`; `LocalDateTime.toKickoffTimeLabel()`/date formatters derive `kickoffTimeLabel`, `dateSections[].dateLabel`, and `final.dateLabel` — so a Settings time-zone change is reflected on the next `getMatches(...)` call without restart.
 
 ### Key Classes
 | Class | Purpose | Location |
 |-------|---------|----------|
 | MatchesRemoteDataSource / Impl | 3 `ApiClient.get(...)` calls (`/get/games`, `/get/teams`, `/get/stadiums`), envelope unwrap | data/datasource/ |
-| MatchesRepository / Impl | Caching, matchday/group filtering, timezone-aware date-section grouping + kickoff/date formatting (via injected `TimeZoneController` + `:core:common`'s `convertApiDateTime`/`toKickoffTimeLabel`), knockout round/tie building | data/repository/ |
+| MatchesRepository / Impl | Caching, matchday/group filtering, timezone-aware date-section grouping + kickoff/date formatting (via injected `TimeZoneRepository` + `venueTimeZone(stadiumId)`/`convertApiDateTime`/`toKickoffTimeLabel` from `:core:data`), knockout round/tie building | data/repository/ |
 | MatchesViewModel | `loadMatches`/`retry`/`onTabSelected`/`onMatchdaySelected`/`onGroupSelected` | presentation/ |
 | MatchesScreen / MatchesScreenRoot | UI composition — XScreen with topBar = MatchesTopBar, routes UiState to AppLoadingState/AppErrorState/GroupStageContent/KnockoutContent | presentation/ui/ |
 
@@ -267,7 +268,7 @@ data class KnockoutTieDto(
 data class KnockoutFinalDto(val dateLabel: String, val stadiumName: String, val stadiumLocation: String)
 ```
 
-`MatchDto.kickoffTimeLabel`, `MatchDateSectionDto.dateLabel`, and `KnockoutFinalDto.dateLabel` are formatted in the user's selected time zone (see Design Decisions → "Timezone-aware kickoff & final times").
+`MatchDto.kickoffTimeLabel`, `MatchDateSectionDto.dateLabel`, and `KnockoutFinalDto.dateLabel` are formatted in the user's selected time zone, converted from each venue's local time via `venueTimeZone(game.stadiumId)` (see Design Decisions → "Timezone-aware kickoff & final times").
 
 ## Repository Contract
 ```kotlin
@@ -287,7 +288,7 @@ val matchesModule: Module =
     }
 ```
 
-`MatchesRepositoryImpl`'s second constructor parameter, `TimeZoneController`, is a `:core:common` singleton — Koin resolves it automatically; no module change needed (same pattern as `FavoriteTeamsRepository`).
+`MatchesRepositoryImpl`'s second constructor parameter, `TimeZoneRepository`, is a `:core:data` singleton — Koin resolves it automatically; no module change needed.
 
 ## Integration Points
 

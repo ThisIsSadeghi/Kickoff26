@@ -14,6 +14,7 @@ import thisissadeghi.kickoff.common.Either
 import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
 import thisissadeghi.kickoff.data.timezone.convertApiDateTime
 import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.timezone.venueTimeZone
 import thisissadeghi.kickoff.matches.data.datasource.MatchesRemoteDataSource
 import thisissadeghi.kickoff.matches.data.model.GameItem
 import thisissadeghi.kickoff.matches.data.model.KnockoutFinalDto
@@ -149,7 +150,7 @@ class MatchesRepositoryImpl(
         val matches = filteredGames.map { toMatchDto(it, teamsById, stadiumsById, timeZone) }
 
         val dateTimeByMatchId =
-            filteredGames.associate { it.id to convertApiDateTime(it.localDate, timeZone) }
+            filteredGames.associate { it.id to convertApiDateTime(it.localDate, venueTimeZone(it.stadiumId), timeZone) }
 
         return matches
             .groupBy { formatDateHeaderLabel(dateTimeByMatchId.getValue(it.id)) }
@@ -188,7 +189,7 @@ class MatchesRepositoryImpl(
             liveMinuteLabel = null,
             kickoffTimeLabel =
                 if (status == MatchStatus.UPCOMING) {
-                    convertApiDateTime(game.localDate, timeZone).toKickoffTimeLabel()
+                    convertApiDateTime(game.localDate, venueTimeZone(game.stadiumId), timeZone).toKickoffTimeLabel()
                 } else {
                     null
                 },
@@ -261,7 +262,7 @@ class MatchesRepositoryImpl(
         val stadium = stadiumsById[finalGame.stadiumId]
 
         return KnockoutFinalDto(
-            dateLabel = formatFinalDateLabel(convertApiDateTime(finalGame.localDate, timeZone)),
+            dateLabel = formatFinalDateLabel(convertApiDateTime(finalGame.localDate, venueTimeZone(finalGame.stadiumId), timeZone)),
             stadiumName = stadium?.nameEn.orEmpty(),
             stadiumLocation = stadium?.cityEn.orEmpty(),
         )
