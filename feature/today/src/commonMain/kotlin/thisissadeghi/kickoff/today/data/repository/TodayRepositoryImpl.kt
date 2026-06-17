@@ -7,17 +7,17 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
 import kotlinx.datetime.todayIn
 import thisissadeghi.kickoff.common.Either
-import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepository
-import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
-import thisissadeghi.kickoff.data.timezone.convertApiDateTime
-import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
-import thisissadeghi.kickoff.data.timezone.venueTimeZone
-import thisissadeghi.kickoff.today.data.datasource.TodayRemoteDataSource
+import thisissadeghi.kickoff.data.app.model.GameItem
+import thisissadeghi.kickoff.data.app.model.TeamItem
+import thisissadeghi.kickoff.data.app.remote.datasource.TournamentRemoteDataSource
+import thisissadeghi.kickoff.data.app.repository.favorites.FavoriteTeamsRepository
+import thisissadeghi.kickoff.data.app.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.app.timezone.convertApiDateTime
+import thisissadeghi.kickoff.data.app.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.app.timezone.venueTimeZone
 import thisissadeghi.kickoff.today.data.model.FollowingTeamDto
-import thisissadeghi.kickoff.today.data.model.GameItem
 import thisissadeghi.kickoff.today.data.model.MatchDto
 import thisissadeghi.kickoff.today.data.model.TeamDto
-import thisissadeghi.kickoff.today.data.model.TeamItem
 import thisissadeghi.kickoff.today.data.model.TodayDto
 import kotlin.time.Clock
 
@@ -25,7 +25,7 @@ private val MONTH_NAMES =
     arrayOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 class TodayRepositoryImpl(
-    private val dataSource: TodayRemoteDataSource,
+    private val dataSource: TournamentRemoteDataSource,
     private val favoriteTeamsRepository: FavoriteTeamsRepository,
     private val timeZoneRepository: TimeZoneRepository,
 ) : TodayRepository {

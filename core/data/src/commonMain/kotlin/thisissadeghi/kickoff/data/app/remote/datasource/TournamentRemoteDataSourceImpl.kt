@@ -1,30 +1,33 @@
-package thisissadeghi.kickoff.matches.data.datasource
+package thisissadeghi.kickoff.data.app.remote.datasource
 
 import kotlinx.serialization.Serializable
 import thisissadeghi.kickoff.common.Either
+import thisissadeghi.kickoff.data.app.model.GameItem
+import thisissadeghi.kickoff.data.app.model.StadiumItem
+import thisissadeghi.kickoff.data.app.model.TeamItem
+import thisissadeghi.kickoff.data.app.remote.resources.GamesResource
+import thisissadeghi.kickoff.data.app.remote.resources.StadiumsResource
+import thisissadeghi.kickoff.data.app.remote.resources.TeamsResource
 import thisissadeghi.kickoff.data.remote.network.ktor.ApiClient
-import thisissadeghi.kickoff.matches.data.model.GameItem
-import thisissadeghi.kickoff.matches.data.model.StadiumItem
-import thisissadeghi.kickoff.matches.data.model.TeamItem
-import thisissadeghi.kickoff.matches.data.remote.GamesResource
-import thisissadeghi.kickoff.matches.data.remote.StadiumsResource
-import thisissadeghi.kickoff.matches.data.remote.TeamsResource
 
-@Serializable private data class GamesEnvelope(
+@Serializable
+private data class GamesEnvelope(
     val games: List<GameItem>,
 )
 
-@Serializable private data class TeamsEnvelope(
+@Serializable
+private data class TeamsEnvelope(
     val teams: List<TeamItem>,
 )
 
-@Serializable private data class StadiumsEnvelope(
+@Serializable
+private data class StadiumsEnvelope(
     val stadiums: List<StadiumItem>,
 )
 
-class MatchesRemoteDataSourceImpl(
+class TournamentRemoteDataSourceImpl(
     private val apiClient: ApiClient,
-) : MatchesRemoteDataSource {
+) : TournamentRemoteDataSource {
     override suspend fun getGames(): Either<List<GameItem>> =
         when (val r: Either<GamesEnvelope> = apiClient.get(GamesResource())) {
             is Either.Success -> Either.Success(r.data.games)

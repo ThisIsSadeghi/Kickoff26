@@ -11,12 +11,14 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.getString
 import thisissadeghi.kickoff.common.Either
-import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
-import thisissadeghi.kickoff.data.timezone.convertApiDateTime
-import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
-import thisissadeghi.kickoff.data.timezone.venueTimeZone
-import thisissadeghi.kickoff.matches.data.datasource.MatchesRemoteDataSource
-import thisissadeghi.kickoff.matches.data.model.GameItem
+import thisissadeghi.kickoff.data.app.model.GameItem
+import thisissadeghi.kickoff.data.app.model.StadiumItem
+import thisissadeghi.kickoff.data.app.model.TeamItem
+import thisissadeghi.kickoff.data.app.remote.datasource.TournamentRemoteDataSource
+import thisissadeghi.kickoff.data.app.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.app.timezone.convertApiDateTime
+import thisissadeghi.kickoff.data.app.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.app.timezone.venueTimeZone
 import thisissadeghi.kickoff.matches.data.model.KnockoutFinalDto
 import thisissadeghi.kickoff.matches.data.model.KnockoutRoundDto
 import thisissadeghi.kickoff.matches.data.model.KnockoutSide
@@ -25,9 +27,7 @@ import thisissadeghi.kickoff.matches.data.model.MatchDateSectionDto
 import thisissadeghi.kickoff.matches.data.model.MatchDto
 import thisissadeghi.kickoff.matches.data.model.MatchStatus
 import thisissadeghi.kickoff.matches.data.model.MatchesDto
-import thisissadeghi.kickoff.matches.data.model.StadiumItem
 import thisissadeghi.kickoff.matches.data.model.TeamDto
-import thisissadeghi.kickoff.matches.data.model.TeamItem
 
 private val MONTH_NAMES =
     arrayOf(
@@ -51,7 +51,7 @@ private val DAY_NAMES =
 private val KNOCKOUT_ROUND_TYPES = listOf("r32", "r16", "qf", "sf")
 
 class MatchesRepositoryImpl(
-    private val remoteDataSource: MatchesRemoteDataSource,
+    private val remoteDataSource: TournamentRemoteDataSource,
     private val timeZoneRepository: TimeZoneRepository,
 ) : MatchesRepository {
     private var cachedGames: List<GameItem>? = null

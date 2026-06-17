@@ -5,16 +5,16 @@ import kickoff26.feature.teams.generated.resources.error_message
 import kotlinx.collections.immutable.toImmutableList
 import thisissadeghi.kickoff.common.Either
 import thisissadeghi.kickoff.common.ErrorModel
-import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepository
-import thisissadeghi.kickoff.teams.data.datasource.TeamsRemoteDataSource
-import thisissadeghi.kickoff.teams.data.model.GameItem
+import thisissadeghi.kickoff.data.app.model.GameItem
+import thisissadeghi.kickoff.data.app.model.TeamItem
+import thisissadeghi.kickoff.data.app.remote.datasource.TournamentRemoteDataSource
+import thisissadeghi.kickoff.data.app.repository.favorites.FavoriteTeamsRepository
 import thisissadeghi.kickoff.teams.data.model.TeamDto
 import thisissadeghi.kickoff.teams.data.model.TeamGroupDto
-import thisissadeghi.kickoff.teams.data.model.TeamItem
 import thisissadeghi.kickoff.teams.data.model.TeamsDto
 
 class TeamsRepositoryImpl(
-    private val remoteDataSource: TeamsRemoteDataSource,
+    private val remoteDataSource: TournamentRemoteDataSource,
     private val favoriteTeamsRepository: FavoriteTeamsRepository,
 ) : TeamsRepository {
     private var cachedGames: List<GameItem>? = null

@@ -6,18 +6,18 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import thisissadeghi.kickoff.common.Either
-import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
-import thisissadeghi.kickoff.data.timezone.convertApiDateTime
-import thisissadeghi.kickoff.data.timezone.toKickoffTimeLabel
-import thisissadeghi.kickoff.data.timezone.venueTimeZone
-import thisissadeghi.kickoff.groups.data.datasource.GroupsRemoteDataSource
+import thisissadeghi.kickoff.data.app.model.GameItem
+import thisissadeghi.kickoff.data.app.model.TeamItem
+import thisissadeghi.kickoff.data.app.remote.datasource.TournamentRemoteDataSource
+import thisissadeghi.kickoff.data.app.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.app.timezone.convertApiDateTime
+import thisissadeghi.kickoff.data.app.timezone.toKickoffTimeLabel
+import thisissadeghi.kickoff.data.app.timezone.venueTimeZone
 import thisissadeghi.kickoff.groups.data.model.FixtureDto
 import thisissadeghi.kickoff.groups.data.model.FixtureStatus
-import thisissadeghi.kickoff.groups.data.model.GameItem
 import thisissadeghi.kickoff.groups.data.model.GroupsDto
 import thisissadeghi.kickoff.groups.data.model.StandingRowDto
 import thisissadeghi.kickoff.groups.data.model.TeamDto
-import thisissadeghi.kickoff.groups.data.model.TeamItem
 
 private val MONTH_NAMES =
     arrayOf(
@@ -36,7 +36,7 @@ private val MONTH_NAMES =
     )
 
 class GroupsRepositoryImpl(
-    private val remoteDataSource: GroupsRemoteDataSource,
+    private val remoteDataSource: TournamentRemoteDataSource,
     private val timeZoneRepository: TimeZoneRepository,
 ) : GroupsRepository {
     private var cachedGames: List<GameItem>? = null
@@ -204,7 +204,14 @@ class GroupsRepositoryImpl(
                 else -> FixtureStatus.UPCOMING
             }
 
-        val dateTime = if (status == FixtureStatus.UPCOMING) convertApiDateTime(game.localDate, venueTimeZone(game.stadiumId), timeZone) else null
+        val dateTime =
+            if (status ==
+                FixtureStatus.UPCOMING
+            ) {
+                convertApiDateTime(game.localDate, venueTimeZone(game.stadiumId), timeZone)
+            } else {
+                null
+            }
 
         return FixtureDto(
             id = game.id,
