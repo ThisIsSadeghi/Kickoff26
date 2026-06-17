@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.data.timezone
+package thisissadeghi.kickoff.data.app.timezone
 
 /** Reads/writes the persisted IANA time zone id. `null` ⇒ nothing stored yet. */
 internal interface TimeZoneLocalDataSource {

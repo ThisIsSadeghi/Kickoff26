@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.data.datasource.local.favorites
+package thisissadeghi.kickoff.data.app.datasource.local.favorites
 
 import kotlinx.coroutines.flow.first
 import thisissadeghi.kickoff.data.local.pref.PreferencesManager

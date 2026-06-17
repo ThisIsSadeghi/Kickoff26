@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.common
+package thisissadeghi.kickoff.common.app
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -7,10 +7,10 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
-import thisissadeghi.kickoff.common.Money.Companion.Zero
-import thisissadeghi.kickoff.common.Money.Companion.displayFractionDivision
-import thisissadeghi.kickoff.common.Money.Companion.displayFractionLength
-import thisissadeghi.kickoff.common.Money.Companion.fractionLength
+import thisissadeghi.kickoff.common.app.Money.Companion.Zero
+import thisissadeghi.kickoff.common.app.Money.Companion.displayFractionDivision
+import thisissadeghi.kickoff.common.app.Money.Companion.displayFractionLength
+import thisissadeghi.kickoff.common.app.Money.Companion.fractionLength
 import kotlin.jvm.JvmInline
 import kotlin.math.absoluteValue
 import kotlin.math.log10

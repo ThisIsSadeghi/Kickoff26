@@ -1,11 +1,11 @@
 package thisissadeghi.kickoff.settings.data.datasource
 
 import kotlinx.datetime.TimeZone
+import thisissadeghi.kickoff.data.app.timezone.TimeZoneRepository
+import thisissadeghi.kickoff.data.app.timezone.toDisplayLabel
 import thisissadeghi.kickoff.data.repository.locale.LanguageRepository
 import thisissadeghi.kickoff.data.repository.theme.AppThemeMode
 import thisissadeghi.kickoff.data.repository.theme.ThemeRepository
-import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
-import thisissadeghi.kickoff.data.timezone.toDisplayLabel
 import thisissadeghi.kickoff.settings.data.model.AppLanguage
 import thisissadeghi.kickoff.settings.data.model.SettingsDto
 

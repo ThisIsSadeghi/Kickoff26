@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.common
+package thisissadeghi.kickoff.common.app
 
 import kotlinx.serialization.Serializable
 

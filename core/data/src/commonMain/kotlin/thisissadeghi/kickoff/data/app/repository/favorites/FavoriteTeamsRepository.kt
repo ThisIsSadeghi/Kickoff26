@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.data.repository.favorites
+package thisissadeghi.kickoff.data.app.repository.favorites
 
 import kotlinx.coroutines.flow.StateFlow
 

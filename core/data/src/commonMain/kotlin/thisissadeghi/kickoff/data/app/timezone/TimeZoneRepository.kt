@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.data.timezone
+package thisissadeghi.kickoff.data.app.timezone
 
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.datetime.TimeZone

@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.designsystem
+package thisissadeghi.kickoff.designsystem.app
 
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
@@ -18,9 +18,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.takeOrElse
-import thisissadeghi.kickoff.common.Currency
-import thisissadeghi.kickoff.common.Money
-import thisissadeghi.kickoff.common.format
+import thisissadeghi.kickoff.common.app.Currency
+import thisissadeghi.kickoff.common.app.Money
+import thisissadeghi.kickoff.common.app.format
 
 @Composable
 fun MoneyText(

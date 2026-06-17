@@ -10,8 +10,6 @@ import org.koin.core.qualifier.Qualifier
 import org.koin.core.qualifier.QualifierValue
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import thisissadeghi.kickoff.data.datasource.local.favorites.FavoriteTeamsLocalDataSource
-import thisissadeghi.kickoff.data.datasource.local.favorites.FavoriteTeamsLocalDataSourceImpl
 import thisissadeghi.kickoff.data.datasource.local.locale.LanguageLocalDataSource
 import thisissadeghi.kickoff.data.datasource.local.locale.LanguageLocalDataSourceImpl
 import thisissadeghi.kickoff.data.datasource.local.theme.ThemeLocalDataSource
@@ -19,18 +17,12 @@ import thisissadeghi.kickoff.data.datasource.local.theme.ThemeLocalDataSourceImp
 import thisissadeghi.kickoff.data.datasource.local.token.TokenLocalDataSource
 import thisissadeghi.kickoff.data.datasource.local.token.TokenLocalDataSourceImpl
 import thisissadeghi.kickoff.data.local.pref.PreferencesManager
-import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepository
-import thisissadeghi.kickoff.data.repository.favorites.FavoriteTeamsRepositoryImpl
 import thisissadeghi.kickoff.data.repository.locale.LanguageRepository
 import thisissadeghi.kickoff.data.repository.locale.LanguageRepositoryImpl
 import thisissadeghi.kickoff.data.repository.theme.ThemeRepository
 import thisissadeghi.kickoff.data.repository.theme.ThemeRepositoryImpl
 import thisissadeghi.kickoff.data.repository.token.TokenRepository
 import thisissadeghi.kickoff.data.repository.token.TokenRepositoryImpl
-import thisissadeghi.kickoff.data.timezone.TimeZoneLocalDataSource
-import thisissadeghi.kickoff.data.timezone.TimeZoneLocalDataSourceImpl
-import thisissadeghi.kickoff.data.timezone.TimeZoneRepository
-import thisissadeghi.kickoff.data.timezone.TimeZoneRepositoryImpl
 
 internal const val DATA_STORE_FILE_NAME = "prefs.preferences_pb"
 
@@ -55,15 +47,11 @@ internal val localDataSourceModule =
         singleOf(::TokenLocalDataSourceImpl).bind<TokenLocalDataSource>()
         singleOf(::ThemeLocalDataSourceImpl).bind<ThemeLocalDataSource>()
         singleOf(::LanguageLocalDataSourceImpl).bind<LanguageLocalDataSource>()
-        singleOf(::TimeZoneLocalDataSourceImpl).bind<TimeZoneLocalDataSource>()
-        singleOf(::FavoriteTeamsLocalDataSourceImpl).bind<FavoriteTeamsLocalDataSource>()
 
         // Repositories
         singleOf(::TokenRepositoryImpl).bind<TokenRepository>()
         singleOf(::ThemeRepositoryImpl).bind<ThemeRepository>()
         singleOf(::LanguageRepositoryImpl).bind<LanguageRepository>()
-        singleOf(::TimeZoneRepositoryImpl).bind<TimeZoneRepository>()
-        singleOf(::FavoriteTeamsRepositoryImpl).bind<FavoriteTeamsRepository>()
     }
 
 /*

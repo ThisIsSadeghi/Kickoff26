@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.data.datasource.local.favorites
+package thisissadeghi.kickoff.data.app.datasource.local.favorites
 
 /** Reads/writes the persisted set of favorited team FIFA codes. */
 internal interface FavoriteTeamsLocalDataSource {

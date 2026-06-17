@@ -26,8 +26,8 @@ import kickoff26.feature.settings.generated.resources.Res
 import kickoff26.feature.settings.generated.resources.time_zone_picker_title
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.stringResource
-import thisissadeghi.kickoff.data.timezone.cityLabel
-import thisissadeghi.kickoff.data.timezone.offsetLabel
+import thisissadeghi.kickoff.data.app.timezone.cityLabel
+import thisissadeghi.kickoff.data.app.timezone.offsetLabel
 import thisissadeghi.kickoff.designsystem.XModalBottomSheet
 import thisissadeghi.kickoff.designsystem.XRadioButton
 import thisissadeghi.kickoff.designsystem.XText

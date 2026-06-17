@@ -1,4 +1,4 @@
-package thisissadeghi.kickoff.data.repository.favorites
+package thisissadeghi.kickoff.data.app.repository.favorites
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import thisissadeghi.kickoff.data.datasource.local.favorites.FavoriteTeamsLocalDataSource
+import thisissadeghi.kickoff.data.app.datasource.local.favorites.FavoriteTeamsLocalDataSource
 
 /**
  * Seeds favorites from [FavoriteTeamsLocalDataSource] on creation and writes back on every
