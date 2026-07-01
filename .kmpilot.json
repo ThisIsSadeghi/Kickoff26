@@ -1,0 +1,8 @@
+{
+  "kmpilotVersion": "0.1.0",
+  "projectName": "Kickoff26",
+  "packagePrefix": "thisissadeghi.kickoff",
+  "templateRepo": "https://github.com/ThisIsSadeghi/KMPilot.git",
+  "upstreamPkg": "thisissadeghi",
+  "upstreamName": "KMPilot"
+}
